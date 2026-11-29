@@ -1,4 +1,5 @@
 'use client';
+import { H1, LEAD } from '@/components/type';
 
 import { useEffect, useRef, useState } from 'react';
 import { startFreeHref } from '@/lib/site';
@@ -150,13 +151,13 @@ export default function Hero() {
       <div className="mx-auto grid max-w-[1200px] items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
         <div className="motion-safe:animate-fade-up">
           <p className="text-[15px] text-slate-400">B2B company discovery &amp; research</p>
-          <h1 className="mt-5 max-w-[13ch] font-display text-[clamp(44px,6.2vw,80px)] font-medium leading-[1.02] text-white">
+          <h1 className={`${H1} mt-5 max-w-[13ch] text-white`}>
             Find companies traditional database searches <em className="text-ember-400">miss.</em>
           </h1>
-          <p className="mt-7 max-w-[34em] text-[19px] leading-[1.5] text-slate-300">
+          <p className={`${LEAD} mt-7 max-w-[34em] text-slate-300`}>
             Tell Harvin what you sell, who buys and what makes a company relevant to your business.
           </p>
-          <p className="mt-3 max-w-[34em] text-[19px] leading-[1.5] text-slate-300">
+          <p className={`${LEAD} mt-3 max-w-[34em] text-slate-300`}>
             Harvin uses that context to discover and research companies and then finds the right decision-makers inside them.
           </p>
 

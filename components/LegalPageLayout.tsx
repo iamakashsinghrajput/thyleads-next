@@ -1,4 +1,5 @@
 'use client';
+import { H1, LEAD } from '@/components/type';
 
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -46,10 +47,10 @@ export default function LegalPageLayout({
               <span>Legal document</span>
             </p>
 
-            <h1 className="font-display font-medium text-[clamp(44px,6vw,80px)] leading-[1.02] text-slate-900 dark:text-white mb-6">
+            <h1 className={`${H1} text-slate-900 dark:text-white mb-6`}>
               {title}
             </h1>
-            <p className="text-[15px] text-slate-500 dark:text-slate-400">
+            <p className={`${LEAD} text-slate-500 dark:text-slate-400`}>
               {effectiveDate && <>Effective: {effectiveDate}<span className="mx-2" aria-hidden="true">·</span></>}
               Last updated: {lastUpdated}
             </p>

@@ -1,4 +1,5 @@
 'use client';
+import { H2 } from '@/components/type';
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, FileSpreadsheet, FileUp, Sparkles } from 'lucide-react';
@@ -313,7 +314,7 @@ export default function BuildWays() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setPos((p) => (p.t + dt >= PATHS[p.scene].dur ? { scene: (p.scene + 1) % PATHS.length, t: 0 } : { scene: p.scene, t: p.t + dt }));
       raf = requestAnimationFrame(loop);
@@ -362,7 +363,7 @@ export default function BuildWays() {
         {/* Copy */}
         <div>
           <Eyebrow>Two ways to build</Eyebrow>
-          <h2 className="mt-3 text-[clamp(26px,2.5vw,36px)] font-semibold leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h2 className={`${H2} mt-3 text-slate-900 dark:text-white`}>
             Build your list from scratch, or <Accent>improve the one you already have.</Accent>
           </h2>
 

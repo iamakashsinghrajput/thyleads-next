@@ -334,7 +334,7 @@ export default function ProfileSection() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setPos((p) => (p.t + dt >= INPUTS[p.step].dur ? { step: (p.step + 1) % INPUTS.length, t: 0 } : { step: p.step, t: p.t + dt }));
       raf = requestAnimationFrame(loop);

@@ -1,36 +1,26 @@
+/*
+ * Harvin AI blog. Written with the Harvin content-marketer skill (plain, one
+ * idea per post, answer first, no named competitors, no unsourced numbers;
+ * made-up examples are labelled in each post). The 16 posts carried over from
+ * thyleads-project were retired on 29 Nov 2026; their URLs redirect in
+ * next.config.ts.
+ */
+
 export type ContentBlock =
   | string
-  | {
-    type: 'subheading';
-    text: string;
-  }
-  | {
-    type: 'list';
-    items: string[];
-    ordered?: boolean;
-  }
-  | {
-    type: 'image';
-    src: string;
-    alt?: string;
-  }
-  | {
-    type: 'cta';
-    text: string;
-    href?: string;
-  };
+  | { type: 'subheading'; text: string }
+  | { type: 'list'; items: string[]; ordered?: boolean }
+  | { type: 'image'; src: string; alt?: string }
+  | { type: 'table'; head: string[]; rows: string[][] }
+  | { type: 'cta'; text: string; href?: string };
 
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shown under the title and used as the meta description (under 155 characters). */
   excerpt: string;
   category: string;
-  author: {
-    name: string;
-    role: string;
-    image: string;
-    bio: string;
-  };
+  author: { name: string; role: string; image: string; bio: string };
   date: string;
   readTime: string;
   image: string;
@@ -39,3818 +29,1068 @@ export interface BlogPost {
   featured: boolean;
   content: {
     introduction: string | ContentBlock[];
-    sections: {
-      heading: string;
-      content: string | ContentBlock[];
-    }[];
+    sections: { heading: string; content: string | ContentBlock[] }[];
   };
+  /** Also rendered as the post's last section; emitted as FAQPage JSON-LD. */
+  faq?: { q: string; a: string }[];
 }
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "7-best-intent-data-providers-that-sales-teams-trust-in-2026",
-    title: "7 Best Intent Data Providers That Sales Teams Trust in 2026",
-    excerpt: "Cold calling and generic outreach rarely land anymore. Intent data providers have become the tools sales teams rely on to find prospects who are already shopping for what you sell.",
-    category: "Sales Intelligence",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
+    "slug": "good-fit-companies-missing-from-database-search",
+    "title": "Why good-fit companies don't show up in your database search",
+    "excerpt": "Good-fit companies hide under industry labels you'd never search. Three real coffee chains, and a ten-minute check for your own list.",
+    "category": "Finding companies",
+    "author": {
+      "name": "Harvin AI",
+      "role": "B2B company discovery and research",
+      "image": "/harvin-mark.png",
+      "bio": "Harvin AI helps B2B teams find the companies that actually need what they sell, including the ones their database misses. Describe your business once, and it finds companies by what they do, shows why each one fits, and finds the person who decides."
     },
-    date: "Jan 10, 2026",
-    readTime: "6 min read",
-    image: "/blogs/covers/7-best-intent-data-providers-that-sales-teams-trust-in-2026.webp",
-    featured: true,
-    content: {
-      introduction: [
-        "Cold calling and generic outreach rarely land anymore. Intent data providers have become the tools sales teams rely on to find prospects who are already shopping for what you sell."
-        ,
-        "Instead of pitching everyone, sales teams now use intent account sourcing to spot companies actively researching solutions like theirs. The hard part is picking a provider you can trust. With so many options, it's tough to know which features matter and which platforms deliver results instead of promises."
-        ,
-        "So we put together this list of the 7 best intent data providers that sales teams trust in 2026. From Cognism's contact intelligence to 6sense-style AI predictions, we cover what each platform does, how it prices, and which kinds of sales teams get the most out of it."
+    "date": "Nov 29, 2026",
+    "readTime": "4 min read",
+    "image": "/blogs/covers/good-fit-companies-missing-from-database-search.webp",
+    "featured": true,
+    "content": {
+      "introduction": [
+        "Good-fit companies go missing from a database search for a simple reason. The search looks at the industry label on a company's record. That label often describes the company in a way you would never think to search. The company is in the database. Your filter walks straight past it."
       ],
-      sections: [
+      "sections": [
         {
-          heading: "Harvin",
-          content: [
-            "Harvin is a focused player in B2B lead generation, built to deliver conversion-ready meetings for SaaS companies. We launched in 2021 out of Bengaluru and have spent that time building scalable outbound systems that produce measurable results."
-            ,
-            "What sets us apart is the mix of AI-driven personalization, data-centric prospecting, and modern automation. Rather than chasing volume like a typical agency, we focus on conversations that actually convert. That approach has earned the trust of more than 85 companies, including CleverTap, Pazo, VWO, and Dice."
-            ,
-            {
-              type: 'list',
-              items: [
-                'Full visibility through shared prospect pipeline access',
-                'Regular performance metrics and campaign analytics',
-                'A dedicated GTM Engineer on every account'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "Harvin Services Offered",
-          content: [
-            "Harvin offers a full range of lead generation services built for SaaS companies:"
-            ,
-            {
-              type: 'subheading',
-              text: 'B2B Appointment Setting'
-            }
-            ,
-            "Our core service hands qualified prospects to your closing team so they spend their time only on interested leads. It also removes the headache of hiring and keeping junior SDRs."
-            ,
-            {
-              type: 'subheading',
-              text: 'Multi-Channel Outbound Campaigns'
-            }
-            ,
-            "From LinkedIn automation to email, we build campaigns that go past landing in an inbox and start real conversations. Our approach covers:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Email marketing with strong deliverability',
-                'LinkedIn outreach and engagement',
-                'Data-driven prospect identification and enrichment',
-                'AI-enabled personalization at scale'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Waterfall Enrichment Strategy'
-            }
-            ,
-            "We run a layered enrichment process that finds 100K+ valid email addresses every month, so campaigns reach the decision-makers who matter."
-            ,
-            {
-              type: 'subheading',
-              text: 'Full-Service Campaign Management'
-            }
-            ,
-            "Every client gets end-to-end support, including:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'A dedicated GTM Engineer',
-                'Regular progress reviews and performance analysis',
-                'A private Slack channel for fast communication',
-                'Real-time dashboards with sequence visibility and response tracking'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "Harvin Results & Case Studies",
-          content: [
-            "Our data-led approach has produced strong outcomes for clients:"
-            ,
-            {
-              type: 'subheading',
-              text: 'CleverTap Success Story'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                '3X growth in SQLs',
-                '30% success rate',
-                '90+ qualified meetings within 3 months',
-                '60% improvement in pipeline quality and velocity'
-              ]
-            }
-            ,
-            "These numbers show what we care about: not just leads, but opportunities that turn into revenue."
-          ]
-        }
-        ,
-        {
-          heading: "Harvin Pricing",
-          content: [
-            "We don't publish detailed pricing, but here's how it works:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'A performance-based appointment pricing model',
-                'Flexible engagement options based on campaign needs',
-                'Pricing built to deliver ROI at a fraction of the cost of an in-house SDR team'
-              ]
-            }
-            ,
-            "That setup keeps our services within reach for early-stage startups that want to scale without the cost of building a team."
-          ]
-        }
-        ,
-        {
-          heading: "Harvin Pros and Cons",
-          content: [
-            "**Pros:**"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Dedicated focus on what SaaS companies need',
-                'AI-powered personalization that drives real engagement',
-                'Transparent campaign oversight with full visibility',
-                'Data-led methodology with clear performance metrics'
-              ]
-            }
-            ,
-            "**A cost-effective alternative to hiring an in-house SDR team**"
-            ,
-            "**Cons:**"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Primary focus on select markets',
-                'A newer entrant (founded 2021) next to industry veterans',
-                'Current team size (11-50 people) may limit large enterprise coverage',
-                'Best results usually come from a longer partnership'
-              ]
-            }
-            ,
-            "**Harvin Best For**"
-            ,
-            "Harvin works best for:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'SaaS companies looking to scale outbound',
-                'Early-stage startups that need affordable lead acquisition',
-                'Teams struggling with SDR hiring and retention',
-                'Businesses that want AI and automation in their outreach',
-                'Companies that prefer flexible, performance-driven lead generation'
-              ]
-            }
-            ,
-            "Our SaaS focus helps software companies with longer, more involved sales cycles. We put quality conversations ahead of high-volume, low-impact lead generation."
-          ]
-        }
-        ,
-        {
-          heading: "Cognism",
-          content: [
-            "Cognism is one of the stronger intent data providers, built around a B2B sales intelligence platform. At its core, it helps sales teams find and reach high-intent prospects using verified contact data and buying signals."
-            ,
-            {
-              type: 'subheading',
-              text: 'Cognism key features'
-            }
-            ,
-            "Cognism's headline product is Sales Companion, an AI assistant that surfaces account-level data and keeps fresh outreach opportunities in front of you. Its standout feature is Diamond Data, phone-verified mobile numbers that make users three times more likely to actually connect with a prospect."
-            ,
-            "Cognism also folds in Bombora's intent data to spot companies researching solutions in your category. Other features include:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Cognism AI Search for finding prospects with ChatGPT-style text or voice prompts',
-                'Unrestricted access to person and company-level data (subject to fair usage)',
-                'Instant, scheduled, and on-demand CSV enrichment',
-                'Strong international coverage across EMEA, NAM, and APAC',
-                'GDPR and CCPA-compliant data checked against 13 Do-Not-Call lists'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cognism pros and cons'
-            }
-            ,
-            "Pros:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Data quality reported at 30% better than competitors',
-                'Especially strong European coverage, with 180% more contacts in the UK and 250%+ more in France and Germany',
-                'High connection rates, with users reporting an 80% higher connect rate for cold outreach',
-                'Strong customer support, with a 99% satisfaction score'
-              ]
-            }
-            ,
-            "Cons:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Thinner data in APAC compared to US and EU coverage',
-                'Occasional slowness when running large list exports',
-                'No built-in territory assignment management',
-                'Focused on data access more than workflow automation'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cognism pricing'
-            }
-            ,
-            "Cognism offers two main packages:"
-            ,
-            "Grow: Core contact and company data, including phone-verified Diamond Data contacts, target market analytics, and CRM integrations."
-            ,
-            "Elevate: Everything in Grow plus advanced intelligence and signals like hiring trends, funding alerts, technographics, news signals, and intent data."
-            ,
-            "Exact pricing isn't public, but annual contracts typically range from $15,000 to over $100,000 depending on team size, data volume, and features."
-            ,
-            {
-              type: 'subheading',
-              text: 'Cognism best for'
-            }
-            ,
-            "Cognism fits sales teams that value data quality over raw volume. It's especially good for companies targeting European markets, given its EMEA coverage. It also helps teams that keep hitting gatekeepers, since phone-verified mobiles push up connect rates."
-            ,
-            "Companies using Cognism report results like a 40% increase in qualified leads and a 25% improvement in conversion rates. One customer built a 1 million euro pipeline within three months of getting started."
-          ]
-        }
-        ,
-        {
-          heading: "Bombora",
-          content: [
-            "Bombora created the intent data category, building the industry's first data cooperative to collect and analyze B2B research behavior. Its flagship product, Company Surge, measures when companies research specific topics above their normal baseline."
-            ,
-            {
-              type: 'subheading',
-              text: 'Bombora key features'
-            }
-            ,
-            "The foundation of Bombora's offering is its B2B Data Cooperative, which spans more than 5,000 business websites and publications. Across that network, Bombora captures roughly 16 billion content consumption events a month. About 86% of the sites in the Co-op are exclusive to Bombora, so the insights are hard to find elsewhere."
-            ,
-            "Other notable features include:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Topic monitoring across 12,000+ intent topics organized into clusters',
-                'AI-powered topic classification using natural language processing',
-                'Surge scoring that flags when research activity passes baseline levels',
-                'Weekly data refreshes to keep insights current',
-                'Privacy-first, consent-driven data collection'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Bombora pros and cons'
-            }
-            ,
-            "Pros:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'High-quality data from premium sources',
-                'Solid CRM integrations with Salesforce and HubSpot',
-                'Strong customer service team',
-                'Ethical, consent-based data practices'
-              ]
-            }
-            ,
-            "Cons:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Account-level insights only, no individual contact information',
-                'Enterprise pricing that can be steep for smaller teams',
-                'Setup can take time',
-                'Topic coverage may be too broad for niche industries'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Bombora pricing'
-            }
-            ,
-            "Bombora doesn't publish its pricing. Reports suggest contracts often run into five figures a year, and one marketplace analysis puts the median buyer at about $25,000 annually. That makes it a fit for mid-market and enterprise teams with real budget."
-            ,
-            {
-              type: 'subheading',
-              text: 'Bombora best for'
-            }
-            ,
-            "Bombora is best for mid-market and enterprise companies that want reliable account-level intent data. Since the platform is good at spotting which businesses are researching solutions, teams can put their outreach toward the most promising accounts. Companies using Bombora have reported doubled reply rates and 50% lower cost-per-lead."
-            ,
-            "In short, Bombora suits companies with well-defined target markets and established sales processes that want to work smarter by focusing on accounts showing genuine buying signals."
-          ]
-        }
-        ,
-        {
-          heading: "Lead Forensics",
-          content: [
-            "Lead Forensics turns anonymous website traffic into sales opportunities through visitor identification. Unlike standard analytics, it reveals which businesses visit your site and surfaces contact information for decision-makers at those companies."
-            ,
-            {
-              type: 'subheading',
-              text: 'Lead Forensics key features'
-            }
-            ,
-            "Lead Forensics claims the world's largest wholly owned B2B matched IP address database. That technology identifies visiting companies in real time and gives you a view into their browsing behavior. The platform offers:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Instant access to business visitor details, including contact information for relevant decision-makers',
-                'Page-level insight into which content engaged visitors and for how long',
-                'Customizable real-time alerts when high-value prospects visit',
-                'Filtering by firmographics like industry and location',
-                'Unlimited user access with no per-seat pricing'
-              ]
-            }
-            ,
-            "It also has plenty of integration options, from simple one-way connections to fuzzy matching with leading CRMs."
-            ,
-            {
-              type: 'subheading',
-              text: 'Lead Forensics pros and cons'
-            }
-            ,
-            "Pros:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Turns anonymous traffic into identifiable business opportunities',
-                'Provides contact details to start outreach',
-                'Shows which pages a prospect spent time on',
-                'Unlimited logins with no per-user costs'
-              ]
-            }
-            ,
-            "Cons:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'No publicly disclosed pricing',
-                'Data accuracy can vary, especially outside the UK',
-                'The interface takes some training to learn',
-                'Identifies companies, not individual visitors'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Lead Forensics pricing'
-            }
-            ,
-            "Lead Forensics offers two main plans, neither with public pricing:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Essential, for small and medium businesses, with basic visitor identification, contact data, and lead management',
-                'Automate, for enterprise teams, adding advanced CRM integration, custom workflows, and Orchestrator technology for sequencing actions'
-              ]
-            }
-            ,
-            "Based on third-party reports, contracts typically range from $250 to several thousand dollars a month depending on your website traffic volume."
-            ,
-            {
-              type: 'subheading',
-              text: 'Lead Forensics best for'
-            }
-            ,
-            "Lead Forensics works best for B2B sales teams that want to capture traffic that never converts through forms or downloads. It's strongest for companies focused on:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Finding new leads among website visitors',
-                'Upselling existing customers who show renewed interest',
-                'Reconnecting with lapsed customers browsing the site again',
-                'Supporting account-based marketing'
-              ]
-            }
-            ,
-            "For teams that care more about website visitor insight than broad intent signals, Lead Forensics gives targeted intelligence about businesses engaging with your content."
-          ]
-        }
-        ,
-        {
-          heading: "Demandbase",
-          content: [
-            "Demandbase uses AI to help B2B companies find and engage high-potential accounts through its account-based marketing platform. As one of the better-known intent data providers, it monitors nearly 3 million pages and 575,000+ intent keywords to detect buying signals."
-            ,
-            {
-              type: 'subheading',
-              text: 'Demandbase key features'
-            }
-            ,
-            "At its core, Demandbase offers AI Account Summaries that surface account details like ICP fit and engagement level in seconds. The platform also includes:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Prescriptive Sales Dashboards with real-time insight into account behavior and intent',
-                'Account signals that show who is interested and why',
-                'A Buying Groups feature to surface decision-makers and relevant contacts',
-                'Intent monitoring that tracks the browsing patterns of prospective buyers',
-                'A data integration hub that connects with major CRMs and marketing automation platforms'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Demandbase pros and cons'
-            }
-            ,
-            "Pros:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Easy to navigate, even for first-time users',
-                'Full ABM capabilities with a unified account view',
-                'Strong customer satisfaction, with a 4.4/5 rating from user reviews',
-                'AI-driven insights that cut research time'
-              ]
-            }
-            ,
-            "Cons:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Enterprise pricing that may be too high for smaller teams',
-                'Implementation and training may carry extra fees',
-                'A broad ecosystem that needs dedicated people to run well',
-                'A learning curve to get the most from every feature'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Demandbase pricing'
-            }
-            ,
-            "Demandbase One uses a two-part pricing structure:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'A platform fee covering core software and services',
-                'A flat per-user fee that makes scaling easy'
-              ]
-            }
-            ,
-            "Exact prices aren't public, but small businesses (around 200 employees) typically spend $18,000-$32,000 a year, mid-market firms (around 1,000 employees) $43,000-$61,000, and large enterprises often more than $100,000. The median annual investment is roughly $65,000."
-            ,
-            {
-              type: 'subheading',
-              text: 'Demandbase best for'
-            }
-            ,
-            "Demandbase works best for enterprise or high-growth mid-market companies with real marketing budget. It's also a good fit for:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'B2B teams that need unified data across sales and marketing',
-                'Companies with six or seven-figure deals that justify the spend',
-                'Teams that need full account intelligence and intent data',
-                'Organizations aligning marketing and sales around target accounts'
-              ]
-            }
-            ,
-            "The platform especially helps businesses spot in-market accounts before competitors and reach the whole buying committee with personalized messaging."
-          ]
-        }
-        ,
-        {
-          heading: "ZoomInfo",
-          content: [
-            "ZoomInfo processes over 1.5 billion data points a day and captures 58 million intent signals a week from sources well beyond traditional bidstream data. As a market leader in B2B intelligence, it helps sales teams find and engage prospects showing active buying behavior."
-            ,
-            {
-              type: 'subheading',
-              text: 'ZoomInfo key features'
-            }
-            ,
-            "ZoomInfo's platform stands out for real-time B2B intent signals that refresh daily, where many competitors update weekly. Core capabilities include:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'More than 12,000 intent topics sourced from 5,000 B2B sites',
-                'ZoomInfo Copilot, an AI feature that recommends who to contact and when',
-                'Guided Intent, which finds topics closely tied to past wins',
-                'Smooth CRM integration with Salesforce and HubSpot',
-                'Multi-source signals including web activity, job changes, and technographic shifts'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'ZoomInfo pros and cons'
-            }
-            ,
-            "Pros:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Industry-leading data depth, with 420M+ contact profiles and 110M+ company records',
-                'A clean interface with strong ease-of-use ratings (4.3/5)',
-                'Real-time alerts for engagement spikes or decision-maker job changes',
-                'Wide integration options, with 41+ native integrations'
-              ]
-            }
-            ,
-            "Cons:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Pricing that is complex and not transparent',
-                'A steep learning curve for new users',
-                'A limited free trial with access to only ten contacts',
-                'High cost that can be out of reach for smaller businesses'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'ZoomInfo pricing'
-            }
-            ,
-            "ZoomInfo offers several tiers:"
-            ,
-            "ZoomInfo Lite: Free plan with 10 credits a month and basic features"
-            ,
-            "Professional: From $14,995 a year with 5,000 bulk credits for up to three users"
-            ,
-            "Advanced: From $24,995 a year with 10,000 bulk credits plus 1,000 monthly credits per user"
-            ,
-            "Elite: From $39,995 a year with full features and unlimited add-ons"
-            ,
-            {
-              type: 'subheading',
-              text: 'ZoomInfo best for'
-            }
-            ,
-            "ZoomInfo fits mid-market to enterprise B2B companies that need intent data tied to a deep contact database. It's especially good for teams that need:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Fast-moving data with daily updates for quick outreach',
-                'Unified intelligence across sales and marketing',
-                'Advanced search for precise targeting',
-                'Enterprise-grade security with SOC 2 and ISO 27001 certification'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "Lead Onion",
-          content: [
-            "Lead Onion is a newer name among intent data providers. It pulls data from 24 different intent sources into one platform and tracks over 50 billion intent signals to find in-market companies. Its AI-powered Research Quadrant shows where a prospect sits in the buying journey."
-            ,
-            {
-              type: 'subheading',
-              text: 'Lead Onion key features'
-            }
-            ,
-            "The flagship feature is the Research Quadrant, where an AI agent named Aimee scans billions of signals to predict the top 10% of in-market companies. Other standout capabilities include:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Access to 209+ million verified contacts and 20+ million company profiles',
-                'Real-time IP matching that turns anonymous website visitors into identifiable leads, plus person-based intent that flags individual buyers researching your solution',
-                'An auto-reveal feature that surfaces decision-makers at companies showing intent spikes'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Lead Onion pros and cons'
-            }
-            ,
-            "Pros:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Multi-source intent data in one place',
-                'A user-friendly interface',
-                'Real-time alerts for fast engagement',
-                'Automation that streamlines workflows'
-              ]
-            }
-            ,
-            "Cons:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'A limited track record next to established competitors',
-                'Some users report results below expectations',
-                'A feature set that takes some training',
-                'Implementation can take time'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Lead Onion pricing'
-            }
-            ,
-            "Starting at $617.19 a month, Lead Onion brings enterprise-level intent data within reach of smaller teams. The platform includes a 7-day trial with 100 free leads."
-            ,
-            {
-              type: 'subheading',
-              text: 'Lead Onion best for'
-            }
-            ,
-            "Lead Onion works best for B2B companies that want to automate intent-driven prospecting. It serves both marketing teams tracking buyer behavior and sales teams that need fast alerts when research activity spikes."
-          ]
-        }
-      ]
-    }
-  },
-  {
-    slug: "5-best-email-outreach-service-providers-2026-edition",
-    title: "5 Best Email Outreach Service Providers (2026 Edition)",
-    excerpt: "Email outreach is still the channel most B2B SaaS and tech companies rely on to book meetings. When it works, it's predictable.",
-    category: "Email Outreach",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder and CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "May 10, 2026",
-    readTime: "5 min read",
-    image: "/blogs/covers/5-best-email-outreach-service-providers-2026-edition.webp",
-    cardImage: "/blogs/covers/5-best-email-outreach-service-providers-2026-edition.webp",
-    hideHeroImage: true,
-    featured: false,
-    content: {
-      introduction: [
-        "Email outreach is still the channel most B2B SaaS and tech companies rely on to book meetings. When it works, it's predictable. When it doesn't, the problem is rarely the channel. It's usually the data quality, the domain health, or how personalized the messaging actually is. Woodpecker's analysis of over 20 million cold emails found that campaigns with advanced personalization average a 17% reply rate compared to 7% for generic outreach. Yet 57% of buyers say most sales outreach still feels impersonal.",
-        "Running all of that in-house takes more than a good copywriter. You need verified contact data, warmed domains, ICP-specific sequencing, and someone who can read what reply rates are actually telling you.",
-        "More B2B teams are outsourcing this to specialized email outreach service providers as a result. Below are five worth evaluating, with honest trade-offs on each.",
-
-        {
-          type: 'image',
-          src: "/blogs/figures/email-outreach-providers-compared.webp",
-          alt: "best email outreach service providers",
-        }
-      ],
-      sections: [
-        {
-          heading: "Harvin: Best Overall Email Outreach Partner for B2B. SaaS",
-          content: [
-            "Harvin focuses specifically on SaaS and B2B tech companies. That matters because outbound for SaaS looks different from outbound for a staffing firm. The ICP is narrower, the sales cycle is longer, and the messaging has to reach a specific kind of decision-maker.",
-            "The core of how Harvin operates is the Waterfall Enrichment Engine, which pulls contact data from multiple sources and cross-verifies each record. That process keeps bounce rates low and protects domain reputation across campaigns. Domain warm-up, done properly, can improve email deliverability by up to 80%, and Harvin treats it as a launch requirement rather than a setup checkbox. Harvin has worked with 70+ SaaS clients and verifies over 100,000 emails per month. Outreach runs across email and LinkedIn, and each client gets a dedicated GTM engineer plus a shared Slack channel for live updates.",
-            {
-              type: 'image',
-              src: "/blogs/figures/waterfall-enrichment-engine.webp",
-              alt: "Waterfall Enrichment Engine"
-            },
-
-            "In practice, what this means is that you're not handing off a brief and waiting for a monthly report. The feedback loop is tighter.",
-            {
-              type: 'subheading',
-              text: 'Key features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Multi-layered ICP research and segmentation',
-                'Waterfall data enrichment across multiple sources (100K+ verified emails/month)',
-                'Domain warm-up and spam protection',
-                'Custom email scripts with A/B variants',
-                'Personalization based on firmographics and buying signals',
-                'Real-time campaign dashboards'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Full-service outbound, no internal SDR hiring required',
-                'Specialized in SaaS, not a generalist agency taking any client',
-                'Transparent reporting with weekly dashboards'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Selective onboarding, limited capacity at any given time',
-                'Works best over a 3-4 month engagement, not a one-month test'
-              ]
-            },
-            "**Best for:** SaaS companies that want predictable qualifies pipeline without building an internal outbound function."
-          ]
-        }
-        ,
-        {
-          heading: "Mailshake Services: Managed Email Outreach for Simpler Campaigns",
-          content: [
-            "Mailshake is better known as a software platform, but the company also runs managed outreach campaigns through its services team. The setup is fast, the platform is familiar to most sales teams, and the pricing is accessible compared to full-service agencies.",
-            "The trade-off is depth. Mailshake works well for broad ICP targeting and straightforward sequences. For campaigns that need heavy personalization or nuanced segmentation, the output becomes generic."
-            ,
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Customized sequences',
-                'Lead list building',
-                'Domain warmup',
-                'Deliverability monitoring',
-                'Fully Managed through the Mailshake platform'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Low barrier to entry and fast setup',
-                'More affordable than larget agencies',
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Limited personalization capabilities',
-                'Data quality depends on third-party sources',
-                'Not suited for complex segmentation'
-              ]
-            },
-            "**Best for:** Small businesses and agencies running simple, broad outreach that needs to go live quickly."
-          ]
-        }
-        ,
-        {
-          heading: "Belkins: Email Outreach for Enterprise and High-Ticket Sales",
-          content: [
-            "Belkins invests heavily in the research phase. For each account, their team manually maps the ICP, identifies decision-makers, and builds contact data by hand rather than pulling from a database. That approach is slower, but for companies selling into enterprise or mid-market accounts with five or six-figure deal sizes, the precision is worth the cost.",
-            "The onboarding timeline typically runs 3-6 months before you see meaningful results. Belkins is not a good fit for early-stage companies looking for fast iteration.",
-
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Custom cold email campaigns',
-                'Manual research for high-value accounts',
-                'Appointment setting',
-                'SDR-as-a-Service',
-                'Sales pipeline optimization'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Deep account-level personalization',
-                'Well-suited for complex, long-cycle sales',
-                'Professional sequencing and research process'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'High cost relative to other options',
-                'Longer onboarding timeline',
-                'Requires a minimum 3–6 month commitment'
-              ]
-            }
-            ,
-
-            "**Best for:** B2B companies with enterprise deals sizes and buyers whi need a tailored approach."
-          ]
-        }
-        ,
-        {
-          heading: "Sopro: GDPR-Compliant Email Outreach for EU and UK Markets",
-          content: [
-            "Sopro builds prospect lists manually and runs outreach campaigns that meet GDPR requirements. That compliance focus is what makes them the natural fit for companies selling into Europe, where data privacy rules carry real penalties.",
-            "They assign a dedicated account manager to each client and build every prospect list by hand, which keeps data quality high. The limitation is channel scope: Sopro does not run LinkedIn or phone-based outreach, so if your workflow depends on multi-channel touchpoints, you will need to layer in another tool.",
-
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Human-built prospect lists',
-                'GDPR-compliant outreach',
-                'Dedicated account managers',
-                'Personalized email sequences',
-                'Real-time campaign dashboards'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'High accuracy on prospect research',
-                'Fully compliant data and outreach processes',
-                'Strong filtering for prospect quality'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'More expensive than budget services',
-                'Not ideal for the US calling-based workflows',
-                'No heavy LinkedIn or calling outreach'
-              ]
-            }
-            ,
-            "**Best for:** B2B companies in fintech, consulting, or HR tech targeting buyers in the EU or UK where compliance is non-negotiable."
-          ]
-        }
-        ,
-        {
-          heading: "CIENCE: High-Volume Multi-Channel Email Outreach at Scale",
-          content: [
-            "CIENCE is built for scale. If you're targeting multiple geographies, running campaigns across email, phone, and social simultaneously, and need to reach thousands of contacts per month, CIENCE has the infrastructure for it. The company runs managed SDR teams and can scale outreach to 10,000+ contacts per month.",
-            "The trade-off is personalization. At high volume, outreach becomes more systematic. CIENCE works best when the total addressable market is large enough that a broad approach still generates sufficient pipeline.",
-
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Fully managed outbound',
-                'Multichannel outreach (email + phone + social)',
-                'Managed SDR teams',
-                'High-volume list building',
-                'Campaign playbooks and structured reporting'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Scalable to 10,000+ contacts',
-                'Strong research capabilites',
-                'Good fit for enterprise teams running multi-market campaigns'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Expensive',
-                'Volume-oriented than personalization-oriented',
-                'Best performance requires long-term contracts'
-              ]
-            }
-            ,
-            "**Best for:** Large B2B companies running multi-geography outreach that need scale over surgical precision."
-          ]
-        }
-        ,
-        {
-          heading: "Which Email Outreach Service Provider Is Right for You?",
-          content: [
-            "The right choice depends on what is actually failing in your outreach right now.",
-            "If data quality and deliverability are the problem and you are selling SaaS into a specific ICP, Harvin is purpose-built for that. If you need enterprise-level account research for high-ticket deals, Belkins earns the longer timeline and higher cost. If you operate in Europe and compliance is the first filter, Sopro is the cleaner option. For simple campaigns without complexity, Mailshake is a fast, affordable starting point. For multi-geography outreach at volume, CIENCE has the infrastructure.",
-
-            "Want to see how Harvin would approach your specific ICP and market?",
-            {
-              type: 'cta',
-              text: 'Book a strategy call',
-              href: '/contact'
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    slug: "top-5-lead-generation-companies-for-2026",
-    title: "Top 5 Lead Generation Companies for 2026",
-    excerpt: "Finding qualified prospects remains the biggest challenge for businesses. Here are the top lead generation companies delivering measurable results across different industries.",
-    category: "Lead Generation",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "May 20, 2026",
-    readTime: "5 min read",
-    image: "/blogs/covers/top-5-lead-generation-companies-for-2026.webp",
-    cardImage: "/blogs/covers/top-5-lead-generation-companies-for-2026.webp",
-    hideHeroImage: true,
-    featured: false,
-    content: {
-      introduction: [
-        "Lead generation is still one of the top three challenges B2B marketing teams report year after year. According to HubSpot's 2026 State of Marketing report, 30% of marketers say generating leads remains a primary challenge and that's after years of investment in tools, automation, and content. The problem for most teams isn't the volume of leads. It's that the contacts don't convert because the targeting was off, the timing was wrong, or the message didn't match where the buyer actually was.",
-        "Outsourcing lead generation to a specialist changes that equation. The five companies below approach the problem differently. Some are built for scale, some for precision, and one is built specifically for SaaS outbound. Here is how they compare.",
-        {
-          type: 'image',
-          src: "/blogs/figures/lead-generation-companies-2026.webp",
-          alt: "Top lead generation companies for 2026",
-        },
-      ],
-      sections: [
-        {
-          heading: "Harvin: Best Lead Generation Company for B2B SaaS Outbound",
-          content: [
-            "Harvin focuses on one thing: outbound pipeline for SaaS and B2B tech companies. That specialization means the ICP research, sequencing, and follow-up logic are all calibrated for software sales cycles, not repurposed from a generic B2B playbook.",
-            "The results from a recent client engagement show what this looks like in practice. Working with CleverTap, Harvin delivered 90+ qualified appointments in three months, a 3x increase in SQLs, a 30% closure rate on those meetings, and a 60% improvement in pipeline quality and velocity. Those are the numbers that mattered to the sales team, not just activity metrics.",
-            "The data infrastructure behind each campaign is the Waterfall Enrichment Engine, which cross-verifies contacts across multiple sources and produces 100,000+ valid emails per month. Bad contact data is one of the fastest ways to damage domain reputation, so this step happens before any email goes out, not as an afterthought.",
-            "Each client gets a dedicated GTM engineer, weekly performance syncs, and a shared Slack channel for live campaign updates.",
-
-            {
-              type: 'subheading',
-              text: 'Key Services'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Multi-layered ICP research and segmentation',
-                'Waterfall data enrichment(100k+ verified emails/month',
-                'Domain warm-up and deliverability management',
-                'Email and Linkedin Outreach',
-                'Real-time campaign dashboards with sequence and response tracking'
+          "heading": "Three coffee chains, three labels",
+          "content": [
+            "Take three coffee chains. Each one sells coffee from shops on busy streets.",
+            {
+              "type": "table",
+              "head": [
+                "Company",
+                "Industry on its LinkedIn company page"
               ],
+              "rows": [
+                [
+                  "Cafe Coffee Day",
+                  "Retail"
+                ],
+                [
+                  "Black Sheep Coffee",
+                  "Food and Beverage Services"
+                ],
+                [
+                  "Scooter's Coffee",
+                  "Food & Beverages"
+                ]
+              ]
             },
-
+            "These are the labels shown on each company's own page, checked in November 2026.",
+            "None of the three is listed under Restaurants. Say you sell ordering software to café chains. Filter by Restaurants and you get none of them. Filter by Retail and you get one. Whichever label you pick, you miss at least two.",
+            "Nobody made a mistake here. Each company chose a label that is true. A coffee chain is a retailer. It is also a food business. An industry field holds one label, and a business is more than one thing."
+          ]
+        },
+        {
+          "heading": "It isn't only coffee",
+          "content": [
+            "The same thing happens in every market. Here are two made-up examples of the kind we see often.",
+            "A pharmacy chain runs its own fleet of delivery vans. It is listed under Healthcare. A company that sells routing software will never find it under Logistics.",
+            "A design studio has staff in five countries. It is listed under Design Services. A company that sells payroll for global teams would want to meet it, and no filter points there.",
+            "In both cases the label is correct. It just answers a different question from the one a seller is asking."
+          ]
+        },
+        {
+          "heading": "Why a label can't describe a business",
+          "content": [
+            "Ask a sales leader who their best customers are and you get a detailed answer. \"Chains with more than twenty shops. Opening new sites. Taking orders on an app.\"",
+            "Now ask a database for those companies. The answer shrinks to a few filters: industry, size, revenue, location.",
+            "The facts that decide whether a company will buy are business facts. How many shops does it run? Does it sell online? Does it take payments from abroad? A directory field rarely holds those.",
+            "So the list matches the filter. It does not match the need."
+          ]
+        },
+        {
+          "heading": "What it costs you",
+          "content": [
+            "You can't see a company you never searched for. That is why this problem hides so well. The list looks full. The campaign goes out. Replies are thin, and the team blames the email.",
+            "Teams using Harvin AI found that four in ten of their best-fit companies weren't in their database at all.",
+            "Source: results reported by Harvin AI customers, 2025–2026."
+          ]
+        },
+        {
+          "heading": "How to check your own list in ten minutes",
+          "content": [
             {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Pick your five best customers.",
+                "Look up each one in the database you use. Write down the industry label on its record.",
+                "Count the different labels.",
+                "Open the filter behind your last list. How many of those labels did it include?"
+              ]
+            },
+            "Say your five best customers sit under three labels and your filter used one. You have found the gap. Every list built on that filter has the same hole."
+          ]
+        },
+        {
+          "heading": "What to do about it",
+          "content": [
+            "Start from the business, then choose filters. Three habits help.",
+            "**Search by what the company does.** Use the words a company uses for itself: \"café chain\", \"coffee shops\", \"stores in 12 cities\". A search of company descriptions catches what an industry filter drops.",
+            "**Search every label your customers carry.** If your best customers are filed under three labels, your next search needs all three.",
+            "**Check the fact that decides fit.** For a chain, count the locations. For an online brand, look at monthly users. That takes research, company by company. It is slow, and it is where good lists come from.",
+            "Harvin AI grew out of that slow work. Over four years at Thyleads, the team worked with nearly 80 B2B companies. Finding more companies was rarely the hard part. The hard part was turning what a client knew about a good customer into the actual companies to call."
+          ]
+        },
+        {
+          "heading": "Where Harvin AI fits",
+          "content": [
+            "Harvin AI does that research for you. You describe your business once: what you sell, who bought, and who didn't. It finds companies by what they do, whatever label they carry. Then it shows why each one fits, in reasons you can check.",
+            "Your best customer isn't missing. It's listed under the wrong industry.",
+            "Start free at harvin.ai."
+          ]
+        },
+        {
+          "heading": "Questions people ask",
+          "content": [
+            "**Is my database wrong?** Usually not. The record is accurate. One industry label can't say everything a company does, so a filter on that label leaves good companies out.",
+            "**Why not add more industries to the filter?** It helps, and you should. But it also pulls in many companies that don't fit. You still need to check what each company does.",
+            "**How do I know which labels my buyers sit under?** Look up your best customers and write the labels down. Start with five. The spread will tell you how much your filter misses."
+          ]
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "Is my database wrong?",
+        "a": "Usually not. The record is accurate. One industry label can't say everything a company does, so a filter on that label leaves good companies out."
+      },
+      {
+        "q": "Why not add more industries to the filter?",
+        "a": "It helps, and you should. But it also pulls in many companies that don't fit. You still need to check what each company does."
+      },
+      {
+        "q": "How do I know which labels my buyers sit under?",
+        "a": "Look up your best customers and write the labels down. Start with five. The spread will tell you how much your filter misses."
+      }
+    ]
+  },
+  {
+    "slug": "find-the-buyer-when-a-job-title-search-fails",
+    "title": "How to find the buyer when a job-title search fails",
+    "excerpt": "The person who decides rarely has the title you typed. Search by what the role does, check seniority, and test your list in ten minutes.",
+    "category": "Finding the buyer",
+    "author": {
+      "name": "Harvin AI",
+      "role": "B2B company discovery and research",
+      "image": "/harvin-mark.png",
+      "bio": "Harvin AI helps B2B teams find the companies that actually need what they sell, including the ones their database misses. Describe your business once, and it finds companies by what they do, shows why each one fits, and finds the person who decides."
+    },
+    "date": "Nov 29, 2026",
+    "readTime": "4 min read",
+    "image": "/blogs/covers/find-the-buyer-when-a-job-title-search-fails.webp",
+    "featured": false,
+    "content": {
+      "introduction": [
+        "A job-title search fails because titles describe a company's org chart, not who owns your problem. The person who decides might be called \"Director of Store Experience\" when you searched \"Head of Operations\". Search by what the role does, check two or three title variants, and confirm the owner before you write to anyone."
+      ],
+      "sections": [
+        {
+          "heading": "Why the obvious title comes back empty",
+          "content": [
+            "Every company names jobs its own way. A title is chosen by the person who wrote the job post, not by a standard. Two firms with the same problem can give its owner two titles that share no words at all.",
+            "Say you sell software that plans staff shifts. You search \"Head of Operations\" at a chain of 60 gyms. You find one person. Their profile says they run finance and property. The person who builds the weekly rota sits two rows down, listed as \"Workforce Planning Lead\". Your search never saw them, because no word in their title matched yours.",
+            "This is a made-up example, but the pattern is common. The keyword matched a title. It did not match the job."
+          ]
+        },
+        {
+          "heading": "The three ways a title search goes wrong",
+          "content": [
+            "**The title is too broad.** \"Operations\" covers trucks, stores, finance and IT. A search for it returns people who will never buy from you.",
+            "**The title is too local.** Some companies use house words: \"Experience\", \"Excellence\", \"Enablement\". A search for the standard word misses them.",
+            "**The title is one company up.** At a brand owned by a group, the person who decides may be listed under the group. The brand's own page shows nobody with your title.",
+            "Each of these looks the same in your list: a company with no contact, or a contact who doesn't reply."
+          ]
+        },
+        {
+          "heading": "How to search by what the role does",
+          "content": [
+            "Start from the work, not the word. Write down what your buyer does on a normal Tuesday. For the shift-planning seller, that might be \"builds the staff rota, approves overtime, handles store hours\".",
+            "Then turn each task into the words people use in titles:",
             {
-              type: 'list',
-              items: [
-                'Full outbound operation, no SDR hiring required',
-                'Specilized in SaaS, not a generalist agency',
-                'Specific, verifiable case study results',
+              "type": "table",
+              "head": [
+                "What the buyer does",
+                "Words to search"
               ],
-            },
-
-            {
-              type: 'subheading',
-              text: 'Cons'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Selective onboarding, capacity is limited',
-                'Best result require a 3-4 month engagement minimum'
+              "rows": [
+                [
+                  "Builds the staff rota",
+                  "workforce, scheduling, rota, staffing"
+                ],
+                [
+                  "Runs the stores day to day",
+                  "store operations, retail operations, field"
+                ],
+                [
+                  "Owns the cost of labour",
+                  "labour, people operations, workforce planning"
+                ]
               ]
             },
-
-            "**Best for:** SaaS companies that need qualified pipeline without building an internal SDR function.",
-          ]
-        }
-        ,
-        {
-          heading: "CIENCE: Multi-Channel Lead Generation at Enterprise Scale",
-          content: [
-            "CIENCE runs outbound for mid-market and enterprise companies across email, phone, social, and web simultaneously. Founded in 2015 and based in San Diego, the company has over 1,300 staff across the US, Mexico, the Philippines, and Europe, and has appeared on the Inc. 5000 list of fastest-growing private companies multiple years running.",
-            "The model starts with research. Dedicated teams build custom prospect lists based on a client's ICP before any outreach begins. CIENCE offers five product lines covering the full outbound stack: GO Data (custom list building), GO Digital (multichannel campaigns), GO Show (appointment setting), GO SDR (dedicated sales reps), and GO Chat (website visitor qualification).",
-            "Average engagements run between $5,000 and $8,000 per month with a 3-month minimum. At that price point, CIENCE makes more sense for established teams than early-stage startups.",
-
-            {
-              type: 'subheading',
-              text: 'Key services'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Custom prospect list building',
-                'Multichannel outbound across email, phone, and social',
-                'Dedicated SDR teams',
-                'Account-based marketing campaigns',
-                'Website visitor engagement and qualification'
-              ]
-            },
-
-            {
-              type: 'subheading',
-              text: 'Pros'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Strong research infrastructure before outreach starts.',
-                'Covers every major outbound channel in one engagement.',
-                'Proven at enterprise scale with detailed reporting'
-              ]
-            },
-
-            {
-              type: 'subheading',
-              text: 'Cons'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Higher price point, leass suited to small budgets',
-                'Longer setup period before campaigns go live'
-              ]
-            },
-
-            "**Best for:** Mid-market and enterprise B2B companies running multi-channel outbound across multiple industries or geographies."
-          ]
-        }
-        ,
-        {
-          heading: "Belkins: Personalized Email Lead Generation for High-Ticket B2B Sales",
-          content: [
-            "Belkins was founded in 2016 in Delaware and has grown to over 200 people. They specialize in personalized cold email campaigns for B2B technology companies, with a focus on enterprise and mid-market accounts where deal sizes are above $10,000.",
-            "The approach that separates them from volume-focused agencies is the research depth before any email goes out. Rather than pulling from a database, Belkins researchers manually build prospect lists for each account. That slows the process down but keeps targeting tight enough that their reported average email open rate is 47%. That figure doesn't come with a published methodology, so treat it as a directional benchmark rather than a guarantee.",
-            "Campaign launch typically takes two weeks from signing. Most clients sign 6-month contracts, with 3-month pilots available for new engagements.",
-
-            {
-              type: 'subheading',
-              text: 'Key services'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Appointment Setting',
-                'Personlized cold email campaigns',
-                'LinkedIn outreach',
-                'Contact dataase development',
-                'SDR-as-a-Service'
-              ]
-            },
-
-            {
-              type: 'subheading',
-              text: 'Pros'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Account-level personalization before campaigns launch',
-                'Fast setup relative to other full-service agencies',
-                'Clear specialization in SaaS, fintech, and IT services'
-              ]
-            },
-
-            {
-              type: 'subheading',
-              text: 'Cons'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Higher price point',
-                'Primarily email-focused despite multi-channel positioning',
-                'Minimum 3-month commitment'
-              ]
-            },
-
-            "**Best for:** B2B tech companies with deal sizes above $10,000 tageting buyers in North America and Eupore."
-          ]
-        }
-        ,
-        {
-          heading: "Martal Group: Lead Generation for Technology Companies Expanding into New Markets",
-          content: [
-            "Martal Group runs a sales-as-a-service model where dedicated SDRs work as extensions of the client's sales team rather than as a separate vendor. The company focuses on B2B technology companies and has particular experience helping North American tech businesses enter new geographic markets.",
-            "They use a mix of proprietary tools and established platforms like HubSpot and Salesforce to manage outreach and track performance. Standard contracts run 6 months. Their model works best for companies with average deal values above $15,000 and well-defined technical products, where the SDR needs enough product knowledge to have a real conversation with a technical buyer."
-            ,
-            {
-              type: 'subheading',
-              text: 'Key services'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Dedicated SDR teams integrated with client processes',
-                'Appointment setting and qualification',
-                'Multi-channel outreach campaigns',
-                'International market expansion support',
-                'CRM management and optimization'
-              ]
-            },
-
-            {
-              type: 'subheading',
-              text: 'Pros'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Strong fit for SaaS and cloud infrastructure companies',
-                'Practical experience in international market entry',
-                "Campaign scaling adjusts based on what's working"
-              ]
-            },
-
-            {
-              type: 'subheading',
-              text: 'Cons'
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Focused on technology, limited experience in other sectors',
-                'Higher minimum engagement costs',
-                "6-month standard contracts"
-              ]
-            },
-
-
-            "**Best for:** B2B technology companies with defined products and deal values above $15,000 particularly those expanding into new markets."
-          ]
-        }
-        ,
-        {
-          heading: "SalesRoads: B2B Appointment Setting Through Phone Outreach",
-          content: [
-            "SalesRoads has been running outbound appointment setting since 2006, which gives them a longer operating history than every other company on this list. Their focus is narrow: converting cold prospects into qualified meetings through phone outreach, handled by US-based representatives.",
-            "That narrowness is a trade-off. SalesRoads does not try to cover every channel. Phone outreach is the core, with email follow-up to support it. For industries where a phone call still opens doors professional services, financial services, healthcare technology this focused approach works. For companies wanting fully automated multi-channel sequences, it is the wrong fit.",
-            "Minimum engagement is three months. They work across professional services, software, healthcare technology, and financial services.",
-
-            {
-              type: "subheading",
-              text: 'Key services'
-            },
-
-            {
-              type: "list",
-              items: [
-                'Outbound appointment setting via phone',
-                'Lead qualification and nurturing',
-                'Targeted database building',
-                'Event and webinar recruitment'
-              ]
-            },
-
-            {
-              type: "subheading",
-              text: 'Pros'
-            },
-
-            {
-              type: "list",
-              items: [
-                'US-based representatives with string communication quality',
-                'Long track record in complex B2B sales environments',
-                'Focused on meeting quality over raw volume'
-              ]
-            },
-
-            {
-              type: "subheading",
-              text: 'Cons'
-            },
-
-            {
-              type: "list",
-              items: [
-                'Phone-only limits channel coverage compared to other providers',
-                'Higher price point for the scope offered',
-                'Limited international coverage'
-              ]
-            },
-
-            "**Best for:** B2B companies where phone conversations remain part of the sales process and qualifies meeting quality matters more than volume",
-
-            {
-              type: 'subheading',
-              text: 'Which Lead Generation Company Is Right for You?'
-            },
-
-            "The decision comes down to where your pipeline is actually breaking.",
-            "If you are a SaaS company that needs a full outbound operation without hiring SDRs, Harvin is purpose-built for that. If you need enterprise-scale outreach running simultaneously across email, phone, and social, CIENCE has the infrastructure for it. For personalized email campaigns targeting buyers with deal sizes above $10,000, Belkins fits cleanly. If you are a technology company entering a new market or needing dedicated SDR coverage that integrates with your existing team, Martal Group's model works for that. And if phone-based appointment setting is the core need in a complex B2B environment, SalesRoads has been doing that longer than most.",
-
-          ]
-        }
-      ]
-    }
-  },
-  {
-    slug: "5-best-data-enrichment-service-providers-2026-edition",
-    title: "5 Best Data Enrichment Service Providers (2026 Edition)",
-    excerpt: "Good outbound campaigns start with good data. If your contact list is stale, emails bounce.",
-    category: "Data Enrichment",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder. & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "May 5, 2026",
-    readTime: "5 min read",
-    image: "/blogs/covers/5-best-data-enrichment-service-providers-2026-edition.webp",
-    cardImage: "/blogs/covers/5-best-data-enrichment-service-providers-2026-edition.webp",
-    hideHeroImage: true,
-    featured: false,
-    content: {
-      introduction: [
-        "Good outbound campaigns start with good data. If your contact list is stale, emails bounce. If firmographics are wrong, ICP targeting falls apart. If there's no direct email, the sequence never starts."
-        ,
-        "Data enrichment tools fix this by filling CRM gaps with verified contact details, firmographic data, technographic signals, and intent data. Here are five data enrichment service providers worth evaluating in 2026, with honest trade-offs on each."
-      ],
-      sections: [
-        {
-          heading: "What to Look for in a Data Enrichment Tool",
-          content: [
-            "Not all enrichment tools solve the same problem. Before picking one, get clear on four things.",
-            "**Accuracy rate and verification method.** A large database means nothing if the records are stale. Ask whether the provider uses single-source or multi-source verification, and what their bounce rate guarantee looks like. Single-source tools can hit 20-30% bounce rates on some segments. Multi-source waterfall enrichment keeps it well below 5%.",
-            "**Data type coverage.** Some tools are strong on company firmographics (revenue, headcount, tech stack) but thin on direct email and mobile numbers. Others are the reverse. Decide which matters more for your workflow before committing.",
-            "**Update frequency.** B2B contact data decays fast. People change jobs every 18-24 months on average, which means a database that isn't refreshed regularly will degrade quickly. Ask specifically how often records are re-verified, not just when the database was last built.",
-            "**CRM and workflow integration.** If enrichment doesn't connect cleanly to your existing stack, it creates manual work. Confirm native integrations with your CRM and whether the tool supports real-time enrichment on form submission or only batch updates.",
-
-            {
-              type: 'image',
-              src: "/blogs/figures/data-enrichment-tools-compared.webp",
-              alt: "Top 5 data enrichment tools compared",
-            },
-          ]
-        }
-        ,
-        {
-          heading: "Harvin: Best Data Enrichment Service for B2B SaaS Outbound",
-          content: [
-            "Harvin runs a Waterfall Enrichment Engine that pulls contact data from multiple sources and cross-verifies each record before it reaches a campaign. That multi-source approach consistently produces 100,000+ valid emails per month across active client engagements.",
-            "The model combines automated data pulls with human-reviewed research for accounts where accuracy matters most. In practice, this reduces bounce rates and protects domain reputation, two things that single-source enrichment tools frequently miss when database coverage is thin on a particular segment.",
-            "Each engagement includes role-based and direct email discovery, LinkedIn and firmographic enrichment, and ICP-based list building. Clients get weekly dashboards with delivery and response tracking.",
-            "The results from one client engagement show what this data quality translates to in practice. Working with CleverTap, Harvin delivered 90+ qualified appointments in three months, a 3x increase in SQLs, a 30% closure rate on those meetings, and a 60% improvement in pipeline quality and velocity.", //[Full case Study here(https://www.harvin.ai/casestudies/clevertap)]
-
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Waterfall data enrichment across multiple sources',
-                'Human-plus-AI hybrid research',
-                'Role-based and direct email discovery',
-                'LinkedIn and firmographic enrichment',
-                'ICP-based custom list building',
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'High email accuracy through multi-source cross-verification',
-                'Built specifically for SaaS outbound',
-                'Dedicated GTM engineer per account'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Focused on SaaS, not a fit for all industries',
-                'Limited onboarding capacity at any given time'
-              ]
-            }
-            ,
-            "**Best for:** SaaS teams scaling outbound or companies experiencing high bounce rates from single-source contact data."
-          ]
-        }
-        ,
-        {
-          heading: "Clearbit: Real-Time Data Enrichment for Inbound Qualification",
-          content: [
-            "Clearbit enriches contact and company data in real time with native integrations into HubSpot and Salesforce. The primary use case is inbound qualification: when a lead submits a form, Clearbit fills in missing fields automatically and routes the lead based on firmographic fit, without manual research.",
-            "Company-level data (revenue, tech stack, headcount) is strong. Email-level accuracy is less consistent, which matters more for outbound use cases than inbound."
-            ,
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Real-time CRM enrichment on form submission',
-                'Company attributes, revenue, and tech stack data',
-                'Lead scoring and automated routing',
-                'Website visitor identification'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Clean CRM integrations',
-                'Strong company-level data quality',
-                'Well-suited for inbound qualification workflows.'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Expensive for smaller teams',
-                'Email accuracy is inconsistent',
-                'Best feature require enterprise plans'
-              ]
-            }
-            ,
-
-            "**Best for:** Fast-growing SaaS companies using HubSpot or Salesforce to qualify and route inbound leads."
-          ]
-        }
-        ,
-        {
-          heading: "Apollo.io: Data Enrichment Combined with Sales Engagement",
-          content: [
-            "Apollo has a database of 270 million contacts (self-reported) and combines enrichment with outreach tools in one platform. The pricing is accessible compared to ZoomInfo or Clearbit, which makes it a common starting point for teams that need both a contact database and a sequencing tool but cannot justify two separate subscriptions.",
-            "The trade-off is accuracy. Data quality varies by region, and updates are slower compared to purpose-built enrichment tools.",
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                '270M+ contact database',
-                'Email and phone enrichment',
-                'Intent signals',
-                'Built-in sales engagement and sequencing'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Good value for the scope offered',
-                'Combines enrichment and outreach in one subscription',
-                'Fast to set up'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Accuracy drops outside North America',
-                'Slower data refresh cycles',
-                'CRM field conflicts on import are common'
-              ]
-            }
-            ,
-            "**Best for:** Startups that need an affordable contact database. with outreach tools build in and do not require enterprise-level accuracy."
-          ]
-        }
-        ,
-        {
-          heading: "ZoomInfo: Enterprise B2B Data Enrichment with Deep Firmographic Coverage",
-          content: [
-            "ZoomInfo is the most comprehensive B2B data enrichment service on this list and the most expensive. Coverage goes deep: org charts, reporting hierarchies, buyer intent signals, real-time enrichment, and technographic data across millions of companies globally.",
-            "For teams with 20 or more SDRs running multi-market campaigns, the depth justifies the cost. For smaller teams, it rarely does."
-            ,
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Large B2B database with deep firmographic data',
-                'Org charts and hierarchy mapping',
-                'Buyer intent signals',
-                'Real-time enrichment and CRM automation'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Most detailed company and contact data on the market',
-                'Deep integrations with enterprise sales stacks',
-                'Reliable across North American markets'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Very expensive, not cost-effective under 10 SDRs',
-                'Contact accuracy lags in some international regions',
-                'Long sales and onboarding process'
-              ]
-            }
-            ,
-            "**Best for:** Large enterprises and teams with 20+ SDRs running outbound across multiple markets."
-          ]
-        }
-        ,
-        {
-          heading: "Lusha: Lightweight Data Enrichment for SDR Phone Workflows",
-          content: [
-            "Lusha focuses on email and phone number accuracy, with a Chrome extension that pulls contact data directly from LinkedIn profiles. Credit-based pricing makes it accessible for individuals SDRs or small teams without a full platform subscription",
-            "The limitation is depth. Lusha does not offer the firmographic bredth of ZoomInfo or Clearbit, and the database is weighted towards North American contacts.",
-
-            {
-              type: 'subheading',
-              text: "Key features"
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Email and phone enrichment',
-                'Chrome extention for LinkedIn prospecting',
-                'CRM enrichment',
-                'Credit-based pricing'
-              ]
-            },
-
-            {
-              type: 'subheading',
-              text: "Pros"
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Accurate phone numbers, which most enrichment tools handle poorly',
-                'SDR-friendly with the LinkedIn Chrome extention',
-                'Affordable compared to enterprise tools'
-              ]
-            },
-
-            {
-              type: 'subheading',
-              text: "Cons"
-            },
-
-            {
-              type: 'list',
-              items: [
-                'Limited firmographic data',
-                'Smaller database with weaker coverage outside North America'
-              ]
-            },
-
-            "**Best for:** SDR teams that rely on phine outreach and LinkedIn prospecting where phone number accuracy is the main requirement,"
+            "Search those words, not only the standard title. Read each result's title and summary. Keep the people whose work matches your list of tasks."
           ]
         },
-
         {
-          heading: "Which Data Enrichment Provider Fits Your Stack?",
-          content: [
-            "The right choice depends on what part of the data problem you are trying to solve.",
-            "For SaaS outbound where multi-source accuracy and deliverability matter, Harvin handles enrichment as part of a managed campaign. For real-time inbound qualification inside HubSpot or Salesforce, Clearbit is the cleaner fit. For an affordable combined database and outreach tool, Apollo is the starting point. For enterprise-scale depth across org charts, intent signals, and technographics, ZoomInfo is the right tool. For phone-heavy SDR workflows on LinkedIn, Lusha works.",
-
-            "Want to see how Harvin would enrich your ICP list?",
+          "heading": "Check seniority before you write",
+          "content": [
+            "A title can match the work and still be the wrong level. \"Scheduling Coordinator\" does the work every day. They rarely sign a contract.",
+            "Look for the person one or two levels up from the work. Signs to look for:",
             {
-              type: 'cta',
-              text: 'Book a demo',
-              href: '/contact'
-            }
+              "type": "list",
+              "items": [
+                "They have people reporting to them.",
+                "Their summary mentions a budget, a region or a number of sites.",
+                "Their title includes Head, Director, VP or Lead, with a word from your task list."
+              ]
+            },
+            "If two people fit, contact the more senior one first. Ask them who owns the decision. A short question is easier to answer than a pitch to the wrong person."
+          ]
+        },
+        {
+          "heading": "A ten-minute check on your own list",
+          "content": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Pick ten companies from your last list that had no reply.",
+                "For each one, open the company's people page and read every title in the team you sell to.",
+                "Mark the person who actually does the work your product helps with.",
+                "Compare their title with the one you searched."
+              ]
+            },
+            "If more than a few don't match, your title search is the problem, not your email. Write their real titles down. That list is the start of a better search."
+          ]
+        },
+        {
+          "heading": "Where Harvin AI fits",
+          "content": [
+            "Harvin AI reads titles by meaning. You tell it the roles you sell to, in your priority order, with the work each one does. It finds the person whose job matches that work, even when the title shares no word with your search. It also looks one company up, at the parent group, when the brand's page has nobody.",
+            "You get the person who decides, why they match, and their work email and phone. You pay only when it finds one.",
+            "Start free at harvin.ai."
+          ]
+        },
+        {
+          "heading": "Questions people ask",
+          "content": [
+            "**Why not just search more job titles?** You should add variants. But every extra title pulls in people who don't fit. You still need to read what each person does.",
+            "**Should I contact several people at one company?** Start with the most senior person who owns the work. If they are not the owner, they usually know who is.",
+            "**How senior is too senior?** If the person runs the whole company and your deal is small, go one level down. Write to the person who would use the budget, not only approve it."
           ]
         }
       ]
-    }
+    },
+    "faq": [
+      {
+        "q": "Why not just search more job titles?",
+        "a": "You should add variants. But every extra title pulls in people who don't fit. You still need to read what each person does."
+      },
+      {
+        "q": "Should I contact several people at one company?",
+        "a": "Start with the most senior person who owns the work. If they are not the owner, they usually know who is."
+      },
+      {
+        "q": "How senior is too senior?",
+        "a": "If the person runs the whole company and your deal is small, go one level down. Write to the person who would use the budget, not only approve it."
+      }
+    ]
   },
   {
-    slug: "5-best-appointment-scheduling-service-agencies-2026",
-    title: "5 Best Appointment Scheduling Service Agencies (2026 Edition)",
-    excerpt: "Simplify bookings, cut no-shows, and get more out of your calendar with scheduling partners who handle automation, reminders, and CRM sync.",
-    category: "Appointment Setting",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
+    "slug": "find-the-buyer-at-the-parent-group",
+    "title": "The buyer isn't on the brand's page. Check the parent group",
+    "excerpt": "When a brand's page shows nobody who can buy, the person who decides is often listed under the group that owns it. Here is how to find them.",
+    "category": "Finding the buyer",
+    "author": {
+      "name": "Harvin AI",
+      "role": "B2B company discovery and research",
+      "image": "/harvin-mark.png",
+      "bio": "Harvin AI helps B2B teams find the companies that actually need what they sell, including the ones their database misses. Describe your business once, and it finds companies by what they do, shows why each one fits, and finds the person who decides."
     },
-    date: "Feb 14, 2026",
-    readTime: "3 min read",
-    image: "/blogs/covers/5-best-appointment-scheduling-service-agencies-2026.webp",
-    featured: false,
-    content: {
-      introduction: [
-        "*Simplify bookings, cut no-shows, and get more out of your calendar with the right scheduling partner.*"
-        ,
-        "If you run a sales team, a consulting practice, a coaching program, a medical office, or an agency, incoming meetings pile up fast. Manual scheduling burns hours, the back-and-forth over email annoys prospects, and a messy booking flow quietly loses you deals."
-        ,
-        "That is the gap **appointment scheduling service agencies** fill. They take care of calendar setup, booking automation, follow-ups, reminders, integrations, and CRM sync, so your time goes to converting leads and closing deals instead of chasing calendar links."
-        ,
-        "Here are the **5 best appointment scheduling service agencies** worth a look in 2026."
-
-
+    "date": "Nov 29, 2026",
+    "readTime": "4 min read",
+    "image": "/blogs/covers/find-the-buyer-at-the-parent-group.webp",
+    "featured": false,
+    "content": {
+      "introduction": [
+        "If a brand's company page shows nobody who could buy from you, look at the group that owns it. Many brands share leaders, budgets and teams with a parent company. The person who decides is real. They are listed under the group's name, so a search on the brand never finds them."
       ],
-      sections: [
+      "sections": [
         {
-          heading: "Harvin (Best Overall Appointment Scheduling Agency)",
-          content: [
-            "Harvin leads the list because it manages scheduling **end to end**. You get strategy, execution, and ongoing tuning of your booking workflows, not just a tool you have to run yourself."
-            ,
-            "Instead of only automating calendars, Harvin works on:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Raising qualified meeting rates',
-                'Reducing no-shows',
-                'Shortening time-to-close',
-                'Tying booking workflows to revenue outcomes'
-              ]
-            }
-            ,
-            "That fit makes it a strong match for high-growth SaaS, tech firms, and consultancies that need a predictable pipeline."
-            ,
-            {
-              type: 'subheading',
-              text: 'What Harvin Does Best'
-            }
-            ,
-            "Calendar configuration and optimization"
-            ,
-            "Lead-to-meeting conversion workflows"
-            ,
-            "Automated reminders and rescheduling paths"
-            ,
-            "No-show suppression and follow-up strategy"
-            ,
-            "Integration with your CRM (HubSpot, Salesforce, Pipedrive, and more)"
-            ,
-            "Reporting dashboards and analytics"
-            ,
-            {
-              type: 'subheading',
-              text: 'Why Clients Stay'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Setup built around your ICP and funnel stage',
-                'Smart follow-ups and automated reminders',
-                'Real-time view of bookings and pipeline outcomes',
-                'Support for round-robin, team calendars, and SDR bookings'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            "Built around revenue outcomes, not automation for its own sake"
-            ,
-            "Turns best practices into repeatable workflows"
-            ,
-            "Strong fit for sales teams and consultancies"
-            ,
-            "Performance reporting plus SLA support"
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            "Tailored services, so expect some onboarding time"
-            ,
-            "Best ROI shows up in 90-day or longer engagements"
-            ,
-            {
-              type: 'subheading',
-              text: 'Best For'
-            }
-            ,
-            "B2B SaaS"
-            ,
-            "Consultancies and agencies"
-            ,
-            "Coaching and training businesses"
-            ,
-            "Sales teams that live on booked demos"
-            ,
-            "If you want **more qualified meetings and fewer dropped leads**, Harvin is the one to start with."
+          "heading": "What \"one company up\" looks like",
+          "content": [
+            "Take a made-up example. Marlowe Kids is an online children's clothing brand. About 900,000 people use its app each month. You sell a tool that sends app users reminders and offers, so Marlowe looks like a perfect fit.",
+            "You open Marlowe's company page. It lists eleven people: designers, a few support staff, a social media manager. Nobody runs digital or ecommerce.",
+            "Marlowe belongs to Ashcombe Retail Group, which owns four clothing brands. Ashcombe's page lists a Head of Digital who runs the apps and websites for all four. That is your buyer. They have never had Marlowe in their title."
           ]
-        }
-        ,
+        },
         {
-          heading: "Schedulicity / Managed Scheduling Services",
-          content: [
-            "Schedulicity is a capable scheduling tool, and it also offers **managed scheduling services** for businesses that would rather hand the whole thing off."
-            ,
+          "heading": "Why it happens",
+          "content": [
+            "Groups share expensive teams. One digital team, one finance team and one buying team can serve several brands. Each brand keeps its own name for customers. The people behind it work for the group.",
+            "A database files each person under the employer on their profile. If that employer is the group, the brand's record stays empty. Your search follows the brand, so it finds a company with no one to call.",
+            "This is common in a few kinds of business:",
             {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Automated booking pages',
-                'SMS and email reminders',
-                'Customer support for scheduling',
-                'Sync with Google and Outlook calendars',
-                'Customizable availability windows'
+              "type": "list",
+              "items": [
+                "Retail and clothing groups with several brands",
+                "Restaurant and café groups running more than one chain",
+                "Hotel groups with separate brands for each price level",
+                "Consumer goods companies that bought smaller brands"
               ]
             }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            "Good fit for service-based businesses"
-            ,
-            "Built-in reminders cut no-shows"
-            ,
-            "Hands-on support during setup"
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            "More tool than agency"
-            ,
-            "Thin CRM ecosystem without add-ons"
-            ,
-            {
-              type: 'subheading',
-              text: 'Best For'
-            }
-            ,
-            "Salons, spas, and wellness businesses"
-            ,
-            "Service businesses with high appointment churn"
-            ,
-            "Schedulicity's managed setup saves time, but it suits service industries more than B2B sales."
           ]
-        }
-        ,
+        },
         {
-          heading: "Belkins Appointment Setting Services",
-          content: [
-            "Belkins is one of the better-known names in appointment setting and outbound lead generation, with a clear focus on **getting qualified meetings onto your calendar**."
-            ,
-            "Rather than basic scheduling automation, Belkins pulls together:"
-            ,
+          "heading": "How to find the parent",
+          "content": [
+            "You can usually find the owner in a few minutes:",
             {
-              type: 'list',
-              items: [
-                'Lead research',
-                'Outreach over email and LinkedIn',
-                'Booking alignment',
-                'Calendar management'
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Read the footer of the brand's website. Look for \"a part of\", \"owned by\" or a copyright line with another company's name.",
+                "Open the brand's About page and its press page. Acquisitions and group launches are often announced there.",
+                "Search the brand name with \"acquired\" or \"group\".",
+                "Check the brand's company page for a \"parent company\" or \"affiliated\" link."
               ]
-            }
-            ,
-            "The result turns prospects into booked meetings with close to enterprise-grade precision."
-            ,
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'SDR-driven lead qualification',
-                'Outbound outreach to secure meetings',
-                'Calendar sync and booking setup',
-                'Follow-ups for confirmations'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            "Strong on targeted outbound campaigns"
-            ,
-            "Highly personalized workflow"
-            ,
-            "Focused on qualified meetings"
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            "Higher price point"
-            ,
-            "Longer onboarding for deep outbound campaigns"
-            ,
-            {
-              type: 'subheading',
-              text: 'Best For'
-            }
-            ,
-            "Mid-market and enterprise B2B"
-            ,
-            "Companies with complex buying cycles"
-            ,
-            "Belkins fits when you want **both lead generation and booking execution**, not just a calendar link."
+            },
+            "Write the parent's name next to the brand in your list. You will need it again."
           ]
-        }
-        ,
+        },
         {
-          heading: "CIENCE Appointment Setting & Scheduling",
-          content: [
-            "CIENCE runs **end-to-end outbound systems**, and appointment setting and scheduling sit inside a larger sales acceleration package."
-            ,
-            "Instead of leaning on tools alone, CIENCE builds:"
-            ,
+          "heading": "How to find the person at the parent",
+          "content": [
+            "Search the parent group for the work your buyer does, not the brand's name. For the reminder tool above, that means digital, ecommerce, app, customer retention or loyalty.",
+            "Then check the person covers the brand you want. Signs that they do:",
             {
-              type: 'list',
-              items: [
-                'Targeted prospect lists',
-                'Outreach strategies',
-                'SDR booking sequences',
-                'Multi-channel touchpoints'
+              "type": "list",
+              "items": [
+                "The summary lists the brand, or says \"all brands\".",
+                "Recent posts mention the brand's launches or app.",
+                "The title includes \"Group\", \"Brands\" or \"Portfolio\"."
               ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Key Features'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Outreach and scheduling in one flow',
-                'CRM sync and automation',
-                'Multi-touch campaign execution',
-                'SDR engagement workflows'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            "Scales with larger sales teams"
-            ,
-            "Strong data and sequencing support"
-            ,
-            "Multi-channel nurture before the booking"
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            "Pricier than standalone schedulers"
-            ,
-            "Best suited to high-volume outbound teams"
-            ,
-            {
-              type: 'subheading',
-              text: 'Best For'
-            }
-            ,
-            "Large B2B and enterprise sales teams"
-            ,
-            "Businesses that need multi-stage funnels"
-            ,
-            "CIENCE is at its best when scheduling is one part of a **larger, multi-channel sales engine**."
+            },
+            "If the group is large, there may be one leader per brand and one above them all. Start with the brand-level person. Copy the group-level one only if your deal needs their sign-off."
           ]
-        }
-        ,
+        },
         {
-          heading: "Virtual Assistants & Specialized Scheduling Agencies",
-          content: [
-            "This last group covers boutique agencies and virtual assistant services that treat **scheduling as a service**."
-            ,
-            "They typically handle:"
-            ,
+          "heading": "A ten-minute check on your own list",
+          "content": [
             {
-              type: 'list',
-              items: [
-                'Appointment confirmations',
-                'Calendar management',
-                'Follow-ups',
-                'Cancellations and rescheduling',
-                'CRM updates'
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Take the companies in your last list that had no contact found.",
+                "For each, spend one minute on the website footer and About page. Is there a parent?",
+                "Count how many have one."
               ]
-            }
-            ,
-            "Common options vary by region and niche, but usually fall into:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Dedicated virtual assistant firms',
-                'Outsourced sales support providers',
-                'Call center and scheduler hybrids'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Pros'
-            }
-            ,
-            "Highly customizable workflows"
-            ,
-            "A human touch on confirmations"
-            ,
-            "Handles edge cases well"
-            ,
-            {
-              type: 'subheading',
-              text: 'Cons'
-            }
-            ,
-            "Quality varies a lot by agency"
-            ,
-            "More manual work than automation"
-            ,
-            "Costs depend on hours and volume"
-            ,
-            {
-              type: 'subheading',
-              text: 'Best For'
-            }
-            ,
-            "Entrepreneurs"
-            ,
-            "Small businesses with varied appointment flows"
-            ,
-            "Teams that need flexible support"
-            ,
-            "These agencies make sense when your scheduling needs **don't fit one tool or one template**."
+            },
+            "If several do, your list has a gap that no amount of title searching will close. Add the parent's name to each row and search the parent for your buyer."
           ]
-        }
-        ,
+        },
         {
-          heading: "Conclusion",
-          content: [
-            {
-              type: 'subheading',
-              text: 'About Harvin'
-            }
-            ,
-            "Harvin is a B2B lead generation company that helps SaaS companies find and convert high-intent prospects using signal intelligence and AI-powered automation. Our clients typically see 3x higher response rates and 40% shorter sales cycles within 90 days of getting started."
+          "heading": "Where Harvin AI fits",
+          "content": [
+            "Harvin AI looks past the brand's own page. When a brand has no one who matches the roles you sell to, it checks the group behind it and finds the person who runs that work there. It shows you why that person matches and finds their work email and phone.",
+            "You pay only when it finds a contact.",
+            "Start free at harvin.ai."
+          ]
+        },
+        {
+          "heading": "Questions people ask",
+          "content": [
+            "**Should I mention the brand or the group in my email?** Lead with the brand. The person runs it day to day and will see you've done the work. Mention the group only if your offer covers several brands.",
+            "**What if the group and the brand both list someone?** Write to the brand-level person first. They feel the problem most. The group-level person often joins later to sign.",
+            "**Does this only apply to big companies?** No. Small groups with two or three brands do the same thing, and they are easier to miss.",
+            "Marlowe Kids and Ashcombe Retail Group are made-up examples."
           ]
         }
       ]
-    }
+    },
+    "faq": [
+      {
+        "q": "Should I mention the brand or the group in my email?",
+        "a": "Lead with the brand. The person runs it day to day and will see you've done the work. Mention the group only if your offer covers several brands."
+      },
+      {
+        "q": "What if the group and the brand both list someone?",
+        "a": "Write to the brand-level person first. They feel the problem most. The group-level person often joins later to sign."
+      },
+      {
+        "q": "Does this only apply to big companies?",
+        "a": "No. Small groups with two or three brands do the same thing, and they are easier to miss."
+      }
+    ]
   },
   {
-    slug: "every-job-posting-hiring-signals-gtm-pro",
-    title: "Every Job Posting Tells You Where a Company Is Going: Reading Hiring Signals Like a GTM Pro",
-    excerpt: "Every job posting reveals a company's biggest problems and its next budget decisions. Here is how to read hiring signals like a GTM pro and lift response rates by 340%.",
-    category: "GTM Strategy",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
+    "slug": "headcount-filters-miss-india-buyers",
+    "title": "Why headcount filters miss your best India buyers",
+    "excerpt": "Location filters follow the head office, not the team. How to find global companies with large teams in Pune, Hyderabad or Bengaluru.",
+    "category": "Finding companies",
+    "author": {
+      "name": "Harvin AI",
+      "role": "B2B company discovery and research",
+      "image": "/harvin-mark.png",
+      "bio": "Harvin AI helps B2B teams find the companies that actually need what they sell, including the ones their database misses. Describe your business once, and it finds companies by what they do, shows why each one fits, and finds the person who decides."
     },
-    date: "Mar 18, 2026",
-    readTime: "7 min read",
-    image: "/blogs/covers/every-job-posting-hiring-signals-gtm-pro.webp",
-    featured: false,
-    content: {
-      introduction: [
+    "date": "Nov 29, 2026",
+    "readTime": "3 min read",
+    "image": "/blogs/covers/headcount-filters-miss-india-buyers.webp",
+    "featured": false,
+    "content": {
+      "introduction": [
+        "Headcount and location filters look at where a company is registered, not where its people work. A firm with a head office in Texas can run a team of a thousand engineers in Pune. Search \"India, 500+ employees\" and it never appears, because your database files it under the United States."
       ],
-      sections: [
+      "sections": [
         {
-          heading: "How to Read a Job Posting Pattern",
-          content: [
-            "Most reps chase the same two things: the 'We're hiring!' post and the funding announcement everyone already saw on their feed. The teams that consistently book meetings look at something quieter. A job posting is one of the most honest documents a company will ever publish, because it tells you exactly what is broken and where the money is about to go."
-            ,
-            "We spent three years watching how SaaS companies hire before it became a real part of how we work at Harvin. The pattern below is the same one our clients used to lift response rates by 340% and pull roughly 47 days out of their average sales cycle."
-            ,
-            "**The problem with traditional prospecting**"
-            ,
-            "You know how it goes. A company posts a role, and within a few hours the hiring manager's inbox fills up with the same message dressed in slightly different words: 'Congrats on the growth, we'd love to support you.' The timing is right. The message is empty."
-            ,
-            "**Everyone reads the headline. Almost nobody reads the story.**"
-            ,
-            "A new role is never just a request for another person. Read it closely and it tells you four things at once:"
-            ,
+          "heading": "Two companies, one search",
+          "content": [
+            "Here is a made-up example. You sell testing software to engineering teams, and your best customers are teams of 300 or more in India.",
+            "You filter for companies located in India with 500 to 5,000 employees. Two companies you'd want are nowhere in the results.",
             {
-              type: 'list',
-              items: [
-                'What is quietly breaking inside the company right now',
-                'Which projects have already cleared budget',
-                'Where leadership is actually feeling the pressure',
-                'What they need fixed in the next quarter'
-              ]
-            }
-            ,
-            "When you reach out with that context, you stop sounding like a vendor and start sounding like someone who has been in the room. That shift is what moves your reply rate, not a better subject line."
-            ,
-            "**The six hiring signals worth watching**"
-            ,
-            {
-              type: 'list',
-              items: [
-                '1. Revenue Operations or Sales Enablement Hires',
-                '2. Customer Success or Implementation Specialists',
-                '3. Integration Engineers or API Developers',
-                '4. Growth or Lifecycle Marketing Roles',
-                '5. Regional Heads or Country Managers',
-                '6. Security Analysts or Compliance Heads'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "Revenue Operations or Sales Enablement Hires",
-          content: [
-            "**What it really means:** The pipeline is outrunning the plumbing. Deals are coming in faster than anyone can clean up after them, so the data is messy, leads fall through the gaps, and the CRM has quietly become a place where good intentions go to die."
-            ,
-            "**Your timing window:** Roughly 30 to 60 days after the role goes live. By then the new hire has seen the full mess they walked into and has started writing down every tool they wish they had."
-            ,
-            "**What to pitch:** Lead enrichment, CRM automation, sales onboarding, or anything that stitches the data back together."
-            ,
-            "**Opening line that works:** 'Saw you're building out Rev Ops. Braced for the data cleanup that usually comes with it?' It works because you are not congratulating them on growth. They already know they are growing. You are the one who understands the operational headache that shows up right behind it."
-          ]
-        }
-        ,
-        {
-          heading: "Customer Success or Implementation Specialists",
-          content: [
-            "**What it really means:** The sales motion is finally landing, and the worry has moved down the funnel. The conversation inside the company has shifted from 'how do we close more' to 'how do we keep the ones we just won.'"
-            ,
-            "**Your timing window:** The first week or two after the new hire starts. They still have fresh eyes and have not yet disappeared into a queue of escalations."
-            ,
-            "**What to pitch:** Onboarding and activation tools, churn prediction, or anything that takes repetitive CS work off their plate."
-            ,
-            "**Opening line that works:** 'Your new CS hire is going to thank you for fixing churn before it lands on their desk.'"
-          ]
-        }
-        ,
-        {
-          heading: "Integration Engineers or API Developers",
-          content: [
-            "**What it really means:** The stack has sprawled and the temporary fixes are giving out. Someone on the team is losing whole afternoons to manual data pushes and brittle integrations that snap every time a vendor ships an API change."
-            ,
-            "**Your timing window:** While they are still hiring. That is when the pain is loudest and someone in the room is quietly adding up what it really costs to build all of this in-house."
-            ,
-            "**What to pitch:** Data orchestration, embedded integrations, or developer tooling that saves the team from reinventing the same connectors."
-            ,
-            "**Opening line that works:** 'Building your integrations in-house? Here's the part your new engineer will wish someone had flagged first.'"
-          ]
-        }
-        ,
-        {
-          heading: "Growth or Lifecycle Marketing Roles",
-          content: [
-            "**What it really means:** They are done with spray-and-pray. The team wants to know which channels actually pay off, how to keep customers engaged past the first month, and where retention is leaking."
-            ,
-            "**Your timing window:** The first 90 days, while the new hire is drafting a strategy and quietly deciding which tools they cannot live without."
-            ,
-            "**What to pitch:** Attribution, personalization, journey mapping, or retention analytics."
-            ,
-            "**Opening line that works:** 'Your new growth lead is about to ask for a tool you've never heard of. Want to be the one who already has it?'"
-          ]
-        }
-        ,
-        {
-          heading: "Regional Heads or Country Managers",
-          content: [
-            "**What it really means:** They are moving into a new market, and everything that comes with it is about to land on someone's desk at once: local compliance, tax rules, hiring, and a dozen things nobody accounted for."
-            ,
-            "**Your timing window:** Two to three months before the launch, while the plan is still being written and the budget lines are still soft."
-            ,
-            "**What to pitch:** Localized GTM tooling, international compliance, global hiring, or multi-currency billing."
-            ,
-            "**Opening line that works:** 'Expanding into [region]? A few compliance landmines tend to surface right around this stage. Happy to share what usually catches teams off guard.'"
-          ]
-        }
-        ,
-        {
-          heading: "Security Analysts or Compliance Heads",
-          content: [
-            "**What it really means:** Something set off a risk review. It could be a near miss, an audit on the calendar, or simply the point where the company got big enough that security stopped being optional and became a board topic."
-            ,
-            "**Your timing window:** Right away. Once security jumps up the priority list, budgets get approved faster than almost anything else."
-            ,
-            "**What to pitch:** Audit trails, contract management, identity management, or compliance tooling."
-            ,
-            "**Opening line that works:** 'Curious what pushed security up the list this quarter. Whatever it was, there's usually a second wave right behind it worth getting ahead of.'"
-            ,
-            {
-              type: 'subheading',
-              text: 'The quieter signals most people walk past'
-            }
-            ,
-            "Once the six above become second nature, a few subtler patterns are worth watching for."
-            ,
-            "**A burst of similar roles** rarely means calm, planned growth. Three 'Software Engineer' posts in two weeks usually means something is on fire and they are hiring their way out of it."
-            ,
-            "**A senior and a junior version of the same role posted together** tells you they are standing up a function from scratch. That is your opening to bring a full solution to the table instead of a single feature."
-            ,
-            "**The same role reappearing within six months** almost always means the first hire did not stick. Nine times out of ten, the tools and processes were broken, not the person, and that is a conversation worth having."
-            ,
-            "**A wave of remote-first roles** tells you the distributed-team headaches are on their way: slower communication, thinner security, messier onboarding, and compliance to untangle across more than one jurisdiction."
-            ,
-            {
-              type: 'subheading',
-              text: 'How to scale this without burning out'
-            }
-            ,
-            "Reading every posting by hand works right up until you have more than a handful of accounts. Here is how we let the software do the watching."
-            ,
-            "**Clay and Apollo:** Set up workflows that keep an eye on hiring at your target accounts and ping you the moment a relevant role goes live."
-            ,
-            "**Phantom Buster:** Pull postings by keyword and company so you build a running record of who is hiring for what."
-            ,
-            "**6sense or Bombora:** Put intent data next to the hiring signal so you can confirm someone is actually in-market before you write a word."
-            ,
-            "**Outreach or Salesloft:** Wire up sequences that kick off on their own when a specific role or job change hits an account you care about."
-            ,
-            "**Zapier:** Pipe job boards straight into your CRM and outreach stack so none of this needs a human babysitting it."
-            ,
-            {
-              type: 'subheading',
-              text: 'From signal to sale'
-            }
-            ,
-            "This is the sequence we run at Harvin to turn a job posting into pipeline."
-            ,
-            "**Level 1:** Watch the postings at your target accounts."
-            ,
-            "**Level 2:** Read each posting as a business priority, not a job title."
-            ,
-            "**Level 3:** Time the outreach to their decision cycle, not yours."
-            ,
-            "**Level 4:** Write to the specific problem the hire is meant to solve."
-            ,
-            "**Level 5:** Follow up as their situation actually plays out."
-            ,
-            "The step almost everyone skips is patience. Do not fire off a message the day a role appears. Ask yourself where that hire puts the company in three months, then show up when they are ready to hear from you."
-            ,
-            {
-              type: 'subheading',
-              text: 'Why it lands'
-            }
-            ,
-            "Old-school outbound starts with what you are trying to sell. Signal-based outreach starts with what they are already trying to buy."
-            ,
-            "Message someone the week after they hire a Rev Ops lead and you are not interrupting anything. You are showing up at the exact moment the problem you solve is on their mind."
-            ,
-            "It also quietly changes who you are in the conversation. You stop being the eleventh vendor of the week and become the person who understood the business well enough to see the next headache coming."
-            ,
-            {
-              type: 'subheading',
-              text: 'Where to start'
-            }
-            ,
-            "You do not need to boil the ocean. Start here."
-            ,
-            {
-              type: 'list',
-              items: [
-                'Pick 50 target accounts and turn on job posting alerts',
-                'Choose two signals to run first (Rev Ops and CS are the easiest to spot)',
-                'Write real messaging for each one, not a template with the role swapped in',
-                'Watch your reply rates and adjust based on what actually gets answered',
-                'Add more signals and automation once the first two are working'
-              ]
-            }
-            ,
-            "It comes down to one shift in thinking. Good outbound is not about who is hiring. It is about why they are hiring."
-            ,
-            "The teams that get that difference are the ones that will keep winning in B2B, this year and the next."
-            ,
-            "Want to build your outreach around this? Harvin runs signal-based prospecting at scale for B2B SaaS companies."
-            ,
-            "[Contact us](/contact) and we'll show you how a job posting turns into qualified pipeline. If you are working out how to run a team around signals like these, start with [what an SDR management platform is](/sdr-management-platform)."
-            ,
-            {
-              type: 'subheading',
-              text: 'About Harvin'
-            }
-            ,
-            "Harvin is a B2B lead generation company that helps SaaS companies find and convert high-intent prospects using signal intelligence and AI-powered automation. Our clients typically see 3x higher response rates and 40% shorter sales cycles within 90 days of getting started."
-          ]
-        }
-      ]
-    }
-  },
-  {
-    slug: "waterfall-enrichment-2026-playbook",
-    title: "Waterfall Enrichment: The 2025 Playbook for Maximum Lead Coverage",
-    excerpt: "Stop losing 28% of potential revenue to bad data. Learn how top 1% revenue teams use waterfall enrichment for maximum lead coverage and complete prospect data.",
-    category: "Data Enrichment",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "Apr 13, 2026",
-    readTime: "7 min read",
-    image: "/blogs/covers/waterfall-enrichment-2026-playbook.webp",
-    featured: false,
-    content: {
-      introduction: [
-      ],
-      sections: [
-        {
-          heading: "The Cold Reality of B2B Prospecting in 2025",
-          content: [
-            "You have built the perfect target account list. Your ICP is dialed in. Your messaging is sharp."
-            ,
-            "Then you hit the data wall:"
-            ,
-            {
-              type: 'list',
-              items: [
-                '40% of your leads have no contact information',
-                '25% of emails bounce',
-                '60% of direct dials go to dead numbers'
-              ]
-            }
-            ,
-            "This is more than a daily annoyance. It costs you 28% of potential revenue (Gartner 2024). The good news: top 1% revenue teams already have a fix, and it is running right now."
-            ,
-            {
-              type: 'list',
-              items: [
-                '1. Waterfall Enrichment: Your Secret Weapon for Complete Coverage',
-                '2. The 2025 Waterfall Stack',
-                '3. 4 Unavoidable Benefits',
-                '4. The Build vs. Buy Reality Check',
-                '5. Implementation Blueprint'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "Waterfall Enrichment: Your Secret Weapon for Complete Coverage",
-          content: [
-            {
-              type: 'subheading',
-              text: 'How It Actually Works'
-            }
-            ,
-            "A waterfall runs your contact list through providers in sequence. Each tier catches what the one before it missed:",
-            {
-              type: 'list',
-              ordered: true,
-              items: [
-                'Primary vendor: covers about 60% of your list',
-                'Secondary vendor: adds another 25%',
-                'Tertiary vendor: adds a further 10%',
-                'Niche provider: catches the final 5%'
-              ]
-            }
-            ,
-            "End result: 95%+ contactability versus 60% with a single provider. When one vendor comes up empty, the lead falls through to the next, and so on, until you have a usable contact."
-            ,
-            {
-              type: 'subheading',
-              text: 'Why This Becomes Mandatory in 2025'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Vendor specialization keeps narrowing',
-                'Apollo dominates US tech',
-                'Lusha wins for mid-market',
-                'ContactOut owns APAC executives',
-                'Data decay keeps speeding up',
-                '45% of contacts change yearly (ZoomInfo 2024)',
-                'Competitive separation is real',
-                'Teams using waterfall outsell others by 3:1 (RevenueBase)'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "The 2025 Waterfall Stack",
-          content: [
-            "| Tier | Provider | Specialization | Avg. Cost/Contact |"
-            ,
-            "| --- | --- | --- | --- |"
-            ,
-            "| 1 | Apollo | US Enterprise | $0.18 |"
-            ,
-            "| 2 | Lusha | Global Mid-Market | $0.22 |"
-            ,
-            "| 3 | ContactOut | APAC/EMEA | $0.25 |"
-            ,
-            "| 4 | Datagma | French Market | $0.30 |"
-            ,
-            "| 5 | Swordfish | Direct Dials | $0.35 |"
-            ,
-            "Pro Tip: Layer in technographic (HG Insights) and intent (Bombora) waterfalls for account-based plays."
-          ]
-        }
-        ,
-        {
-          heading: "4 Unavoidable Benefits",
-          content: [
-            "Running a waterfall instead of a single provider changes four things that show up directly in pipeline:",
-            {
-              type: 'list',
-              items: [
-                '**3x more conversations.** You reach 95% of your target account list instead of 35%.',
-                '**Competitor-free prospects.** 22% of contacts are vendor-exclusive, so you find people your competitors cannot (FullEnrich 2024).',
-                '**Full market coverage.** Geo and vertical gaps get filled automatically as each tier picks up what the last one missed.',
-                '**Future-proof scaling.** New providers plug into the same workflow, so coverage improves without a rebuild.'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "The Build vs. Buy Reality Check",
-          content: [
-            "You can wire up a waterfall yourself, but the maintenance rarely pays off.",
-            {
-              type: 'subheading',
-              text: 'Why DIY Fails in 2025'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                '**Time sink.** Maintaining the APIs eats 150+ hours a year.',
-                '**Coverage gap.** A hand-built stack tops out at three or four providers.'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Tools That Do It For You'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                '**FullEnrich:** 17 providers with automatic optimization.',
-                '**Clay:** smart routing based on lead attributes.',
-                '**Clearbit:** a built-in waterfall for enterprise teams.'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "Implementation Blueprint",
-          content: [
-            "Four steps to get a waterfall running:",
-            {
-              type: 'list',
-              ordered: true,
-              items: [
-                'Audit your current coverage gaps',
-                'Stack vendors by geo and vertical strength',
-                'Set a maximum cost threshold per tier',
-                'Automate re-enrichment every 90 days'
-              ]
-            }
-            ,
-            "Pro tip: try reverse waterfalling. Check niche providers first for the hidden gems the big databases miss.",
-            {
-              type: 'subheading',
-              text: 'The Future Is Multi-Source'
-            }
-            ,
-            "The teams winning in 2025 will not pick one data provider over another. They use all of them, in a deliberate order. The question is not whether to run waterfall enrichment, but how fast you can put it in place.",
-            {
-              type: 'cta',
-              text: 'See how Harvin enriches and scores accounts',
-              href: '/data-building' // was /platform, now hidden
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    slug: "reddit-for-b2b-lead-generation-untapped-goldmine",
-    title: "Reddit for B2B Lead Generation: The Untapped Goldmine",
-    excerpt: "The old B2B marketing playbook has stopped working. Here is how Reddit can produce high-intent leads that cost nothing, build trust, and warm up before they ever reach your funnel.",
-    category: "Lead Generation",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "Dec 22, 2025",
-    readTime: "7 min read",
-    image: "/blogs/covers/reddit-for-b2b-lead-generation-untapped-goldmine.webp",
-    featured: false,
-    content: {
-      introduction: [
-      ],
-      sections: [
-        {
-          heading: "Why Traditional B2B Lead Gen is Broken (And What to Do Instead)",
-          content: [
-            "The old B2B marketing playbook has stopped working, and most teams feel it before they can explain it."
-            ,
-            {
-              type: 'list',
-              items: [
-                'Ad platforms protect their own revenue, not your conversions.',
-                'Buyers ignore cold outreach more than they ever have.',
-                'Agencies keep doubling down on tired tactics that stopped producing.'
-              ]
-            }
-            ,
-            "The result is more spend, fewer leads, and pipelines that keep shrinking."
-            ,
-            "There is another option. It costs nothing, it builds trust, and it surfaces high-intent leads before they enter your funnel."
-            ,
-            "That option is Reddit."
-            ,
-            {
-              type: 'list',
-              items: [
-                '1. Why Reddit is a B2B lead generation powerhouse',
-                '2. How to generate B2B leads on Reddit, step by step',
-                '3. Reddit B2B lead gen tactics that convert'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "Why Reddit is a B2B Lead Generation Powerhouse",
-          content: [
-            "Most marketers write Reddit off as a place for memes and arguments. For B2B, it is full of buyer intent that nobody asked people to share, which is exactly what makes it useful."
-            ,
-            "A few reasons it works:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Real, unfiltered pain points. No corporate polish, just people describing what is broken.',
-                'Hyper-targeted communities. Subreddits like r/SaaS, r/Entrepreneur, and r/DigitalMarketing are full of decision-makers.',
-                'Low competition. LinkedIn and paid ads are crowded, while Reddit stays underused for B2B.'
-              ]
-            }
-            ,
-            "And you do not need a large budget for any of it. You need the right approach."
-          ]
-        }
-        ,
-        {
-          heading: "How to Generate B2B Leads on Reddit (Step-by-Step)",
-          content: [
-            {
-              type: 'subheading',
-              text: 'Step 1: Find the right subreddits'
-            }
-            ,
-            "Subreddits are not interchangeable. Focus on the niche communities where your buyers already spend time."
-            ,
-            "Some examples for B2B:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'SaaS founders: r/SaaS, r/startups',
-                'Marketing agencies: r/DigitalMarketing, r/marketing',
-                'E-commerce: r/ecommerce, r/shopify',
-                'Tech leaders: r/tech, r/ProductManagement'
-              ]
-            }
-            ,
-            "Tip: use [Subreddit Stats](https://subredditstats.com/) to find the communities with real engagement."
-            ,
-            {
-              type: 'subheading',
-              text: 'Step 2: Identify recurring pain points'
-            }
-            ,
-            "Listen before you pitch."
-            ,
-            "Search for threads like:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Struggling with [X]',
-                'Best tool for [Y]',
-                'How do you solve [Z]?'
-              ]
-            }
-            ,
-            "Here is what that looks like in practice. A SaaS founder posts:"
-            ,
-            "'We are drowning in churn. Has anyone found a good way to reduce cancellations?'"
-            ,
-            "That is a golden lead."
-            ,
-            {
-              type: 'subheading',
-              text: 'Step 3: Provide value first (no pitch)'
-            }
-            ,
-            "The rule is simple: help before you sell."
-            ,
-            "The bad version:"
-            ,
-            "'Use our tool. It fixes churn.'"
-            ,
-            "The good version:"
-            ,
-            "'We cut churn by 30% at [Company] by implementing [strategy]. Here is a free guide we wrote on the exact steps: [Link].'"
-            ,
-            "Why the second one works:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'It positions you as someone who knows the problem.',
-                'It builds trust.',
-                'It makes them ask you for the solution.'
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Step 4: The provoke and nurture framework'
-            }
-            ,
-            "The Reddit posts that generate leads rarely feel like marketing at all."
-            ,
-            "A case study from one of these posts:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Post title: Most agencies will fail in 5 years, and here is why',
-                'Content: an honest breakdown of why agencies leaning on old tactics are in trouble.',
-                'Result:',
-                '100K+ views',
-                '25 DMs',
-                '5 booked calls',
-                '3 high-value clients at $15.5K ARR each'
-              ]
-            }
-            ,
-            "The point is to frame the problem so sharply that people have to respond."
-            ,
-            {
-              type: 'subheading',
-              text: 'Step 5: Move conversations off Reddit'
-            }
-            ,
-            "Reddit is where conversations start. It is not where deals close."
-            ,
-            {
-              type: 'list',
-              items: [
-                'DM qualified leads: Happy to hop on a quick call if you want to dig into this.',
-                'Offer a free resource: Here is the detailed playbook we used to fix this.',
-                'Invite them to a webinar or community: We are running a session on this next week, want an invite?'
-              ]
-            }
-            ,
-            "A simple tool stack:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Lemlist for follow-up sequences',
-                'Calendly for booking calls',
-                'Slack or Discord for community nurturing'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "Reddit B2B Lead Gen Tactics That Convert",
-          content: [
-            {
-              type: 'list',
-              items: [
-                'The problem validation post'
+              "type": "table",
+              "head": [
+                "Company",
+                "Where the database puts it",
+                "Where the team you sell to works"
               ],
-              ordered: true
-            }
-            ,
-            "Post: 'Agencies, what is your biggest struggle right now?'"
-            ,
-            "Goal: collect pain points and spot leads."
-            ,
+              "rows": [
+                [
+                  "Calloway Freight Systems",
+                  "Dallas, United States",
+                  "1,100 engineers in Pune"
+                ],
+                [
+                  "Ostrander Health",
+                  "London, United Kingdom",
+                  "700 people in Hyderabad"
+                ]
+              ]
+            },
+            "Both are in your database. Both are listed correctly. The filter asked about the head office, and the head office is abroad."
+          ]
+        },
+        {
+          "heading": "What a headcount filter really counts",
+          "content": [
+            "A headcount filter usually counts everyone on the company's record, in every country. It doesn't tell you where they sit.",
+            "So two problems stack up:",
             {
-              type: 'list',
-              items: [
-                'The case study teaser'
+              "type": "list",
+              "items": [
+                "A large company abroad with a big India team is filed under its home country. Your India filter drops it.",
+                "A large Indian company with most staff in sales and stores may pass your filter. Its engineering team may be twenty people."
+              ]
+            },
+            "The number is right. It just counts payroll, not the team you want to sell to."
+          ]
+        },
+        {
+          "heading": "Where these teams show up",
+          "content": [
+            "Many global firms run large teams in Indian cities. They go by many names: a technology centre, an innovation hub, a shared services centre or a capability centre. Some have their own company page. Many don't, and their people list the parent company as their employer.",
+            "That is why a search on India-registered companies keeps returning the same familiar names. The teams that do the work for foreign firms are filed somewhere else."
+          ]
+        },
+        {
+          "heading": "How to find them by hand",
+          "content": [
+            "Search for people, not companies. Then work back to the company.",
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Search for people in your target city with the roles you sell to. For the testing tool, that might be \"QA\" or \"test automation\" in Pune.",
+                "Note each person's employer.",
+                "Group the results by employer. A company with forty matching people in Pune has a real team there, wherever its head office is.",
+                "Check the company's careers page. Open jobs in your city confirm the team is growing."
+              ]
+            },
+            "Then size the team you sell to, not the company. Forty QA engineers in Pune is a better sign than 20,000 employees worldwide."
+          ]
+        },
+        {
+          "heading": "A ten-minute check on your own list",
+          "content": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Write down your five best customers in India.",
+                "Look each one up in your database. Note the country on its record.",
+                "Count how many are filed outside India."
+              ]
+            },
+            "If some are, your India filter has been missing companies like your best customers. Every list built on it has the same gap."
+          ]
+        },
+        {
+          "heading": "Where Harvin AI fits",
+          "content": [
+            "Harvin AI looks at where a company's people work, not only where it is registered. Global databases are often thin on India, Southeast Asia and the Middle East. Harvin AI was built to be strong there. It finds companies with real teams in the cities you sell into, sizes the team you care about, and finds the person who runs it.",
+            "Each company comes with the reasons it fits, so you can check them.",
+            "Start free at harvin.ai."
+          ]
+        },
+        {
+          "heading": "Questions people ask",
+          "content": [
+            "**Isn't the head office where decisions are made?** Often the budget sits there, but the team in India usually chooses its own tools. Many deals start with the local leader.",
+            "**Should I write to the India team or the head office?** Start with the person who runs the India team you sell to. Bring in the head office when the deal needs it.",
+            "**How do I size a team I can't see?** Count people with the relevant roles who list the company and the city. Then check the careers page for open jobs there.",
+            "Calloway Freight Systems and Ostrander Health are made-up examples."
+          ]
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "Isn't the head office where decisions are made?",
+        "a": "Often the budget sits there, but the team in India usually chooses its own tools. Many deals start with the local leader."
+      },
+      {
+        "q": "Should I write to the India team or the head office?",
+        "a": "Start with the person who runs the India team you sell to. Bring in the head office when the deal needs it."
+      },
+      {
+        "q": "How do I size a team I can't see?",
+        "a": "Count people with the relevant roles who list the company and the city. Then check the careers page for open jobs there."
+      }
+    ]
+  },
+  {
+    "slug": "use-lost-deals-to-build-a-better-target-list",
+    "title": "How to use lost deals to build a better target list",
+    "excerpt": "Won deals show who can buy. Lost deals show who only looks like they can. Compare the two and add the facts that split them to your list.",
+    "category": "Targeting",
+    "author": {
+      "name": "Harvin AI",
+      "role": "B2B company discovery and research",
+      "image": "/harvin-mark.png",
+      "bio": "Harvin AI helps B2B teams find the companies that actually need what they sell, including the ones their database misses. Describe your business once, and it finds companies by what they do, shows why each one fits, and finds the person who decides."
+    },
+    "date": "Nov 29, 2026",
+    "readTime": "4 min read",
+    "image": "/blogs/covers/use-lost-deals-to-build-a-better-target-list.webp",
+    "featured": false,
+    "content": {
+      "introduction": [
+        "To use lost deals in targeting, compare the companies you lost with the companies you won, and find the facts that split them. Those facts are usually not industry or size. They are details about how each business works. Add them to your target list as checks, and you stop filling the pipeline with companies that look right and never buy."
+      ],
+      "sections": [
+        {
+          "heading": "Why won deals alone mislead you",
+          "content": [
+            "Most teams build their target list from their best customers. That is a good start. It has one blind spot.",
+            "A list built only from wins describes what your buyers have in common. It doesn't say what separates them from the companies that took your calls, sat through a demo and walked away. Those lost companies often share the same industry and size as your wins. That is why they got on your list in the first place.",
+            "So the list keeps refilling with them. Your team spends weeks on deals that end the same way."
+          ]
+        },
+        {
+          "heading": "A worked example",
+          "content": [
+            "Here is a made-up example. PayCrew sells payroll software for companies with staff in several countries. Its sales team reviews the last twelve deals.",
+            {
+              "type": "table",
+              "head": [
+                "Fact",
+                "Won deals (6)",
+                "Lost deals (6)"
               ],
-              ordered: true
-            }
-            ,
-            "Post: 'How we helped a SaaS company reduce churn by 40%'"
-            ,
-            "Goal: pull in prospects with social proof."
-            ,
+              "rows": [
+                [
+                  "Industry",
+                  "Software, design, media",
+                  "Software, design, media"
+                ],
+                [
+                  "Employees",
+                  "80 to 400",
+                  "90 to 450"
+                ],
+                [
+                  "Staff in more than one country",
+                  "6 of 6",
+                  "2 of 6"
+                ],
+                [
+                  "Pays staff through local agencies today",
+                  "5 of 6",
+                  "1 of 6"
+                ],
+                [
+                  "Has an in-house finance team",
+                  "6 of 6",
+                  "3 of 6"
+                ]
+              ]
+            },
+            "Industry and size are the same on both sides. They don't predict anything here. The facts that split wins from losses are about how each company runs: staff abroad, payroll through agencies, a finance team to own the change.",
+            "One of PayCrew's lost deals, Lumen Studio, is a design firm of 120 people. On paper it matched the wins. Every one of its staff worked in one country. It had no reason to buy."
+          ]
+        },
+        {
+          "heading": "How to run the comparison yourself",
+          "content": [
+            "You don't need a large sample. Ten to twenty closed deals is enough to see a pattern. Deals lost on price tell you about your offer, not your targeting, so set them aside.",
             {
-              type: 'list',
-              items: [
-                'The controversial take'
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Pull your recent closed deals, both won and lost. Leave out deals lost on price alone.",
+                "For each company, write down three to five facts about how it works. What would make your problem urgent there?",
+                "Put wins and losses side by side, as in the table above.",
+                "Circle the facts that appear in most wins and few losses.",
+                "Turn each one into a question you can check before a company goes on your list."
+              ]
+            },
+            "For PayCrew, the questions become: \"Do they have staff in more than one country?\" and \"How do they pay those staff today?\""
+          ]
+        },
+        {
+          "heading": "Where to find these facts",
+          "content": [
+            "The facts that split wins from losses rarely sit in a database field. You find them on the company's own pages:",
+            {
+              "type": "list",
+              "items": [
+                "Careers pages show where a company is hiring and which teams are growing.",
+                "About and contact pages list offices and countries.",
+                "Job posts often name the tools a team uses today.",
+                "News and press pages show expansion, funding and new markets."
+              ]
+            },
+            "It takes a few minutes per company. That is slow for a list of a thousand. It is fast compared with a month of meetings that go nowhere."
+          ]
+        },
+        {
+          "heading": "A ten-minute check on your own list",
+          "content": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Pick three companies you lost last quarter after a demo.",
+                "Write down what you knew about each before the first call.",
+                "Ask: would any check have kept them off the list?"
+              ]
+            },
+            "If the answer is yes for two of three, your targeting is missing a check. Write it down and add it before the next list goes out."
+          ]
+        },
+        {
+          "heading": "Where Harvin AI fits",
+          "content": [
+            "Harvin AI learns from the deals you lost as well as the ones you won. You add a few customers that bought and a few that didn't. It works out what separates them and uses that to judge every company it finds. Each company comes with the reasons it fits, so your team can check the logic.",
+            "That is the part most targeting skips: knowing who looks right and won't buy.",
+            "Start free at harvin.ai."
+          ]
+        },
+        {
+          "heading": "Questions people ask",
+          "content": [
+            "**How many lost deals do I need?** Five or six is enough to start. Choose ones that were lost on fit, not on price or timing.",
+            "**What if wins and losses look identical?** Then the deciding fact isn't in what you wrote down. Ask the reps who ran the deals why each one was lost. Their answers usually point to it.",
+            "**Should I remove companies like my lost deals?** Not always. Mark them lower and check the deciding fact first. Some of them will have changed since.",
+            "PayCrew and Lumen Studio are made-up examples."
+          ]
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "How many lost deals do I need?",
+        "a": "Five or six is enough to start. Choose ones that were lost on fit, not on price or timing."
+      },
+      {
+        "q": "What if wins and losses look identical?",
+        "a": "Then the deciding fact isn't in what you wrote down. Ask the reps who ran the deals why each one was lost. Their answers usually point to it."
+      },
+      {
+        "q": "Should I remove companies like my lost deals?",
+        "a": "Not always. Mark them lower and check the deciding fact first. Some of them will have changed since."
+      }
+    ]
+  },
+  {
+    "slug": "qualify-companies-by-store-count-or-app-users",
+    "title": "How to qualify companies by store count or app users",
+    "excerpt": "Store count and app users decide fit for many sellers, and no database filter holds them. Where to find each number in a few minutes.",
+    "category": "Finding companies",
+    "author": {
+      "name": "Harvin AI",
+      "role": "B2B company discovery and research",
+      "image": "/harvin-mark.png",
+      "bio": "Harvin AI helps B2B teams find the companies that actually need what they sell, including the ones their database misses. Describe your business once, and it finds companies by what they do, shows why each one fits, and finds the person who decides."
+    },
+    "date": "Nov 29, 2026",
+    "readTime": "3 min read",
+    "image": "/blogs/covers/qualify-companies-by-store-count-or-app-users.webp",
+    "featured": false,
+    "content": {
+      "introduction": [
+        "To qualify companies by store count or app users, find the number on the company's own channels: store locators, app store listings, press releases and job posts. Databases sort companies by industry, employees and revenue. Store count and monthly app users are business facts, and you usually have to research them yourself."
+      ],
+      "sections": [
+        {
+          "heading": "Why employees and revenue aren't enough",
+          "content": [
+            "Say you sell software that plans delivery routes for chains with their own vans. Your real question is simple: how many stores do they run, and do they deliver?",
+            "A filter can give you companies with 500 to 2,000 employees. That might be a chain of 140 pharmacies. It might be a software company with one office. The employee count looks the same. Only one of them needs route planning.",
+            "Match the number to the business. A chain is sized by locations. An online brand is sized by people using its app or site each month. A marketplace is sized by sellers. Pick the number that tells you whether your problem exists at that company."
+          ]
+        },
+        {
+          "heading": "A worked example",
+          "content": [
+            "Here is a made-up example. RouteRunner sells route planning for chains that deliver from their own stores. It wants chains with at least 50 stores and an in-house delivery fleet.",
+            "Greenleaf Pharmacies shows up under Healthcare, 1,200 employees. Nothing in that record says \"delivery\". A quick check finds:",
+            {
+              "type": "table",
+              "head": [
+                "What to check",
+                "Where it came from",
+                "What it said"
               ],
-              ordered: true
-            }
-            ,
-            "Post: 'Cold email is dead, here is what works now'"
-            ,
-            "Goal: spark debate and DM the people who engage."
-            ,
-            {
-              type: 'subheading',
-              text: '1. The problem validation post'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Post: Agencies, what is your biggest struggle right now?',
-                'Goal: collect pain points and spot leads.'
+              "rows": [
+                [
+                  "Store count",
+                  "Store locator on its website",
+                  "140 stores in 6 cities"
+                ],
+                [
+                  "Delivers to homes",
+                  "Its app's listing",
+                  "\"Medicines delivered in 2 hours\""
+                ],
+                [
+                  "Own vans",
+                  "A job post",
+                  "Hiring delivery drivers on its own payroll"
+                ]
               ]
-            }
-            ,
+            },
+            "Three facts, found in about five minutes, turn a vague healthcare company into a strong fit. None of them came from a filter."
+          ]
+        },
+        {
+          "heading": "Where to find store counts",
+          "content": [
             {
-              type: 'subheading',
-              text: '2. The case study teaser'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Post: How we helped a SaaS company reduce churn by 40%',
-                'Goal: pull in prospects with social proof.'
+              "type": "list",
+              "items": [
+                "**The store locator.** Most chains list every store. Count the results, or the cities.",
+                "**Press releases.** Openings are announced, often with the new total.",
+                "**Job posts.** Store manager openings across many cities signal a large, growing chain.",
+                "**Annual reports.** Listed companies usually state the number of stores."
               ]
-            }
-            ,
+            },
+            "Write down the date you checked. Store counts change, and an old number misleads."
+          ]
+        },
+        {
+          "heading": "Where to find app users",
+          "content": [
+            "App users are harder. Companies rarely publish monthly users unless the number is good.",
             {
-              type: 'subheading',
-              text: '3. The controversial take'
-            }
-            ,
-            {
-              type: 'list',
-              items: [
-                'Post: Cold email is dead, here is what works now',
-                'Goal: spark debate and DM the people who engage.'
+              "type": "list",
+              "items": [
+                "**App store listings.** Download counts and the number of ratings give a rough size. Compare them across companies rather than reading them as exact.",
+                "**Investor news.** Funding announcements often quote users or customers.",
+                "**The company's own pages.** \"Trusted by 2 million shoppers\" is a claim, but a useful one."
               ]
-            }
-            ,
+            },
+            "Treat these as ranges. You want to know if a company is large enough for your product, not the exact figure."
+          ]
+        },
+        {
+          "heading": "A ten-minute check on your own list",
+          "content": [
             {
-              type: 'subheading',
-              text: 'Key Takeaways'
-            }
-            ,
-            "Reddit is an untapped B2B lead source, as long as you lead with problems instead of pitches."
-            ,
-            {
-              type: 'list',
-              items: [
-                'Provide value first and build trust before you sell.',
-                'Provoke engagement with bold, problem-centric posts.',
-                'Move conversations off-platform to close deals.'
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Choose the one number that decides fit for you: stores, app users, sellers, countries.",
+                "Pick ten companies from your current list.",
+                "Find that number for each, using the sources above.",
+                "Count how many clear your bar."
               ]
-            }
-            ,
-            "Your turn:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Find 3 relevant subreddits.',
-                'Identify 5 recent pain-point threads.',
-                'Engage with value, no pitching.'
-              ]
-            }
-            ,
-            "Want a swipe file of high-converting Reddit posts? Tell us in the comments."
+            },
+            "If fewer than half do, your list was built on filters that don't measure your fit. The fix starts with that one number."
+          ]
+        },
+        {
+          "heading": "Where Harvin AI fits",
+          "content": [
+            "Harvin AI checks the detail that decides fit for your business, the kind a database doesn't hold. That can be store count for a chain, monthly active users for an online business, countries served or business model. It researches each company, records what it found and where, and shows you why the company fits.",
+            "Start free at harvin.ai."
+          ]
+        },
+        {
+          "heading": "Questions people ask",
+          "content": [
+            "**What if a company doesn't publish the number?** Use a proxy you can see: job posts in many cities, a store locator, or app ratings. Mark the company as estimated and check it later.",
+            "**How exact does the number need to be?** Not very. A range that clears your bar is enough to decide whether to reach out.",
+            "**Which number should I pick?** The one that makes your problem exist. If your product only matters with many locations, use store count. If it only matters with heavy app use, use monthly users.",
+            "RouteRunner and Greenleaf Pharmacies are made-up examples."
           ]
         }
       ]
-    }
+    },
+    "faq": [
+      {
+        "q": "What if a company doesn't publish the number?",
+        "a": "Use a proxy you can see: job posts in many cities, a store locator, or app ratings. Mark the company as estimated and check it later."
+      },
+      {
+        "q": "How exact does the number need to be?",
+        "a": "Not very. A range that clears your bar is enough to decide whether to reach out."
+      },
+      {
+        "q": "Which number should I pick?",
+        "a": "The one that makes your problem exist. If your product only matters with many locations, use store count. If it only matters with heavy app use, use monthly users."
+      }
+    ]
   },
   {
-    slug: "10-data-driven-outbound-campaigns-gtm-strategy",
-    title: "10 Data-Driven Outbound Campaigns to Sharpen Your GTM Strategy",
-    excerpt: "Generic outreach stopped working a while ago. Here are 10 data-driven outbound campaigns that use intent signals and timing to book meetings with accounts that are actually ready to buy.",
-    category: "Outbound Sales",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
+    "slug": "list-looked-right-campaign-still-flopped",
+    "title": "The list looked right. Why did the campaign still flop?",
+    "excerpt": "When a sensible list gets few replies, the list is usually the problem, not the email. Test a sample by hand before you rewrite anything.",
+    "category": "Targeting",
+    "author": {
+      "name": "Harvin AI",
+      "role": "B2B company discovery and research",
+      "image": "/harvin-mark.png",
+      "bio": "Harvin AI helps B2B teams find the companies that actually need what they sell, including the ones their database misses. Describe your business once, and it finds companies by what they do, shows why each one fits, and finds the person who decides."
     },
-    date: "Apr 18, 2026",
-    readTime: "7 min read",
-    image: "/blogs/covers/10-data-driven-outbound-campaigns-gtm-strategy.webp",
-    featured: false,
-    content: {
-      introduction: [
-        "Generic outreach stopped converting a long time ago. The teams booking meetings now build their data-driven outbound around intent signals, timing, and tight triggers, so they reach accounts that are already leaning in rather than spraying a cold list.",
-        "Below are 10 outbound campaigns worth running, each one tied to a signal you can act on. We have seen these work in practice, and most of them lean on tools you can set up this week."
+    "date": "Nov 29, 2026",
+    "readTime": "3 min read",
+    "image": "/blogs/covers/list-looked-right-campaign-still-flopped.webp",
+    "featured": false,
+    "content": {
+      "introduction": [
+        "When a campaign with a sensible list gets few replies, the cause is usually the list, not the email. The companies matched your filters but didn't have the problem you solve, or the contacts weren't the people who decide. You can test this in an hour by checking a sample of the list by hand, before you rewrite a single subject line."
       ],
-      sections: [
+      "sections": [
         {
-          heading: "Lookalike Campaign: Clone Your Best Customers",
-          content: [
-            {
-              type: 'list',
-              items: [
-                '1. Lookalike Campaign: Clone Your Best Customers',
-                '2. Past Customer Campaign: Re-Engage Former Champions',
-                '3. Keyword-Based Campaign: Target Active Seekers',
-                '4. News-Based Campaign: Strike While the Iron Is Hot',
-                '5. Job Posting Campaign: Follow the Money',
-                '6. Job Change Campaign: Catch Decision-Makers Early',
-                '7. Competitor Engagement Campaign: Win Market Share',
-                '8. Indirect Competitor Campaign: Ride the Adjacent Tools',
-                '9. Event Attendee Campaign: Warm Leads on Autopilot',
-                '10. Website Visitor Campaign: Instant Engagement'
-              ]
-            },
-            "Why it works: companies that look like your top customers convert about 5x more often than a random list.",
-            "How to run it:",
-            {
-              type: 'list',
-              items: [
-                'Use Apify or Ocean.ai to scrape lookalike profiles.',
-                'Filter by tech stack (BuiltWith, HG Insights), then by revenue and employee count (ZoomInfo, Crunchbase).',
-                'For manual hunting, try Google search operators like Companies like [Top Customer] plus CEO OR VP of [Relevant Dept].'
-              ]
-            },
-            "One tip: layer firmographic and technographic matching together. The overlap is where your strongest fits sit."
+          "heading": "What usually gets blamed",
+          "content": [
+            "The campaign goes out. Replies are thin. The team looks for the problem where it is easiest to see.",
+            "The subject line gets rewritten. The opening line gets shorter. A new sequence is tested. Each change takes a week to judge, and each one moves the numbers a little or not at all.",
+            "The list rarely gets questioned, because it looked right. Every company was in the right industry, the right size and the right country. That is exactly why it is hard to suspect."
           ]
         },
         {
-          heading: "Past Customer Campaign: Re-Engage Former Champions",
-          content: [
-            "Why it works: past users already know what your product does. They just need a reason to come back, usually a new role or a new problem.",
-            "How to run it:",
-            {
-              type: 'list',
-              items: [
-                'Use Clearbit or Salesforce to track where ex-customers work now.',
-                'Try a message like: Hey [Name], saw you are now at [New Co]. We helped you drive [result] at [Old Co], think we could do the same here?'
-              ]
-            },
-            "Best for expansion plays and quick wins."
+          "heading": "Where the list goes wrong",
+          "content": [
+            "A list can pass every filter and still miss in three ways.",
+            "**The companies don't have the problem.** They match the label, not the need. A filter for \"Retail\" returns shops that sell online only, when you sell to chains with stores.",
+            "**The contacts can't buy.** The title matched a keyword. The person does nearby work, or sits too junior to say yes.",
+            "**The timing is wrong.** The company needed this last year and has already chosen a tool. Nothing on the record tells you that.",
+            "Any one of these can turn a good email into a bad campaign. Your email was read by the wrong people."
           ]
         },
         {
-          heading: "Keyword-Based Campaign: Target Active Seekers",
-          content: [
-            "Why it works: prospects who openly talk about a pain point are telling you they are looking. That is as warm as a cold contact gets.",
-            "Where to find intent signals:",
-            {
-              type: 'list',
-              items: [
-                'Job postings, for example Looking for a CRM with [your feature].',
-                'LinkedIn posts, like Struggling with [problem you solve].',
-                'Forums such as Reddit, G2, and Slack communities.'
-              ]
-            },
-            "Tool stack:",
-            {
-              type: 'list',
-              items: [
-                'HireEZ for job description scraping.',
-                'Awario for social listening.'
-              ]
-            }
+          "heading": "A worked example",
+          "content": [
+            "Here is a made-up example. A team sends 400 emails to retail companies of 200 to 1,000 employees and gets very few replies. They rewrite the email twice. Nothing changes.",
+            "Then someone checks 40 companies from the list by hand. Fewer than half run physical stores. Of those, several emails went to finance staff, not to the store operations team. The email was fine. Most of it was read by people with no reason to answer."
           ]
         },
         {
-          heading: "News-Based Campaign: Strike While the Iron Is Hot",
-          content: [
-            "Why it works: companies in growth mode, fresh funding, new hires, or expansion, have budget to spend and a reason to move.",
-            "Top triggers:",
+          "heading": "How to test your list before you change the email",
+          "content": [
             {
-              type: 'list',
-              items: [
-                'Funding rounds (Crunchbase, PitchBook).',
-                'Product launches (Google Alerts, Mention).',
-                'Leadership changes (People.ai).'
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Take a random sample of 30 to 50 companies from the campaign.",
+                "For each one, answer two questions by hand. Does this company have the problem we solve? Is this contact the person who decides?",
+                "Mark each row yes or no.",
+                "Look at the share of rows with two yeses."
               ]
             },
-            "Template:",
-            "Congrats on the $[X]M Series B. With [initiative from news] on your plate, [solution] might help. [Customer X] hit [result] in a similar spot, worth a quick chat?"
+            "If that share is low, your next fix is the list. A better email sent to the same companies will meet the same silence."
           ]
         },
         {
-          heading: "Job Posting Campaign: Follow the Money",
-          content: [
-            "Why it works: an open role means budget is already allocated to that function. Read the listing and you read the priority.",
-            "Roles worth tracking:",
-            {
-              type: 'list',
-              items: [
-                'Head of RevOps points to sales tools.',
-                'E-Commerce Manager points to RetailTech.',
-                'Data Engineer points to analytics platforms.'
-              ]
-            },
-            "Tool: Hiretual scrapes job boards and sends real-time alerts."
+          "heading": "What a good list is built on",
+          "content": [
+            "A good list starts from the business, not the filter. Describe what makes a company need you: how it works, how big the problem is, what it uses today. Then decide which filters can find that, and which facts you will check by hand.",
+            "Check the people the same way. Write down the work your buyer does, and find the person who does it.",
+            "It is slower to build. It is faster than three months of rewriting emails to the wrong audience."
           ]
         },
         {
-          heading: "Job Change Campaign: Catch Decision-Makers Early",
-          content: [
-            "Why it works: new hires want a win in their first 90 days, so they are open to tools that help them get one.",
-            "How to run it:",
-            {
-              type: 'list',
-              items: [
-                'Track LinkedIn job changes (Phantombuster, Taplio).',
-                'Reach out within seven days of their start date.'
-              ]
-            },
-            "Speak to their mandate, for example: Heard you are leading [initiative], here is how we helped [peer company]."
+          "heading": "Where Harvin AI fits",
+          "content": [
+            "Harvin AI builds the list from your business. You describe what you sell, who bought and who didn't. It finds companies that have the need, checks the detail that decides fit, and finds the person who decides. Each company comes with the reasons it fits, so you can test the list before a single email goes out.",
+            "Start free at harvin.ai."
           ]
         },
         {
-          heading: "Competitor Engagement Campaign: Win Market Share",
-          content: [
-            "Why it works: people using a competitor already understand the category. You skip the education and go straight to the gaps.",
-            "How to find them:",
-            {
-              type: 'list',
-              items: [
-                'Trigify tracks who engages with competitors on social.',
-                'G2 and TrustRadius reviews surface unhappy users you can message.',
-                'Tech stack tools like BuiltWith and HG Insights show who runs what.'
-              ]
-            },
-            "Positioning: Not happy with [Competitor]'s [limitation]? We solved that for [Customer]."
-          ]
-        },
-        {
-          heading: "Indirect Competitor Campaign: Ride the Adjacent Tools",
-          content: [
-            "Why it works: companies using adjacent tools often need yours next. The tool they bought tells you what comes after.",
-            "Example:",
-            {
-              type: 'list',
-              items: [
-                'They use Segment, so pitch your CDP.',
-                'They use Zapier, so pitch your native integration.'
-              ]
-            },
-            "Tool: Clearbit identifies the software a company already runs."
-          ]
-        },
-        {
-          heading: "Event Attendee Campaign: Warm Leads on Autopilot",
-          content: [
-            "Why it works: people who showed up to an event are already in buying mode for that topic.",
-            "How to run it:",
-            {
-              type: 'list',
-              items: [
-                'Scrape attendee lists (Koncert, Brevet).',
-                'Send personalized video recaps (Veed.io).'
-              ]
-            },
-            "Use an event-specific hook, for example: Loved your question about [topic] at [Event]."
-          ]
-        },
-        {
-          heading: "Website Visitor Campaign: Instant Engagement",
-          content: [
-            "Why it works: anonymous visitors show high intent, but without identification there is no follow-up. Close that gap and you turn traffic into pipeline.",
-            "How to run it:",
-            {
-              type: 'list',
-              items: [
-                'Leadfeeder or Factors identifies the companies visiting your site.',
-                'Run real-time LinkedIn ads with Matched Audiences.',
-                'Add chatbot sequences (Drift, Qualified).'
-              ]
-            },
-            "Template:",
-            "Noticed you checked out [feature page], any questions? We helped [similar company] hit [result] with it.",
-            {
-              type: 'subheading',
-              text: 'Key Takeaway'
-            },
-            "Strong GTM is not about volume, it is about relevance. Build your data-driven outbound around high-intent signals and clear triggers, and you can multiply meeting bookings without spamming a single soul.",
-            "Running these campaigns across a team rather than a single rep is a different problem — ownership, priorities and reporting. [What an SDR management platform is](/sdr-management-platform) covers that layer."
+          "heading": "Questions people ask",
+          "content": [
+            "**How big should my test sample be?** Thirty companies is enough to see a pattern. Fifty is better if the list is large.",
+            "**What if the list passes the test and replies are still low?** Then look at the message and the offer. You will know the email is the problem, not a guess.",
+            "**Can I fix a list that's already been sent?** Yes. Remove the companies that failed the check, find the right contact at the ones that passed, and write to them fresh.",
+            "The campaign above is a made-up example."
           ]
         }
       ]
-    }
+    },
+    "faq": [
+      {
+        "q": "How big should my test sample be?",
+        "a": "Thirty companies is enough to see a pattern. Fifty is better if the list is large."
+      },
+      {
+        "q": "What if the list passes the test and replies are still low?",
+        "a": "Then look at the message and the offer. You will know the email is the problem, not a guess."
+      },
+      {
+        "q": "Can I fix a list that's already been sent?",
+        "a": "Yes. Remove the companies that failed the check, find the right contact at the ones that passed, and write to them fresh."
+      }
+    ]
   },
   {
-    slug: "winning-in-us-retailtech-2024",
-    title: "Winning in US RetailTech: A Data-Driven Playbook for 2024",
-    excerpt: "The US RetailTech market is crowded and budgets are tight. Here is what actually works: clean infrastructure, sharper targeting, and outreach that earns a reply.",
-    category: "Industry Insights",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
+    "slug": "build-a-b2b-list-from-the-business-not-the-label",
+    "title": "How to build a B2B list from the business, not the label",
+    "excerpt": "Six steps you can follow by hand: what makes a company need you, who bought and who didn't, the fact that decides fit and the person who decides.",
+    "category": "Targeting",
+    "author": {
+      "name": "Harvin AI",
+      "role": "B2B company discovery and research",
+      "image": "/harvin-mark.png",
+      "bio": "Harvin AI helps B2B teams find the companies that actually need what they sell, including the ones their database misses. Describe your business once, and it finds companies by what they do, shows why each one fits, and finds the person who decides."
     },
-    date: "Feb 13, 2026",
-    readTime: "7 min read",
-    image: "/blogs/covers/winning-in-us-retailtech-2024.webp",
-    featured: false,
-    content: {
-      introduction: [
-        "US RetailTech is a hard market to win in. Budgets are tight, buyers have seen every pitch, and a good product alone won't get you a meeting. What gets you in the door is clean execution: targeting the right people, reaching them through channels they trust, and following up without being a nuisance."
-        ,
-        "We have helped dozens of RetailTech companies scale outreach, and the same patterns keep showing up. Here is what works in 2024."
+    "date": "Nov 29, 2026",
+    "readTime": "4 min read",
+    "image": "/blogs/covers/build-a-b2b-list-from-the-business-not-the-label.webp",
+    "featured": false,
+    "content": {
+      "introduction": [
+        "To build a B2B list from the business, start by writing down what makes a company need you. Then find companies by what they do, check the one fact that decides fit, and find the person who owns the problem. Filters come last, as a way to narrow the search, not as the definition of your market."
       ],
-      sections: [
+      "sections": [
         {
-          heading: "Email Deliverability: The Silent Killer (and How to Fix It)",
-          content: [
-            {
-              type: 'list',
-              items: [
-                "1. Email Deliverability: The Silent Killer (and How to Fix It)",
-                "2. Sales Navigator is Broken (Here is How to Fix Your Targeting)",
-                "3. The #1 Underused Resource for RetailTech Intel",
-                "4. The Only Outreach That Works for C-Levels and VPs",
-                "5. The Inbound/Outbound Blitz (Most Teams Miss This)"
-              ]
-            }
-            ,
-            "Most RetailTech buyers ignore or distrust email from foreign IPs. If your campaigns are flatlining, the problem is often your sending infrastructure, not your copy."
-            ,
-            {
-              type: 'list',
-              items: [
-                "Do this:",
-                "Use US-based SMTP servers (for example, SocketLabs or Amazon SES)",
-                "Pair them with Smartlead or Instantly.ai for domain rotation",
-                "Watch your spam scores with GlockApps or Mail-Tester",
-                "Avoid shared IPs, especially ones based in Eastern Europe",
-                "Avoid sending from generic domains like @gmail.com"
-              ]
-            }
+          "heading": "Why start from the business",
+          "content": [
+            "Ask a sales leader what their best customer looks like, and you get a rich answer. Chains with more than twenty stores. Opening new sites. Selling through an app. Paying suppliers abroad.",
+            "Ask them to find those companies in a database, and the answer shrinks to a few filters. Industry. Revenue. Employee count. Location. Job title.",
+            "The rich answer is what decides a sale. The filters are what you can search. A list built only from filters finds companies that match the filters. These steps keep the rich answer in charge."
           ]
-        }
-        ,
+        },
         {
-          heading: "Sales Navigator is Broken (Here is How to Fix Your Targeting)",
-          content: [
-            "Most teams lean on basic filters like 'Fashion and Apparel'. The trouble is that 40 percent or more of relevant retailers sit miscategorized under labels you would never check:"
-            ,
+          "heading": "Step 1: Write down what makes a company need you",
+          "content": [
+            "Finish this sentence three or four ways: \"A company needs us when it…\"",
+            "For a company selling ordering software to cafés, that might be:",
             {
-              type: 'list',
-              items: [
-                "'Internet' (DTC brands)",
-                "'Manufacturing' (private-label sellers)",
-                "'Wholesale' (B2B marketplaces)",
-                "Use Google search operators to surface hidden targets, for example: site:linkedin.com/in 'VP of E-Commerce' 'previously at Nordstrom' 'Shopify Plus' AND 'hiring' AND 'retail'",
-                "Scrape niche directories like Retail Dive's Top 100 Retailers and Digital Commerce 360's database",
-                "Enrich with Apollo or ZoomInfo to confirm tech stacks",
-                "site:linkedin.com/in 'VP of E-Commerce' 'previously at Nordstrom'",
-                "'Shopify Plus' AND 'hiring' AND 'retail'",
-                "Retail Dive's Top 100 Retailers",
-                "Digital Commerce 360's database"
+              "type": "list",
+              "items": [
+                "runs more than ten cafés",
+                "takes orders for pickup or delivery",
+                "is opening new sites this year"
               ]
-            }
+            },
+            "Keep each one to a fact you could check. \"Is growing fast\" is too vague. \"Is opening new sites\" is something you can see."
           ]
-        }
-        ,
+        },
         {
-          heading: "The #1 Underused Resource for RetailTech Intel",
-          content: [
-            "Most sellers skip industry podcasts. They shouldn't. Podcasts are full of trigger events and named pain points straight from the buyer's mouth."
-            ,
-            "Must-Listen:"
-            ,
-            "Netcore Unbxd's eCommerce Unfiltered (https://www.netcoreunbxd.com/podcast)"
-            ,
-            {
-              type: 'list',
-              items: [
-                "Emily Pfeiffer (RetailWire) breaks down 2024 consumer trends",
-                "Pavan Sondur talks through the hurdles to AI adoption in mid-market retail"
-              ]
-            }
-            ,
-            "How to use this intel:"
-            ,
-            {
-              type: 'list',
-              items: [
-                "Reference what you heard in your outreach (for example: 'Just heard your point about cart abandonment on eCommerce Unfiltered...')",
-                "Track the guest companies, because podcast guests are high-intent leads"
-              ]
-            }
+          "heading": "Step 2: Learn from who bought and who didn't",
+          "content": [
+            "Look at five customers who bought and five companies that didn't. Which of your step 1 facts were true for the buyers and false for the others? Keep those. Drop the ones that were true for both.",
+            "This step is easy to skip. It is the one that stops your list filling up with companies that look right and won't buy."
           ]
-        }
-        ,
+        },
         {
-          heading: "The Only Outreach That Works for C-Levels and VPs",
-          content: [
-            "Senior buyers respond to numbers they already care about. Anchor your message to one of these:"
-            ,
-            {
-              type: 'list',
-              items: [
-                "GMV growth",
-                "Cart abandonment rates",
-                "Customer acquisition cost (CAC)",
-                "Winning template:"
-              ]
-            }
-            ,
-            "'Hi [First Name], [Retailer X] cut checkout friction by 22 percent using [specific solution]. With [Your Company], we helped [Similar Brand] hit [metric] in [timeframe]. Is [pain point, for example mobile cart abandonment] a priority for your team this quarter?'"
-            ,
-            "Pro tip: use Clay to auto-pull earnings call highlights, so every hook is tied to something the buyer actually said."
+          "heading": "Step 3: Find companies by what they do",
+          "content": [
+            "Search the words companies use about themselves. \"Café chain\", \"coffee shops in 12 cities\", \"order ahead\". Look in company descriptions, websites and job posts, not only the industry field.",
+            "Your best customers may sit under several industry labels. A café chain can be listed as Retail, Food and Beverage, or Restaurants. Search them all, or search the description instead."
           ]
-        }
-        ,
+        },
         {
-          heading: "The Inbound/Outbound Blitz (Most Teams Miss This)",
-          content: [
-            "When inbound and outbound run together, response rates climb. Pair these moves:"
-            ,
-            {
-              type: 'list',
-              items: [
-                "Automated LinkedIn connects (via Expandi) within 24 hours",
-                "Personalized video recaps (using Veed.io)",
-                "Sequenced nurture emails triggered by site visits"
-              ]
-            }
-            ,
-            "Tool stack:"
-            ,
-            {
-              type: 'list',
-              items: [
-                "ZoomInfo Engage (for intent data)",
-                "ChiliPiper (instant meeting booking)"
-              ]
-            }
-            ,
-            {
-              type: 'subheading',
-              text: 'Key Takeaway'
-            }
-            ,
-            "RetailTech winners don't outspend the field, they outsmart it. Solid infrastructure, prospecting that goes past the obvious filters, and outreach built on real metrics will cut through the noise in US RetailTech."
+          "heading": "Step 4: Check the fact that decides fit",
+          "content": [
+            "For each company, find the one or two facts from step 1. Count the cafés on the store locator. Check the app for ordering. Read the news for openings.",
+            "Record what you found and where. A list where every row says why it is there is easy to trust and easy to hand over."
+          ]
+        },
+        {
+          "heading": "Step 5: Find the person who owns the problem",
+          "content": [
+            "Write down the work your buyer does: \"runs café operations\", \"owns the ordering app\". Search people by those words, not only by one standard title.",
+            "If the brand's page has nobody who fits, check the group that owns it. Senior people are often listed there."
+          ]
+        },
+        {
+          "heading": "Step 6: Get a contact you can use",
+          "content": [
+            "Find a work email and, if you call, a direct phone number. Check the email before you send. A wrong contact wastes the work in steps 1 to 5."
+          ]
+        },
+        {
+          "heading": "A ten-minute check on your own list",
+          "content": [
+            "Take your last list and pick ten rows. For each, ask: can I say in one sentence why this company needs us, and why this person is the right one?",
+            "If you can't for most rows, the list was built from filters. Rebuild the next one from step 1."
+          ]
+        },
+        {
+          "heading": "Where Harvin AI fits",
+          "content": [
+            "These steps work by hand. They are slow, which is why most lists skip them. Harvin AI was built by people who did this work for nearly 80 B2B companies over four years. It does every step for you.",
+            "You describe your business once: what you sell, who bought and who didn't. It finds companies by what they do, checks the detail that decides fit, finds the person who decides and gets their work email and phone. Every company comes with the reasons it fits.",
+            "Start free at harvin.ai."
+          ]
+        },
+        {
+          "heading": "Questions people ask",
+          "content": [
+            "**Do I still need filters?** Yes, to narrow the search by country or size. Use them after you know what you are looking for, not instead of it.",
+            "**How long does this take by hand?** A few minutes per company for steps 4 to 6. Most of the time goes into research, which is why lists built this way are rare.",
+            "**What if I don't have lost deals to compare?** Use companies that took a meeting and went quiet. They are the closest thing to a lost deal."
           ]
         }
       ]
-    }
-  },
-  {
-    slug: "10-hard-earned-outreach-lessons-2024",
-    title: "10 Hard-Earned Outreach Lessons from 2024 (What Actually Works)",
-    excerpt: "2024 tested every assumption we had about sales outreach. Here are the lessons we learned about cold email, LinkedIn automation, and deliverability, mostly the painful way.",
-    category: "Outreach",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
     },
-    date: "Feb 11, 2026",
-    readTime: "7 min read",
-    image: "/blogs/covers/10-hard-earned-outreach-lessons-2024.webp",
-    featured: false,
-    content: {
-      introduction: [
-        "2024 was a strange year for sales outreach. Inboxes got noisier, AI personalization went mainstream, and spam filters tightened in ways that broke plenty of campaigns that worked fine a few months earlier."
-        ,
-        "After running thousands of campaigns this year, we pulled together the outreach lessons that cost us the most to learn, covering cold email, LinkedIn automation, and deliverability."
-      ],
-      sections: [
-        {
-          heading: "Smartlead is the Undisputed King of Email Outreach",
-          content: [
-            {
-              type: 'list',
-              items: [
-                '1. Smartlead is the undisputed king of email outreach',
-                '2. LinkedIn automation is a quiet growth channel',
-                '3. Multiple admin accounts mean better deliverability',
-                '4. Outlook mailboxes are a black hole',
-                '5. A rushed warmup is a guaranteed disaster',
-                '6. Reusing email IDs is the fast track to a ban',
-                '7. Waterfall enrichment is non-negotiable',
-                '8. Cheesy personalization is dead',
-                '9. Five tools that changed how we run outreach',
-                '10. Stop obsessing over open rates'
-              ]
-            }
-            ,
-            "We have tested every major cold email tool, and Smartlead keeps coming out ahead:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Best inbox placement on Gmail and Workspace',
-                'Flexible automation with conditional steps and multi-channel sequencing',
-                'Built-in spam avoidance through auto-pacing and domain rotation'
-              ]
-            }
-            ,
-            "If you are serious about scaling outreach, this is the tool we reach for first."
-          ]
-        }
-        ,
-        {
-          heading: "LinkedIn Automation is a Quiet Growth Channel",
-          content: [
-            "Everyone obsesses over email, but LinkedIn automation has been quietly outperforming it for us in a few ways:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Higher reply rates, because there is less noise than the inbox',
-                'Warmer lead gen, especially for enterprise sales',
-                'Multi-touch sequences that roughly double responses when paired with email'
-              ]
-            }
-            ,
-            "Tool pick: [Octopus CRM](https://octopuscrm.io/) or [Dux-Soup](https://dux-soup.com/) for safe, human-like automation."
-          ]
-        }
-        ,
-        {
-          heading: "Multiple Admin Accounts Mean Better Deliverability",
-          content: [
-            "Gmail and Workspace track payment fingerprints. When you set up domains, a few habits keep you out of trouble:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Use a different credit card for each admin account',
-                'Avoid copy-paste profiles like John Doe 1 and John Doe 2',
-                'Space out domain creation instead of bulk setups'
-              ]
-            }
-            ,
-            "All of this reduces the bulk-sender flags that Google watches for."
-          ]
-        }
-        ,
-        {
-          heading: "Outlook Mailboxes Are a Black Hole",
-          content: [
-            "Microsoft spam filters are brutal. Even well-warmed emails land in junk."
-            ,
-            "We prioritize Gmail, Workspace, and ProtonMail. If you have to email Outlook addresses, two rules help:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Use engaged lists only, never cold prospects',
-                'Avoid links in the first email'
-              ]
-            }
-          ]
-        }
-        ,
-        {
-          heading: "A Rushed Warmup is a Guaranteed Disaster",
-          content: [
-            "Three weeks is the bare minimum for a new domain. Rush it and you pay for months."
-            ,
-            {
-              type: 'list',
-              items: [
-                'Start daily sends at 5 to 10 per day and scale slowly',
-                'Treat replies as the signal that matters, not opens',
-                'Always keep backups by rotating 2 to 3 domains'
-              ]
-            }
-            ,
-            "Pro tip: use [MailReach](https://mailreach.co/) for AI-powered warmup."
-          ]
-        }
-        ,
-        {
-          heading: "Reusing Email IDs is the Fast Track to a Ban",
-          content: [
-            "Sending the same email across multiple campaigns is a big mistake."
-            ,
-            {
-              type: 'list',
-              items: [
-                'Keep a minimum 15-minute gap between sends',
-                'Better yet, use a unique alias per campaign'
-              ]
-            }
-            ,
-            "Email providers flag burst sending as spam, and it does not take much to trip the wire."
-          ]
-        }
-        ,
-        {
-          heading: "Waterfall Enrichment is Non-Negotiable",
-          content: [
-            "Never send to unverified emails. We run every address through three layers:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Syntax check, for example with Hunter free verifier',
-                'DNS and MX lookup, for example with NeverBounce',
-                'Real-time ping, for example with Dropcontact'
-              ]
-            }
-            ,
-            "For phone numbers, triple-check through [NumLookup](https://www.numlookup.com/)."
-          ]
-        }
-        ,
-        {
-          heading: "Cheesy Personalization is Dead",
-          content: [
-            "The old line, 'I saw you went to [University]', does nothing now. What works is problem-aware: 'Your post on [specific pain point] resonated, we helped [similar company] solve this and got [result].'"
-            ,
-            "The shift is simple. Messaging that names the prospect's problem beats vanity personalization every time."
-          ]
-        }
-        ,
-        {
-          heading: "Five Tools That Changed How We Run Outreach",
-          content: [
-            "A handful of tools do most of the heavy lifting in our stack:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Clay to build hyper-personalized sequences at scale',
-                'Make and Pabbly to automate lead enrichment and CRM updates',
-                'RB2B for B2B lead gen with verified data',
-                'Apify to scrape and enrich data from LinkedIn and websites'
-              ]
-            }
-            ,
-            "Skip these and you leave replies on the table."
-          ]
-        }
-        ,
-        {
-          heading: "Stop Obsessing Over Open Rates",
-          content: [
-            "Opens and clicks are easy to game, so we stopped treating them as goals. Two things deserve your attention instead:"
-            ,
-            {
-              type: 'list',
-              items: [
-                'Reply rates, the one metric that reflects real interest',
-                'Spintax variations, to avoid pattern detection'
-              ]
-            }
-            ,
-            "A small example: rotating '{Hey|Hi} {First Name|Team},' has given us 20 percent more inbox reach."
-            ,
-            {
-              type: 'subheading',
-              text: 'Key Takeaway'
-            }
-            ,
-            "Outreach in 2024 came down to smarter tools, stricter compliance, and ruthless relevance. The teams winning right now are not sending more emails, they are sending emails that actually get replies."
-          ]
-        }
-      ]
-    }
-  },
-  {
-    slug: "ultimate-guide-automated-hyper-targeted-outreach-clay-rss",
-    title: "The Ultimate Guide to Automated, Hyper-Targeted Outreach Using Clay and RSS Feeds",
-    excerpt: "Turn breaking industry news into your most powerful prospecting signal. Here is how to automate hyper-targeted outreach with Clay and RSS feeds for real-time personalization.",
-    category: "Automation",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "Mar 14, 2026",
-    readTime: "7 min read",
-    image: "/blogs/covers/ultimate-guide-automated-hyper-targeted-outreach-clay-rss.webp",
-    featured: false,
-    content: {
-      introduction: [
-      ],
-      sections: [
-        {
-          heading: "Why Real-Time News Tracking Wins More Sales Conversations",
-          content: [
-            "Personalization and timing decide most sales conversations now, and generic cold outreach rarely earns a reply. The teams that win reach prospects at the moment they are most receptive: right as they announce funding, expand into a new market, or invest in new technology. That is where Clay and RSS feeds do the heavy lifting.",
-            "When you automate news tracking and trigger personalized outreach off it, three things change:",
-            {
-              type: 'list',
-              items: [
-                'You stop guessing. You know which companies are actively looking for solutions like yours.',
-                'Reply rates climb. You reach out with context that matters to them, not just to you.',
-                'Personalization scales. The research runs automatically while every message stays relevant.'
-              ]
-            },
-            "This guide walks through the full setup so you can turn breaking industry news into a prospecting signal you act on first. Here is the path we will follow:",
-            {
-              type: 'list',
-              items: [
-                '1. Curate high-impact RSS feeds for your industry',
-                '2. Pipe those feeds into Clay for automated tracking',
-                '3. Filter alerts with smart keyword rules',
-                '4. Auto-tag and score leads based on news triggers',
-                '5. Launch outreach that scales without losing the personal touch'
-              ]
-            }
-          ]
-        },
-        {
-          heading: "Curate High-Impact RSS Feeds for Your Industry",
-          content: [
-            "Why RSS feeds",
-            "An RSS feed is your 24/7 news radar. It pulls real-time updates from industry publications, company blogs, and news sites, so you are not manually checking a dozen sites for updates.",
-            "How to choose the right feeds",
-            "Focus on three kinds of sources:",
-            {
-              type: 'list',
-              items: [
-                'Industry news hubs (for example, Retail Dive for retail, Healthcare IT News for health tech)',
-                'Competitor and customer blogs (track announcements from the companies you want to sell to)',
-                'Niche publications (for example, The Information for tech, Chain Store Age for retail expansions)'
-              ]
-            },
-            "Pro tip: pull everything into one dashboard with Feedly or Inoreader before you pipe it into Clay. It keeps the next step clean."
-          ]
-        },
-        {
-          heading: "Integrate RSS Feeds into Clay for Automated Tracking",
-          content: [
-            "How Clay sharpens your prospecting",
-            "Clay does not just pull news. It structures it, filters it, and turns it into something your sales team can act on.",
-            "Here is how to set it up:",
-            {
-              type: 'list',
-              items: [
-                'Connect your RSS feeds (Clay supports direct integrations, or Zapier if you need it).',
-                'Turn on automatic ingestion so Clay keeps scanning for new updates.',
-                'Map the incoming data to company profiles in your CRM or prospecting list.'
-              ]
-            },
-            "So if TechCrunch publishes 'Retailer X Raises $50M for Omnichannel Expansion', Clay will:",
-            {
-              type: 'list',
-              items: [
-                'Detect the article',
-                'Extract the company name',
-                'Match it to your CRM',
-                'Flag it as a high-priority lead'
-              ]
-            }
-          ]
-        },
-        {
-          heading: "Laser-Focus Your Alerts with Smart Keyword Filters",
-          content: [
-            "Why keywords matter",
-            "Not every update deserves a reply. You want to filter for signals that point to buying intent, not noise.",
-            "Best practices for keyword setup",
-            {
-              type: 'list',
-              items: [
-                'Funding and hiring signals: phrases like Secures $[X]M in funding or Hires new VP of [relevant department]',
-                'Product and expansion triggers: Launches new eCommerce platform or Expands into [market]',
-                'Pain-point keywords: Struggles with [problem you solve] or Seeks [solution category]'
-              ]
-            },
-            "Pro tip: use Boolean search (for example, 'retail' AND 'cloud migration') to cut out false positives."
-          ]
-        },
-        {
-          heading: "Auto-Tag and Score Leads Based on News Triggers",
-          content: [
-            "Turning news into a priority list",
-            "Clay can auto-tag companies by the type of news they made, so your team knows at a glance how to prioritize each one.",
-            "A few example tags:",
-            {
-              type: 'list',
-              items: [
-                'Funding round, high priority',
-                'Expanding e-commerce, mid funnel',
-                'Tech stack overhaul, immediate follow-up'
-              ]
-            },
-            "Bonus: sync these tags to your CRM (HubSpot, Salesforce) so they trigger automated workflows on their own."
-          ]
-        },
-        {
-          heading: "Launch Scalable, Yet Highly Personalized Outreach",
-          content: [
-            "The outreach formula that works",
-            "The move is simple: reference the news, then tie it back to your solution without sounding like a script.",
-            "An email or LinkedIn template you can adapt:",
-            "Hi [First Name], congrats on [specific news, for example the $20M Series B]. With [Company] focused on [initiative from the article], I thought this might help: [brief case study or solution fit].",
-            "Would it make sense to explore how [Your Product] helped [similar company] reach [result]?",
-            "A few advanced tactics:",
-            {
-              type: 'list',
-              items: [
-                'Dynamic merge fields (Clay can auto-insert the latest news into your templates).',
-                'Multi-touch sequences (for example, a LinkedIn follow-up three days after the email).',
-                'For major news, a higher-touch handwritten note to the CEO or executive.'
-              ]
-            },
-            {
-              type: 'subheading',
-              text: 'Real-World Results: How Teams Are Winning with This Strategy'
-            },
-            {
-              type: 'list',
-              items: [
-                'A SaaS company used Clay plus RSS to triple reply rates by reaching out within 24 hours of funding announcements.',
-                'A marketing agency automated lead scoring off news triggers and cut prospecting time by 50%.'
-              ]
-            },
-            {
-              type: 'subheading',
-              text: 'Next Steps: Build Your Own News-Driven Prospecting'
-            },
-            "You do not need to wire up everything at once. Start with a small, focused setup and tighten it as you learn:",
-            {
-              type: 'list',
-              items: [
-                'Start small. Pick 5 to 10 RSS feeds in your niche.',
-                'Test keywords. Refine your filters over two to three weeks.',
-                'Measure and optimize. Track open and reply rates to see which triggers convert.'
-              ]
-            },
-            "Ready to try it? Sign up for Clay or book a demo and start automating your outreach today."
-          ]
-        }
-      ]
-    }
-  },
-
-  {
-    slug: "india-gtm-playbook-how-saas-companies-like-clevertap-and-vwo-built-pipeline-from-zero",
-    title: "The India GTM Playbook: How SaaS Companies Like CleverTap and VWO Built Pipeline from Zero",
-    excerpt: "Most SaaS companies that built real pipeline in India ran a similar play. This post lays out that India GTM playbook step by step.",
-    category: "GTM Strategy",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "Feb 24, 2026",
-    readTime: "7 min read",
-    image: "/blogs/covers/india-gtm-playbook-how-saas-companies-like-clevertap-and-vwo-built-pipeline-from-zero.webp",
-    featured: false,
-    content: {
-      introduction: [
-        "Most SaaS companies that built real pipeline in India ran a similar play. Not because there is only one path, but because the market rewards a specific sequence and punishes shortcuts. This India GTM playbook breaks down that sequence step by step, drawn from patterns we have seen working with companies like CleverTap, VWO, Mynd, and Tazapay."
-      ],
-      sections: [
-        {
-          heading: "Phase 1: ICP Definition, India-Specific Not Global Copy-Paste",
-          content: [
-            "Your global ICP does not map cleanly to India. Company sizes differ, decision-making structures differ, and the buying triggers differ. The CFO here often holds outsized sway over technology purchases. Mid-market companies in the 100 to 500 employee range are the sweet spot for most SaaS products: they have budget but lack internal tooling maturity.",
-            {
-              type: 'subheading',
-              text: 'What to define before you start:'
-            },
-            {
-              type: 'list',
-              items: [
-                "**Vertical focus:** Pick one or two verticals where you already have proof. Fintech and Martech are strong places to start, with fast adoption rates and high willingness to pay for SaaS.",
-                "**Company size:** Revenue range, employee count, and funding stage for startups. Series A to C funded startups tend to be the most receptive in India.",
-                "**Decision-maker mapping:** Title inflation is real here. A Director often carries VP-level authority. Map who actually decides, not just the titles.",
-                "**Buying triggers:** Which events signal readiness? New funding rounds, leadership hires, geographic expansion announcements, and compliance deadlines are all strong indicators."
-              ]
-            }
-          ]
-        },
-        {
-          heading: "Phase 2: Prospect Database, Quality Over Quantity",
-          content: [
-            "Generic databases like ZoomInfo or Apollo have thin coverage in India, especially for mid-market. Phone numbers are often wrong, email addresses go stale, and company data is incomplete. The India GTMs that work build custom prospect lists from a mix of sources: MCA (Ministry of Corporate Affairs) filings, LinkedIn Sales Navigator, industry association directories, event attendee lists, and proprietary databases built over years of local operation.",
-            "At Harvin we keep a proprietary database of over 17,000 verified D2C and B2B accounts in India, enriched with direct mobile numbers, verified email addresses, technology stack data, and funding information. That kind of data advantage is what makes outbound work in this market."
-          ]
-        },
-        {
-          heading: "Phase 3: Multi-Channel Outbound, The Right Mix for India",
-          content: [
-            "Email alone does not carry a pipeline in India. Open rates on cold B2B email sit around 15 to 20%, decent but not enough on their own. The mix that wins combines three channels:",
-            {
-              type: 'list',
-              items: [
-                "**Email sequences:** A 4 to 5 touch sequence with sharp subject lines and India-specific pain points. Skip the generic global template copy.",
-                "**LinkedIn outreach:** Indian professionals are very active on LinkedIn. A personalized connection request followed by value-driven messages converts at 2 to 3x email rates.",
-                "**Phone outreach:** This is the unlock most international companies miss. Indian business culture is phone-first. A well-timed call after an email open or LinkedIn view can compress a three-week nurture into one conversation. You do need DLT-registered numbers and callers who know local business etiquette."
-              ]
-            }
-          ]
-        },
-        {
-          heading: "Phase 4: SQL Delivery and Pipeline Handoff",
-          content: [
-            "The goal of outbound is not meetings, it is Sales Qualified Leads that convert to pipeline. Every SQL should meet criteria you agreed on up front: right company profile, right decision-maker, confirmed interest, and a clear next step, usually a product demo or a deeper discovery call. The handoff to your closing team has to be clean: CRM notes, call recordings, LinkedIn conversation threads, and a short brief on the prospect's specific pain points and buying context."
-          ]
-        },
-        {
-          heading: "Phase 5: Iterate and Scale",
-          content: [
-            "Treat the first 90 days as a testing lab. Track conversion at every stage: prospect to reply, reply to meeting, meeting to SQL, SQL to opportunity, opportunity to closed-won. That data tells you exactly where to double down and where to pivot. The companies that scale review it weekly and adjust messaging, targeting, and channel mix in near real-time.",
-            "**The takeaway: India GTM is not a mystery, it is a system. ICP, data, multi-channel outbound, SQL delivery, and iteration. Run that sequence with local expertise and you will build pipeline faster than you expect.**"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    slug: "outsourced-sdr-vs-in-house-sales-team-in-india-cost-and-performance-comparison",
-    title: "Outsourced SDR vs. In-House Sales Team in India: A Realistic Cost and Performance Comparison",
-    excerpt: "You have decided India is worth pursuing. Now comes the build-vs-buy call: hire an in-house SDR team in India, or partner with a specialized outbound agency?",
-    category: "Outbound Sales",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "Jan 14, 2026",
-    readTime: "6 min read",
-    image: "/blogs/covers/outsourced-sdr-vs-in-house-sales-team-in-india-cost-and-performance-comparison.webp",
-    featured: false,
-    content: {
-      introduction: [
-        "You have decided India is worth pursuing. Now comes the build-vs-buy call: do you hire an in-house SDR team in India, or partner with a specialized outbound agency? This is not an ideological debate. It is a math problem, and for most SaaS companies entering India for the first time, the numbers point the same way."
-      ],
-      sections: [
-        {
-          heading: "The True Cost of Building an In-House India SDR Team",
-          content: [
-            "Most companies underestimate the total by 40-60%. Here is the full picture:",
-            {
-              type: 'list',
-              items: [
-                "**SDR Salaries (2 reps):** Rs 1,50,000 - 2,00,000/month, for experienced B2B SDRs in Bangalore or Mumbai",
-                "**SDR Manager:** Rs 1,00,000 - 1,50,000/month, because someone has to manage, train, and coach",
-                "**Tools & Tech Stack:** Rs 50,000 - 80,000/month for CRM, email tools, LinkedIn Sales Nav, and dialers",
-                "**Data & Lists:** Rs 30,000 - 60,000/month, since ZoomInfo and Apollo India data is patchy and needs supplementing",
-                "**Recruitment Costs:** Rs 50,000 amortized, covering recruiter fees, interview time, and onboarding",
-                "**Office & Infrastructure:** Rs 40,000 - 60,000/month for co-working or office space, laptops, and phones",
-                "**Compliance & Legal:** Rs 20,000 - 30,000/month for entity setup, DLT registration, and employment law",
-                "**Ramp-Up Productivity Loss:** Rs 1,00,000 - 1,50,000/month, since it takes 3-6 months to reach full productivity and early output is thin",
-                "**TOTAL: Rs 5,40,000 - 8,30,000/month, before a single SQL is delivered**"
-              ]
-            }
-          ]
-        },
-        {
-          heading: "The Outsourced SDR Model: What It Actually Costs",
-          content: [
-            "A specialized outbound agency like Harvin usually charges a fixed monthly retainer, typically Rs 2,00,000 to Rs 4,00,000 per month depending on scope and volume. For that you get a complete outbound engine: prospect research, list building, multi-channel sequences, call execution, and SQL delivery. No recruitment, no training, no ramp-up. You are operational in 2-4 weeks instead of 3-6 months."
-          ]
-        },
-        {
-          heading: "The Performance Gap Most People Miss",
-          content: [
-            {
-              type: 'list',
-              items: [
-                "**Time to first SQL:** In-house teams need 3-6 months to hire, train, and ramp. An agency partner delivers SQLs within 30-60 days.",
-                "**Data quality:** A specialized agency has already built proprietary databases for your vertical. Your new SDR hire starts from scratch on LinkedIn.",
-                "**Channel expertise:** DLT-compliant calling, email deliverability, and LinkedIn outreach practices are already in place. Your in-house team learns these through expensive trial and error.",
-                "**Management overhead:** An outsourced partner runs itself. An in-house team needs a manager, weekly pipeline reviews, coaching sessions, and HR support.",
-                "**Flexibility:** You can scale an agency engagement up or down month to month. Scaling an in-house team means hiring, training, or painful layoffs."
-              ]
-            }
-          ]
-        },
-        {
-          heading: "When In-House Makes Sense",
-          content: [
-            "To be fair, in-house is the right call in some situations. If you have already validated India product-market fit, if you are doing more than Rs 2Cr in annual India revenue, if your sales cycle needs deep technical discovery only a product expert can handle, or if you are building a long-term India HQ, then an in-house team is worth the investment. But for market entry, validation, and early pipeline, the outsourced model wins on cost, speed, and risk-adjusted return.",
-            "**The smart play: start with an outsourced outbound partner to validate the market in 90 days. Use the data from that pilot to make an informed hiring decision. You will know exactly what works, what messaging lands, and what your true cost-per-SQL is before you commit to headcount.**",
-            "When you do bring it in-house, the tooling question follows immediately: a CRM records what happened and a sequencer sends the email, but neither decides who works which account. That gap is what [an SDR management platform](/sdr-management-platform) fills."
-          ]
-        }
-      ]
-    }
-  },
-  {
-    slug: "how-fintech-saas-companies-are-winning-enterprise-deals-in-india",
-    title: "How Fintech SaaS Companies Are Winning Enterprise Deals in India (And What Most Get Wrong)",
-    excerpt: "India is the world's most exciting Fintech market. But the sales motion looks nothing like selling Fintech SaaS in the US or Europe.",
-    category: "Lead Generation",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "Mar 1, 2026",
-    readTime: "7 min read",
-    image: "/blogs/covers/how-fintech-saas-companies-are-winning-enterprise-deals-in-india.webp",
-    featured: false,
-    content: {
-      introduction: [
-        "India is the world's most exciting Fintech market, and selling enterprise Fintech SaaS here works differently than it does in the US or Europe. UPI made real-time payments ordinary. The RBI's regulatory sandbox opened room to experiment. Digital lending, insurance-tech, and wealth-tech are all growing fast. If you sell compliance tools, payment infrastructure, fraud detection, KYC/AML solutions, or lending platforms, the opportunity is huge. The catch is that the sales motion has its own rules, and most teams learn them the hard way."
-      ],
-      sections: [
-        {
-          heading: "What Makes Fintech Sales Different in India",
-          content: [
-            {
-              type: 'subheading',
-              text: '1. Compliance Creates Urgency, So Use It'
-            },
-            "Indian Fintech buyers live under constant regulatory pressure: RBI guidelines, SEBI requirements, IRDAI mandates, and data localization norms. Every new circular opens a buying window. The sellers who win watch RBI announcements and time their outreach to land near compliance deadlines. When a bank or NBFC has 90 days to implement a new KYC requirement, your cold message turns into a warm conversation.",
-            {
-              type: 'subheading',
-              text: '2. Trust and Relationships Are Non-Negotiable'
-            },
-            "Indian financial institutions are conservative buyers by nature. They will not buy off a cold email, however good the product is. A typical deal pulls in the CTO, CISO, Chief Compliance Officer, and often the CEO at mid-sized firms, and each person has to feel comfortable with your company, not just your software. That means phone calls, in-person meetings or video calls with senior leadership, and reference customers they can actually verify.",
-            {
-              type: 'subheading',
-              text: '3. Pricing Models Need Rethinking'
-            },
-            "Per-seat pricing usually falls flat with Indian financial institutions. They lean toward transaction-based pricing, revenue-share models, or flat enterprise licenses, so be ready to flex your structure. Contract values can get very attractive, since banks and NBFCs sign multi-year deals once trust is in place, but the first pilot tends to be small and closely watched.",
-            {
-              type: 'subheading',
-              text: '4. The BFSI Decision-Making Labyrinth'
-            },
-            "Procurement at Indian banks is famously complicated. Vendor empanelment, security audits, RFP/RFI cycles, and committee approvals can stretch a deal to 6-12 months. NBFCs and Fintech companies move faster, roughly 2-4 months, but they still need more touchpoints than a standard SaaS sale. Your outbound has to plan for this. You are not selling to one person, you are running a multi-threaded conversation across 3-5 stakeholders."
-          ]
-        },
-        {
-          heading: "The Outbound Playbook for Fintech SaaS in India",
-          content: [
-            {
-              type: 'list',
-              items: [
-                "**Lead with regulatory context.** Tie every outreach to a specific compliance requirement or industry shift that your product addresses. Generic product pitches get ignored.",
-                "**Target NBFCs and Fintech companies first.** They buy faster than banks, run more modern tech stacks, and are more open to international vendors. Win them, then use them as reference accounts when you approach larger banks.",
-                "**Build executive-level outreach.** Open with the CTO or Head of Technology, and run a parallel thread to the compliance and risk team. Both need to be aligned before a deal moves.",
-                "**Make phone your primary channel.** Fintech decision-makers in India respond to calls far more than to email. A well-researched call that names a specific regulatory challenge or a mutual connection opens doors email cannot.",
-                "**Offer a pilot, not a contract.** These buyers want to test before they commit. A 30-60 day paid pilot with clear success metrics is the fastest route to a long-term deal."
-              ]
-            },
-            "**Real example:** Tazapay, a cross-border payments platform, used targeted outbound to find and engage mid-market financial institutions in India. By leading with compliance context and offering a low-risk pilot, they built a pipeline of qualified enterprise opportunities within 90 days."
-          ]
-        }
-      ]
-    }
-  },
-  {
-    slug: "the-martech-opportunity-in-india-why-2026-is-the-year-to-move",
-    title: "The Martech Opportunity in India: Why 2026 Is the Year to Move",
-    excerpt: "India's marketing technology adoption is at an inflection point. The country has over 800 million internet users, the world's largest WhatsApp user base, and a D2C ecosystem that grew to over 60,000 brands.",
-    category: "Lead Generation",
-    author: {
-      name: "Rahul Dev",
-      role: "Founder & CEO at Harvin",
-      image: "/images/ss.png",
-      bio: "Harvin is a B2B company discovery and research platform that helps sales teams find relevant companies traditional database searches miss, understand why they fit, and identify the right decision-makers inside them."
-    },
-    date: "Jan 30, 2026",
-    readTime: "7 min read",
-    image: "/blogs/covers/the-martech-opportunity-in-india-why-2026-is-the-year-to-move.webp",
-    featured: false,
-    content: {
-      introduction: [
-        "India's Martech adoption has reached an inflection point. The country has over 800 million internet users, the world's largest WhatsApp user base, and a D2C ecosystem that went from a few hundred brands to more than 60,000 in five years. Every one of those D2C brands needs marketing automation, customer engagement platforms, analytics, and personalization. India is now one of the fastest-growing Martech markets in the world, and most international Martech companies have barely started to sell into it."
-      ],
-      sections: [
-        {
-          heading: "Why the Timing Is Perfect",
-          content: [
-            {
-              type: 'subheading',
-              text: '1. The D2C Explosion Is Creating Demand'
-            },
-            "India's D2C brands are growing up. They began with a Shopify store and Instagram ads. Now they want real stacks: CDPs, email and SMS automation, push notification platforms, analytics, attribution, and loyalty management. For Martech SaaS this is open ground. Most of these brands are buying their first serious marketing tool, so you are not replacing an incumbent, you are teaching a new buyer.",
-            {
-              type: 'subheading',
-              text: '2. Enterprise India Is Finally Spending on Martech'
-            },
-            "Large Indian enterprises, the banks, telecom companies, retail chains, and conglomerates, spent years underinvesting in marketing technology. That is changing fast. Digital transformation budgets are growing, CMOs have more say in technology purchases, and the move to digital-first customer engagement (pushed by the pandemic and held in place by consumer habit) has made Martech a boardroom topic. Enterprise Martech deals in India now sit routinely in the Rs 50L-2Cr annual range.",
-            {
-              type: 'subheading',
-              text: '3. Competition Is Still Thin'
-            },
-            "The Indian Martech market is fragmented. A few local players (WebEngage, MoEngage, CleverTap) own specific categories, but plenty of white space remains in advanced attribution, B2B marketing automation, conversational marketing, content optimization, and marketing data infrastructure. If your product solves a sharp problem that Indian companies are wrestling with, you have a real window to win a foothold before the space fills up."
-          ]
-        },
-        {
-          heading: "What Martech Buyers in India Care About",
-          content: [
-            {
-              type: 'list',
-              items: [
-                "**WhatsApp-first engagement:** Any tool that does not integrate with the WhatsApp Business API starts at a disadvantage. WhatsApp is the default channel for Indian consumers and, more and more, for B2B conversations too.",
-                "**Affordability with flexibility:** Indian buyers want modular pricing. They will not buy an enterprise suite to use three features. Usage-based or modular pricing wins.",
-                "**Local support:** Implementation help, onboarding in local time zones, and customer success managers who understand how Indian businesses run are real differentiators, not nice-to-haves.",
-                "**Proven ROI, fast:** Buyers want measurable results in 30 to 60 days. They are not buying a vision, they are buying outcomes. A case study with an Indian brand carries 10x the weight of a global Fortune 500 logo."
-              ]
-            }
-          ]
-        },
-        {
-          heading: "How to Build Martech Pipeline in India",
-          content: [
-            "Outbound for Martech in India has its own quirks. Start with D2C brands doing Rs 10Cr+ in annual revenue, because they have budget, and mid-market enterprises with 200 to 2,000 employees, because they have the need but have not locked in a vendor yet. Aim for the VP of Marketing, Head of Growth, or CMO, and in D2C companies, often the founder, since founders stay close to marketing decisions.",
-            "Lead with use cases, not features. Indian Martech buyers respond to 'Here is how a brand like yours raised repeat purchase rate by 35%' far more than 'Our platform offers AI-powered segmentation.' In this market, specificity and relevance beat sophistication every time.",
-            "The phone still matters a lot in Indian Martech sales. Marketing leaders are busy, their inboxes are full, and a well-timed three-minute call that names a specific problem ('I saw you recently launched on quick commerce, are you tracking attribution across Blinkit, Zepto, and your own D2C site?') can start a conversation email never would.",
-            "**Case in point:** CleverTap, now one of India's leading customer engagement platforms, built early pipeline through exactly this kind of targeted outbound, reaching the right people at the right companies with use-case-specific messaging. That is the model that works."
-          ]
-        }
-      ]
-    }
+    "faq": [
+      {
+        "q": "Do I still need filters?",
+        "a": "Yes, to narrow the search by country or size. Use them after you know what you are looking for, not instead of it."
+      },
+      {
+        "q": "How long does this take by hand?",
+        "a": "A few minutes per company for steps 4 to 6. Most of the time goes into research, which is why lists built this way are rare."
+      },
+      {
+        "q": "What if I don't have lost deals to compare?",
+        "a": "Use companies that took a meeting and went quiet. They are the closest thing to a lost deal."
+      }
+    ]
   }
 ];
 
 export function getBlogBySlug(slug: string): BlogPost | undefined {
-  return blogPosts.find(post => post.slug === slug);
+  return blogPosts.find((post) => post.slug === slug);
 }
 
 export function getAllBlogSlugs(): string[] {
-  return blogPosts.map(post => post.slug);
+  return blogPosts.map((post) => post.slug);
 }
 
 export function getRelatedPosts(slug: string, limit: number = 3): BlogPost[] {
   const currentPost = getBlogBySlug(slug);
   if (!currentPost) return [];
-
-  return blogPosts
-    .filter(post => post.slug !== slug && post.category === currentPost.category)
-    .slice(0, limit);
+  return blogPosts.filter((post) => post.slug !== slug && post.category === currentPost.category).slice(0, limit);
 }

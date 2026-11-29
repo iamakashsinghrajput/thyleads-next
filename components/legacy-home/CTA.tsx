@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Check, SearchX } from 'lucide-react';
 import { FREE_CREDITS, PREVIEW_COMPANIES } from '@/lib/pricing';
 import { BOOK_DEMO_HREF, startFreeHref } from '@/lib/site';
+import { HEADING, SUBHEAD } from './ui';
 
 /**
  * Closing CTA. Copy mirrors production's CtaStartFree ("See the companies your
@@ -127,11 +128,11 @@ export default function CTA() {
           <div className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">Start free</p>
 
-            <h2 className="mt-4 text-[clamp(30px,3.5vw,46px)] font-semibold leading-[1.06] tracking-[-0.03em] text-slate-900 dark:text-white">
+            <h2 className={`mt-4 ${HEADING} text-slate-900 dark:text-white`}>
               See the companies your database <span className="text-ember-500">misses</span>
             </h2>
 
-            <p className="mt-4 max-w-[480px] text-[16px] leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className={`mt-4 max-w-[480px] ${SUBHEAD} text-slate-600 dark:text-slate-400`}>
               Tell Harvin what you sell and who has bought from you. Your first {PREVIEW_COMPANIES} companies
               come with the reasons each one fits.
             </p>

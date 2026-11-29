@@ -1,4 +1,5 @@
 'use client';
+import { H1, LEAD } from '@/components/type';
 
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
@@ -59,12 +60,12 @@ export default function DbHero() {
               Harvin Data Building
             </p>
 
-            <h1 className="font-sans text-[clamp(30px,3.6vw,48px)] font-semibold leading-[1.07] tracking-[-0.02em] text-slate-900 dark:text-white">
+            <h1 className={`${H1} text-slate-900 dark:text-white`}>
               <span className={`inline-block delay-[150ms] ${enter()}`}>Find the companies and decision-makers</span>{' '}
               <span className={`inline-block text-ember-500 delay-[300ms] dark:text-ember-400 ${enter()}`}>that fit your business best.</span>
             </h1>
 
-            <p className={`mt-5 max-w-[560px] text-[14px] leading-relaxed text-slate-600 delay-[500ms] dark:text-white/70 sm:text-[16px] ${enter()}`}>
+            <p className={`${LEAD} mt-5 max-w-[560px] text-slate-600 delay-[500ms] dark:text-white/70 ${enter()}`}>
               Harvin learns what you sell, who converts and who doesn’t, then discovers, researches and enriches a market
               around that context.
             </p>

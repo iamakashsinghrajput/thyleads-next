@@ -1,4 +1,5 @@
 'use client';
+import { H2, LEAD } from '@/components/type';
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Database, FileText, Globe2, Landmark, Loader2, Newspaper, Plus, Sparkles } from 'lucide-react';
@@ -256,7 +257,7 @@ function ResearchFilm() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setPos((p) => (p.t + dt >= R_CHAPTERS[p.scene].dur ? { scene: (p.scene + 1) % R_CHAPTERS.length, t: 0 } : { scene: p.scene, t: p.t + dt }));
       raf = requestAnimationFrame(loop);
@@ -311,10 +312,10 @@ function ResearchFilm() {
       {/* Copy */}
       <div>
         <Eyebrow>Company research</Eyebrow>
-        <h2 className="mt-3 text-[clamp(26px,2.5vw,36px)] font-semibold leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white">
+        <h2 className={`${H2} mt-3 text-slate-900 dark:text-white`}>
           Add the company data that <Accent>actually decides fit.</Accent>
         </h2>
-        <p className="mt-4 text-[15.5px] leading-[1.65] text-slate-600 dark:text-slate-400">
+        <p className={`${LEAD} mt-4 text-slate-600 dark:text-slate-400`}>
           Harvin can research and refresh the information your targeting depends on, instead of relying only on what’s
           already in the company record.
         </p>
@@ -648,7 +649,7 @@ function EnrichSection() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setT((v) => (v + dt >= E_DUR ? 0 : v + dt));
       raf = requestAnimationFrame(loop);

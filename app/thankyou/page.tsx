@@ -1,4 +1,5 @@
 'use client';
+import { H1, LEAD } from '@/components/type';
 
 import { useEffect, useState } from 'react';
 import { signOut } from 'next-auth/react';
@@ -40,10 +41,10 @@ export default function ThankYouPage() {
           <Check size={24} strokeWidth={2.4} aria-hidden="true" className="mb-6 text-ember-600 dark:text-ember-400" />
 
           {/* Message */}
-          <h1 className="font-display font-medium text-[clamp(36px,5vw,48px)] leading-[1.05] text-slate-900 dark:text-white mb-4">
+          <h1 className={`${H1} text-slate-900 dark:text-white mb-4`}>
             Thank you{name ? `, ${name}` : ''}!
           </h1>
-          <p className="text-[18px] leading-[1.5] text-slate-600 dark:text-slate-300 mb-2">
+          <p className={`${LEAD} text-slate-600 dark:text-slate-300 mb-2`}>
             We appreciate your interest in Harvin.
           </p>
           <p className="text-[17px] leading-[1.5] text-slate-600 dark:text-slate-300 mb-8">

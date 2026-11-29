@@ -1,4 +1,5 @@
 'use client';
+import { H2, LEAD } from '@/components/type';
 
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -1419,10 +1420,10 @@ export default function Platform() {
           <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500 mb-5">
             One SDR management platform
           </p>
-          <h2 className="font-display font-medium text-[clamp(28px,4.2vw,48px)] leading-[1.08] tracking-[-0.025em] text-slate-900 dark:text-white mb-4">
+          <h2 className={`${H2} text-slate-900 dark:text-white mb-4`}>
             Built around the way an SDR<br className="hidden sm:block" /> team actually operates
           </h2>
-          <p className="mx-auto max-w-[600px] text-[17px] leading-[1.7] text-slate-600 dark:text-slate-400">
+          <p className={`${LEAD} mx-auto max-w-[600px] text-slate-600 dark:text-slate-400`}>
             Every surface an SDR team runs on, sharing one account graph: who owns what, which
             accounts are worth the time, the channels the work happens in, and whether any of it
             turned into pipeline.

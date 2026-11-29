@@ -1,21 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChartColumn, Cpu, Globe, Search, Sparkles, Target, Users, Wallet } from 'lucide-react';
+import { ArrowRight, ChartColumn, Cpu, Globe, Search, Sparkles, Target, Users, Wallet, X } from 'lucide-react';
+import { CompanyLogo } from './data-building/shared';
+import { HEADING, SUBHEAD } from './ui';
 
 /**
  * "Company discovery" — follows CompanyProfile: once Harvin has your profile,
  * this is what it finds with it.
  *
- * Left: the pitch and the six dimensions Harvin searches by. Right: a worked
- * example — a database filter that finds none of these companies against the
- * four Harvin found, each with the reasons it matched and its Company Fit.
- * Every reason is tagged with one of the six dimensions, so hovering or
- * focusing a dimension lights up the reasons it produced.
+ * Left: a face-off film. A traditional search filters on Industry = Fintech
+ * and returns payments companies — sellers, not buyers. Then Harvin searches
+ * with the Company Profile and discovers accounts row by row, researching
+ * every column (listed as, why it fits, markets, Company Fit). The tally at
+ * the bottom keeps score.
  *
- * The example is illustrative and the company names are fictional (the note
- * under the panel says so — keep it).
+ * Right: the pitch and the six dimensions Harvin searches by; each lights up
+ * as a match it produced is found. One frame clock, plays only while in view,
+ * reduced motion shows the finished frame. Real logos; illustrative example.
  */
 
 type Dim = 'model' | 'useCase' | 'customer' | 'tech' | 'geo' | 'traits';
@@ -29,64 +32,101 @@ const DIMENSIONS: { key: Dim; name: string; desc: string; Icon: typeof Target }[
   { key: 'traits', name: 'Company characteristics', desc: 'Stores, locations, users, funding, revenue or other important criteria.', Icon: ChartColumn },
 ];
 
-const DIM_LABEL: Record<Dim, string> = Object.fromEntries(
-  DIMENSIONS.map((d) => [d.key, d.name]),
-) as Record<Dim, string>;
-
-const RESULTS: { name: string; listedAs: string; fit: number; reasons: { dim: Dim; text: string }[] }[] = [
-  {
-    name: 'Northstar Software',
-    listedAs: 'Software',
-    fit: 91,
-    reasons: [
-      { dim: 'useCase', text: 'Bills customers in 18 countries' },
-      { dim: 'tech', text: 'Uses Stripe' },
-    ],
-  },
-  {
-    name: 'Vela Commerce',
-    listedAs: 'Internet',
-    fit: 88,
-    reasons: [
-      { dim: 'model', text: 'Marketplace that pays sellers' },
-      { dim: 'geo', text: 'Operates in 22 countries' },
-    ],
-  },
-  {
-    name: 'Brightpath Learning',
-    listedAs: 'EdTech',
-    fit: 84,
-    reasons: [
-      { dim: 'customer', text: 'Students overseas' },
-      { dim: 'useCase', text: 'Collects tuition from abroad' },
-    ],
-  },
-  {
-    name: 'Kitecart',
-    listedAs: 'Social commerce',
-    fit: 79,
-    reasons: [
-      { dim: 'traits', text: '1.2M users' },
-      { dim: 'useCase', text: 'Pays creators abroad' },
-    ],
-  },
+/* Traditional search: what an industry filter returns. */
+const FILTERS = ['Industry = Fintech', 'Keyword: payments'];
+const TRAD_ROWS = [
+  { name: 'PayPal', verdict: 'Sells payments too' },
+  { name: 'Stripe', verdict: 'Sells payments too' },
+  { name: 'Coinbase', verdict: 'Crypto exchange' },
 ];
 
+/* Harvin search: accounts discovered from the Company Profile. */
+const FOUND: { name: string; listedAs: string; why: string; dim: Dim; markets: string; fit: number }[] = [
+  { name: 'Etsy', listedAs: 'Retail', why: 'Marketplace that pays sellers', dim: 'model', markets: 'Global', fit: 92 },
+  { name: 'eBay', listedAs: 'Internet', why: 'Sells across 190 markets', dim: 'geo', markets: '190 markets', fit: 90 },
+  { name: 'DoorDash', listedAs: 'Food delivery', why: 'Pays couriers and merchants', dim: 'useCase', markets: '30+ countries', fit: 86 },
+  { name: 'Netflix', listedAs: 'Entertainment', why: 'Bills subscribers worldwide', dim: 'customer', markets: '190+ countries', fit: 81 },
+];
+
+/* Timeline (ms) */
+const DUR = 12000;
+const T_FILTER = 450;
+const T_FILTER_STEP = 380;
+const T_TRAD = 1350;
+const T_TRAD_STEP = 330;
+const T_VERDICT = 2500;
+const T_TRAD_SCORE = 3150;
+const T_HARVIN = 3700;
+const T_SCAN = 4000;
+const T_ROW = 4400;
+const T_ROW_STEP = 820;
+const CELL = { listed: 160, why: 360, markets: 520, fit: 640 };
+const FIT_MS = 600;
+const T_HARVIN_SCORE = T_ROW + FOUND.length * T_ROW_STEP + 300;
+const EXIT_MS = 450;
+
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const ease = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
+
 export default function CompanyDiscovery() {
-  const [focus, setFocus] = useState<Dim | null>(null);
+  const ref = useRef<HTMLElement>(null);
+  const [t, setT] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || reduced) return;
+    let raf = 0;
+    let last = performance.now();
+    const loop = (now: number) => {
+      const dt = Math.min(64, Math.max(0, now - last));
+      last = now;
+      setT((p) => (p + dt >= DUR ? 0 : p + dt));
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, reduced]);
+
+  const clock = reduced ? DUR - EXIT_MS - 1 : t;
+  const fade = reduced ? 1 : ease(clock / 350) * (1 - ease((clock - (DUR - EXIT_MS)) / EXIT_MS));
+
+  // Dimension lit on the right: the one behind the row being researched now.
+  const rowIdx = Math.floor((clock - T_ROW) / T_ROW_STEP);
+  const litDim: Dim | null =
+    !reduced && clock >= T_ROW && rowIdx < FOUND.length && clock < DUR - EXIT_MS ? FOUND[Math.max(0, rowIdx)].dim : null;
+  const foundDims = new Set(FOUND.filter((_, i) => clock >= T_ROW + i * T_ROW_STEP + CELL.why).map((r) => r.dim));
 
   return (
-    <section className="border-t border-slate-200 bg-sand-100 px-4 py-16 dark:border-white/[0.06] dark:bg-[#040404] sm:px-6 lg:px-8 lg:py-14 short:py-7">
-      <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
-        {/* ── Left: pitch + the six dimensions ───────────────────────── */}
-        <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">
-            Company discovery
+    <section
+      ref={ref}
+      className="border-t border-slate-200 bg-sand-100 px-4 py-16 dark:border-white/[0.06] dark:bg-[#040404] sm:px-6 lg:px-8 lg:py-14 short:py-7"
+    >
+      <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.12fr_1fr] lg:gap-14">
+        {/* ── Left: the face-off ───────────────────────────────────────── */}
+        <div className="order-2 lg:order-1">
+          <FaceOff clock={clock} fade={fade} />
+          <p className="mt-3 text-center text-[11.5px] text-slate-400 dark:text-slate-500">
+            Illustrative example · logos belong to their owners; scores are not real data
           </p>
-          <h2 className="mt-3 text-[clamp(27px,3vw,40px)] font-semibold leading-[1.09] tracking-[-0.025em] text-slate-900 short:text-[34px] dark:text-white">
+        </div>
+
+        {/* ── Right: pitch + the six dimensions ───────────────────────── */}
+        <div className="order-1 lg:order-2">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">Company discovery</p>
+          <h2 className={`mt-3 ${HEADING} text-slate-900 dark:text-white`}>
             Discover companies that traditional databases can&rsquo;t find.
           </h2>
-          <p className="mt-4 text-[15.5px] leading-[1.65] short:text-[14.5px] short:leading-[1.55] text-slate-600 dark:text-slate-400">
+          <p className={`mt-4 ${SUBHEAD} text-slate-600 dark:text-slate-400`}>
             Harvin uses your Company Profile to look beyond industry, employee count and revenue. It
             searches for the things your best customers actually have in common — how they operate,
             what they sell, who they serve, the tools they use and the problems they may have.
@@ -95,42 +135,34 @@ export default function CompanyDiscovery() {
           <h3 className="mt-8 text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-500 short:mt-5 dark:text-slate-400">
             Search by what matters to your business
           </h3>
-          <ul
-            className="mt-3 grid gap-2 sm:grid-cols-2"
-            onMouseLeave={() => setFocus(null)}
-          >
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {DIMENSIONS.map(({ key, name, desc, Icon }) => {
-              const on = focus === key;
+              const lit = litDim === key;
+              const used = foundDims.has(key);
               return (
-                <li key={key}>
-                  <button
-                    type="button"
-                    onMouseEnter={() => setFocus(key)}
-                    onFocus={() => setFocus(key)}
-                    onBlur={() => setFocus(null)}
-                    aria-pressed={on}
-                    className={`flex h-full w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 short:py-2 text-left transition-colors duration-200 focus-visible:outline-none ${
-                      on
-                        ? 'border-ember-500/60 bg-white dark:border-ember-400/50 dark:bg-white/[0.04]'
-                        : 'border-slate-200/80 bg-sand-50/60 hover:bg-white dark:border-white/[0.07] dark:bg-white/[0.015]'
+                <li
+                  key={key}
+                  className={`flex h-full items-start gap-3 rounded-xl border px-3.5 py-2.5 short:py-2 transition-colors duration-300 ${
+                    lit
+                      ? 'border-slate-900/70 bg-white dark:border-white/40 dark:bg-white/[0.05]'
+                      : 'border-slate-200/80 bg-sand-50/60 dark:border-white/[0.07] dark:bg-white/[0.015]'
+                  }`}
+                >
+                  <span
+                    className={`grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg transition-colors duration-300 ${
+                      lit
+                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                        : used
+                          ? 'bg-white text-slate-900 ring-1 ring-slate-300 dark:bg-white/[0.06] dark:text-white dark:ring-white/20'
+                          : 'bg-white text-slate-500 ring-1 ring-slate-200 dark:bg-white/[0.04] dark:text-slate-400 dark:ring-white/10'
                     }`}
                   >
-                    <span
-                      className={`grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg transition-colors duration-200 ${
-                        on
-                          ? 'bg-ember-500 text-white'
-                          : 'bg-white text-slate-500 ring-1 ring-slate-200 dark:bg-white/[0.04] dark:text-slate-400 dark:ring-white/10'
-                      }`}
-                    >
-                      <Icon size={15} strokeWidth={2} />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[14.5px] font-semibold text-slate-900 dark:text-white">{name}</span>
-                      <span className="mt-0.5 block text-[13px] leading-[1.45] text-slate-500 dark:text-slate-400">
-                        {desc}
-                      </span>
-                    </span>
-                  </button>
+                    <Icon size={15} strokeWidth={2} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[14.5px] font-semibold text-slate-900 dark:text-white">{name}</span>
+                    <span className="mt-0.5 block text-[13px] leading-[1.45] text-slate-500 dark:text-slate-400">{desc}</span>
+                  </span>
                 </li>
               );
             })}
@@ -148,185 +180,220 @@ export default function CompanyDiscovery() {
             <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
-
-        {/* ── Right: the worked example, as a search console ──────────── */}
-        <div>
-          <ResultsConsole focus={focus} />
-          <p className="mt-3 text-[12px] text-slate-400 dark:text-slate-500">
-            Illustrative example. Company names are fictional.
-          </p>
-        </div>
       </div>
     </section>
   );
 }
 
-/* ── Results console ──────────────────────────────────────────────────────
-   An app window on the sand tray the other homepage visuals use. A search bar
-   carries the ask; a toggle flips between what Harvin found and what the
-   database filter found (nothing — with the reason it missed each company). */
+/* ── The face-off card ─────────────────────────────────────────────────── */
 
-const DIM_ICON: Record<Dim, typeof Target> = Object.fromEntries(
-  DIMENSIONS.map((d) => [d.key, d.Icon]),
-) as Record<Dim, typeof Target>;
+const ROW_COLS = 'grid grid-cols-[1.2fr_1.6fr_auto] items-center gap-3 sm:grid-cols-[1.05fr_0.85fr_1.75fr_0.95fr_auto]';
 
-function ResultsConsole({ focus }: { focus: Dim | null }) {
-  const [view, setView] = useState<'harvin' | 'filter'>('harvin');
+function FaceOff({ clock, fade }: { clock: number; fade: number }) {
+  const tradOn = ease((clock - 150) / 350);
+  const harvinOn = ease((clock - T_HARVIN) / 400);
+  const tradScore = clock >= T_TRAD_SCORE;
+  const harvinCount = FOUND.filter((r, i) => clock >= T_ROW + i * T_ROW_STEP + CELL.fit + FIT_MS).length;
+  const scanning = clock >= T_SCAN && clock < T_HARVIN_SCORE;
 
   return (
-    <div className="rounded-2xl bg-sand-200 p-3 dark:bg-[#141210] sm:p-4">
-      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-[0_18px_44px_rgba(15,23,42,0.12)] dark:border-white/[0.08] dark:bg-[#16130F] dark:shadow-[0_18px_44px_rgba(0,0,0,0.5)]">
-        {/* Search bar */}
-        <div className="flex items-center gap-3 border-b border-slate-200/70 px-4 py-3 dark:border-white/[0.06]">
-          <Search size={16} strokeWidth={2} className="flex-shrink-0 text-slate-400" />
-          <div className="min-w-0 flex-1">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
-              You sell
-            </p>
-            <p className="truncate text-[14.5px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-white">
-              Cross-border payment infrastructure
-            </p>
-          </div>
-          <span className="hidden flex-shrink-0 items-center gap-1.5 rounded-full bg-ember-50 px-2.5 py-1 text-[11.5px] font-semibold text-ember-600 dark:bg-ember-500/15 dark:text-ember-300 sm:inline-flex">
-            <Sparkles size={12} strokeWidth={2.2} />
-            Company Profile
-          </span>
+    <div
+      className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.10)]
+                 dark:border-white/[0.08] dark:bg-[#0E0D0B] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+      role="img"
+      aria-label="A traditional search on Industry = Fintech returns payments companies that are not buyers. Harvin searches with the Company Profile and finds Etsy, eBay, DoorDash and Netflix, each with why it fits and its Company Fit."
+    >
+      <div style={{ opacity: fade }}>
+        {/* Ask */}
+        <div className="flex items-center gap-3 border-b border-slate-200/80 px-4 py-3 dark:border-white/[0.06] sm:px-5">
+          <Search size={15} className="flex-shrink-0 text-slate-400" />
+          <p className="min-w-0 flex-1 truncate text-[14px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-white">
+            Who needs cross-border payment infrastructure?
+          </p>
         </div>
 
-        {/* Harvin vs database filter */}
-        <div className="flex items-center gap-1 border-b border-slate-200/70 bg-sand-50 p-1.5 dark:border-white/[0.06] dark:bg-white/[0.02]" role="tablist">
-          <ViewTab on={view === 'harvin'} onClick={() => setView('harvin')} label="Harvin" count={RESULTS.length} accent />
-          <ViewTab on={view === 'filter'} onClick={() => setView('filter')} label="Industry = Fintech" count={0} />
-        </div>
-
-        {view === 'harvin' ? (
-          <div className="grid gap-2.5 p-3 sm:grid-cols-2" role="tabpanel">
-            {RESULTS.map((r) => (
-              <article
-                key={r.name}
-                className="rounded-xl border border-slate-200/80 bg-white p-3 dark:border-white/[0.07] dark:bg-white/[0.02]"
-              >
-                <div className="flex items-start gap-2.5">
-                  <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg bg-sand-100 text-[12px] font-bold text-slate-700 ring-1 ring-slate-200 dark:bg-white/[0.05] dark:text-slate-200 dark:ring-white/10">
-                    {initials(r.name)}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-white">{r.name}</p>
-                    <p className="mt-0.5 truncate text-[11.5px] text-slate-400 dark:text-slate-500">
-                      Listed as <span className="line-through decoration-slate-400">{r.listedAs}</span>
-                    </p>
-                  </div>
-                  <FitRing value={r.fit} />
-                </div>
-
-                <ul className="mt-3 flex flex-col gap-1">
-                  {r.reasons.map((reason) => {
-                    const Icon = DIM_ICON[reason.dim];
-                    const lit = focus === reason.dim;
-                    const dimmed = focus !== null && !lit;
-                    return (
-                      <li
-                        key={reason.text}
-                        className={`flex items-start gap-2 rounded-lg px-2 py-1.5 transition-all duration-200 ${
-                          lit ? 'bg-ember-50 ring-1 ring-ember-500/30 dark:bg-ember-500/[0.1]' : 'bg-sand-50 dark:bg-white/[0.03]'
-                        } ${dimmed ? 'opacity-35' : 'opacity-100'}`}
-                      >
-                        <Icon
-                          size={13}
-                          strokeWidth={2.1}
-                          className={`mt-[2px] flex-shrink-0 ${lit ? 'text-ember-600 dark:text-ember-400' : 'text-slate-400'}`}
-                        />
-                        <span className="min-w-0 text-[12.5px] leading-[1.35]">
-                          <span className={`block text-[10.5px] font-semibold uppercase tracking-[0.08em] ${lit ? 'text-ember-600 dark:text-ember-400' : 'text-slate-400 dark:text-slate-500'}`}>
-                            {DIM_LABEL[reason.dim]}
-                          </span>
-                          <span className="text-slate-800 dark:text-slate-200">{reason.text}</span>
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </article>
-            ))}
+        {/* ── Lane A: traditional search ── */}
+        <div className="border-b border-slate-200/80 px-4 py-4 dark:border-white/[0.06] sm:px-5" style={{ opacity: 0.35 + 0.65 * tradOn }}>
+          <LaneHead label="Traditional search" score={tradScore ? '0 likely buyers' : null} muted />
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {FILTERS.map((f, i) => {
+              const on = ease((clock - T_FILTER - i * T_FILTER_STEP) / 280);
+              return (
+                <span
+                  key={f}
+                  className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11.5px] text-slate-600 dark:border-white/[0.1] dark:bg-white/[0.03] dark:text-slate-300"
+                  style={{ opacity: on, transform: `translateY(${(1 - on) * 6}px)` }}
+                >
+                  {f}
+                </span>
+              );
+            })}
           </div>
-        ) : (
-          <div className="p-3" role="tabpanel">
-            <div className="rounded-xl border border-dashed border-slate-300 px-4 py-5 text-center dark:border-white/15">
-              <p className="text-[28px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-slate-300 dark:text-slate-600">0</p>
-              <p className="mt-1.5 text-[13.5px] font-semibold text-slate-700 dark:text-slate-300">companies match Industry = Fintech</p>
-              <p className="mt-1 text-[12.5px] text-slate-500 dark:text-slate-400">Every one of Harvin&rsquo;s matches is filed under something else.</p>
-            </div>
-            <ul className="mt-2.5 flex flex-col">
-              {RESULTS.map((r) => (
-                <li key={r.name} className="flex items-center justify-between gap-3 border-b border-slate-200/70 px-1 py-2.5 last:border-b-0 dark:border-white/[0.05]">
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-md bg-sand-100 text-[10.5px] font-bold text-slate-400 ring-1 ring-slate-200 dark:bg-white/[0.04] dark:ring-white/10">
-                      {initials(r.name)}
+          <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+            {TRAD_ROWS.map((r, i) => {
+              const on = ease((clock - T_TRAD - i * T_TRAD_STEP) / 300);
+              const v = ease((clock - T_VERDICT - i * 140) / 300);
+              return (
+                <li
+                  key={r.name}
+                  className="flex items-center gap-2 rounded-lg border border-slate-200/80 px-2 py-1.5 dark:border-white/[0.07]"
+                  style={{ opacity: on, transform: `translateY(${(1 - on) * 6}px)` }}
+                >
+                  <CompanyLogo name={r.name} className="h-6 w-6 rounded-md" style={{ filter: `grayscale(${v})`, opacity: 1 - 0.4 * v }} />
+                  <span className="min-w-0 flex-1">
+                    <span
+                      className={`block truncate text-[12.5px] font-semibold transition-colors duration-300 ${
+                        v > 0.5 ? 'text-slate-400 line-through decoration-slate-300 dark:text-slate-500 dark:decoration-white/20' : 'text-slate-900 dark:text-white'
+                      }`}
+                    >
+                      {r.name}
                     </span>
-                    <span className="truncate text-[13.5px] font-medium text-slate-500 dark:text-slate-400">{r.name}</span>
-                  </span>
-                  <span className="flex flex-shrink-0 items-center gap-1.5 text-[12px] text-slate-400 dark:text-slate-500">
-                    {r.listedAs}
-                    <span aria-hidden="true" className="font-semibold text-ember-500">≠</span>
-                    <span className="sr-only">is not</span>
-                    Fintech
+                    <span className="flex items-center gap-1 truncate text-[10.5px] text-slate-500 dark:text-slate-400" style={{ opacity: v }}>
+                      <X size={9} strokeWidth={3} className="flex-shrink-0" />
+                      {r.verdict}
+                    </span>
                   </span>
                 </li>
-              ))}
+              );
+            })}
+          </ul>
+        </div>
+
+        {/* ── Lane B: Harvin search ── */}
+        <div className="px-4 pb-4 pt-4 sm:px-5" style={{ opacity: 0.35 + 0.65 * harvinOn }}>
+          <LaneHead label="Harvin search" score={clock >= T_HARVIN_SCORE ? `${harvinCount} likely buyers` : null} />
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2 py-0.5 text-[11.5px] font-semibold text-white dark:bg-white dark:text-slate-900">
+              <Sparkles size={11} />
+              Company Profile
+            </span>
+            <span className="text-[11.5px] text-slate-500 dark:text-slate-400">
+              {scanning ? 'Discovering accounts…' : clock >= T_HARVIN_SCORE ? 'Researched every column' : 'Ready'}
+            </span>
+          </div>
+
+          {/* Table */}
+          <div className="relative mt-3 overflow-hidden rounded-xl border border-slate-200/80 dark:border-white/[0.07]">
+            {scanning && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 w-20 bg-gradient-to-r from-transparent via-slate-900/[0.05] to-transparent dark:via-white/[0.06]"
+                style={{ left: `${(((clock - T_SCAN) % 1400) / 1400) * 120 - 20}%` }}
+              />
+            )}
+            <div className={`${ROW_COLS} border-b border-slate-200/80 bg-slate-50/80 px-3 py-2 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-400 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-slate-500`}>
+              <span>Company</span>
+              <span className="hidden sm:block">Listed as</span>
+              <span>Why it fits</span>
+              <span className="hidden sm:block">Markets</span>
+              <span className="w-9 text-right">Fit</span>
+            </div>
+            <ul>
+              {FOUND.map((r, i) => {
+                const at = T_ROW + i * T_ROW_STEP;
+                const row = ease((clock - at) / 320);
+                const cell = (k: keyof typeof CELL) => clock >= at + CELL[k];
+                const fit = Math.round(r.fit * ease((clock - at - CELL.fit) / FIT_MS));
+                return (
+                  <li
+                    key={r.name}
+                    className={`${ROW_COLS} border-b border-slate-100 px-3 py-2 last:border-b-0 dark:border-white/[0.04]`}
+                    style={{ opacity: row, transform: `translateY(${(1 - row) * 8}px)` }}
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      <CompanyLogo name={r.name} className="h-6 w-6 rounded-md" />
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13px] font-semibold text-slate-900 dark:text-white">{r.name}</span>
+                        <span className="block truncate text-[10.5px] text-slate-400 sm:hidden">
+                          <Cell ready={cell('listed')}>
+                            <span className="line-through">{r.listedAs}</span>
+                          </Cell>
+                        </span>
+                      </span>
+                    </span>
+                    <span className="hidden min-w-0 truncate text-[12px] text-slate-400 sm:block dark:text-slate-500">
+                      <Cell ready={cell('listed')}>
+                        <span className="line-through decoration-slate-300 dark:decoration-white/20">{r.listedAs}</span>
+                      </Cell>
+                    </span>
+                    <span className="min-w-0 text-[12.5px] font-medium leading-[1.3] text-slate-800 dark:text-slate-200">
+                      <Cell ready={cell('why')}>{r.why}</Cell>
+                    </span>
+                    <span className="hidden min-w-0 truncate text-[12px] text-slate-600 sm:block dark:text-slate-300">
+                      <Cell ready={cell('markets')}>{r.markets}</Cell>
+                    </span>
+                    <FitPill value={fit} on={cell('fit')} />
+                  </li>
+                );
+              })}
             </ul>
           </div>
-        )}
+        </div>
+
+        {/* Scoreboard */}
+        <div className="grid grid-cols-2 border-t border-slate-200/80 dark:border-white/[0.06]">
+          <Score label="Traditional search" value={clock >= T_TRAD_SCORE ? 0 : null} />
+          <Score label="Harvin" value={clock >= T_ROW ? harvinCount : null} strong />
+        </div>
       </div>
     </div>
   );
 }
 
-function ViewTab({ on, onClick, label, count, accent = false }: {
-  on: boolean; onClick: () => void; label: string; count: number; accent?: boolean;
-}) {
+function LaneHead({ label, score, muted = false }: { label: string; score: string | null; muted?: boolean }) {
   return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={on}
-      onClick={onClick}
-      className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition-colors duration-200 ${
-        on
-          ? 'bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.12)] dark:bg-white/[0.08] dark:text-white'
-          : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
-      }`}
-    >
-      <span className={accent ? '' : 'line-through decoration-slate-400'}>{label}</span>
+    <div className="flex items-center justify-between gap-3">
+      <p className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${muted ? 'text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'}`}>
+        {label}
+      </p>
       <span
-        className={`rounded-full px-1.5 py-px text-[11px] tabular-nums ${
-          accent ? 'bg-ember-500 text-white' : 'bg-slate-200 text-slate-500 dark:bg-white/10 dark:text-slate-400'
-        }`}
+        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold transition-opacity duration-300 ${
+          muted
+            ? 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400'
+            : 'bg-ember-50 text-ember-600 dark:bg-ember-500/15 dark:text-ember-300'
+        } ${score ? 'opacity-100' : 'opacity-0'}`}
       >
-        {count}
+        {score ?? '—'}
       </span>
-    </button>
+    </div>
   );
 }
 
-function initials(name: string) {
-  return name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+/** A table cell: a shimmer bar while it's being researched, then the value. */
+function Cell({ ready, children }: { ready: boolean; children: React.ReactNode }) {
+  return ready ? (
+    <span className="animate-[lh-cell-in_260ms_ease-out]">{children}</span>
+  ) : (
+    <span className="inline-block h-2 w-[70%] max-w-[90px] animate-pulse rounded-full bg-slate-100 align-middle dark:bg-white/[0.07]" />
+  );
 }
 
-/** Company Fit as a ring: the arc is the score out of 100. */
-function FitRing({ value }: { value: number }) {
-  const r = 15;
-  const c = 2 * Math.PI * r;
+function FitPill({ value, on }: { value: number; on: boolean }) {
   return (
-    <span className="relative grid h-10 w-10 flex-shrink-0 place-items-center" aria-label={`Company Fit ${value} out of 100`}>
-      <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="20" cy="20" r={r} fill="none" strokeWidth="3" className="stroke-sand-200 dark:stroke-white/10" />
-        <circle
-          cx="20" cy="20" r={r} fill="none" strokeWidth="3" strokeLinecap="round"
-          className="stroke-ember-500"
-          strokeDasharray={`${(value / 100) * c} ${c}`}
-        />
-      </svg>
-      <span className="text-[12.5px] font-bold tabular-nums text-slate-900 dark:text-white">{value}</span>
+    <span
+      className={`w-9 rounded-md py-0.5 text-center text-[12px] font-bold tabular-nums ${
+        on ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 text-transparent dark:bg-white/[0.06]'
+      }`}
+    >
+      {on ? value : '00'}
     </span>
+  );
+}
+
+function Score({ label, value, strong = false }: { label: string; value: number | null; strong?: boolean }) {
+  return (
+    <div className={`px-4 py-3 sm:px-5 ${strong ? 'border-l border-slate-200/80 dark:border-white/[0.06]' : ''}`}>
+      <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-slate-400 dark:text-slate-500">{label}</p>
+      <p className="mt-0.5 flex items-baseline gap-1.5">
+        <span
+          className={`text-[24px] font-semibold leading-none tracking-[-0.02em] tabular-nums ${
+            strong ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500'
+          }`}
+        >
+          {value ?? '–'}
+        </span>
+        <span className="text-[12px] text-slate-500 dark:text-slate-400">likely buyers</span>
+      </p>
+    </div>
   );
 }

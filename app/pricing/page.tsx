@@ -1,3 +1,4 @@
+import { H1, H2, LEAD } from '@/components/type';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -13,10 +14,7 @@ import {
   Mail,
   Minus,
   PackagePlus,
-  RefreshCcw,
   Repeat,
-  ShieldCheck,
-  Upload,
   Users,
 } from 'lucide-react';
 
@@ -29,7 +27,7 @@ import CreditCalculator from '@/components/CreditCalculator';
 import BillingProvider, { BillingPrice } from '@/components/BillingProvider';
 import { BOOK_DEMO_HREF, SITE_URL } from '@/lib/site';
 import { ORG_ID, SITE_ID, breadcrumbSchema, faqSchema, graph } from '@/lib/schema';
-import { CREDIT_MENU_GROUPS, CREDIT_PACKS, FEATURE_TABLE, PLANS, PRICING_APPROVED, WORKED_EXAMPLE } from '@/lib/pricing';
+import { CREDIT_MENU_GROUPS, CREDIT_PACKS, CREDIT_RULE_GROUPS, FEATURE_TABLE, PACK_MONTHS, PLANS, PRICING_APPROVED, WORKED_EXAMPLE } from '@/lib/pricing';
 
 /** Copy: "Harvin AI Pricing Page: Developer Handoff" (9 Nov 2026). Numbers live in lib/pricing.ts. */
 export const metadata: Metadata = {
@@ -66,7 +64,7 @@ const PRICING_FAQ = [
   },
   {
     q: 'What is a credit?',
-    a: 'A credit is the unit Harvin AI uses to charge for work. Company Fit scoring is optional and costs 1 credit per 22 companies, a standard research field 1 per company, a deep-research field 3, a work email 1 and a phone number 14 when found. Discovery previews and matching up to three decision-makers per company are free.',
+    a: 'A credit is the unit Harvin AI uses to charge for work. Company Fit scoring is optional and costs 1 credit per 22 companies, a standard research field 1 per company, a deep-research field 3, a work email 1 and a phone number 14 when found. Finding companies and decision-makers is free, up to three per company on Free and up to ten on paid plans, as are industry, employee size, annual revenue, headquarters and country.',
   },
   {
     q: "Do I pay if Harvin AI doesn't find a contact?",
@@ -83,7 +81,7 @@ const PRICING_FAQ = [
   },
   {
     q: 'Do unused credits roll over?',
-    a: 'Monthly plan credits roll over for one month, then expire. Annual plans receive all credits at the start of the year. Credit packs are a one-time purchase, and unused pack credits stay valid for 12 months from purchase.',
+    a: 'Monthly plan credits roll over for one month, then expire. Annual plans receive all credits at the start of the year. Credit packs are a one-time purchase, and unused pack credits stay valid for 12 months from purchase. Free plan credits don’t expire.',
   },
   {
     q: 'Is there a free trial?',
@@ -105,18 +103,6 @@ const PRICING_FAQ = [
     q: 'Can I use Harvin AI data however I like?',
     a: "You can use it for your own sales and marketing. Reselling or redistributing data, automated scraping, and creating several free workspaces for one company aren't allowed. See the Acceptable Use policy.",
   },
-];
-
-const RULES = [
-  'Contacts are charged only when found, and invalid contacts are refunded as credits automatically.',
-  'Each record is paid for once. Re-exporting it or syncing it to your CRM again is always free.',
-  'Researched companies, and people with a revealed email or phone, export free.',
-  'People exported without a revealed contact use 1 credit each, once.',
-  'Every paid plan includes unlimited seats for people at your company. Credits are shared by the whole team, and admins can set a monthly credit limit for each person.',
-  'Monthly plan credits roll over for one month, then expire.',
-  'Annual plans receive all credits up front.',
-  'Pack credits expire 12 months after purchase.',
-  'You can change or cancel your plan at any time; changes apply from the next billing date.',
 ];
 
 /** Product + Offers only once prices are approved (handoff §4.8 JSON-LD). */
@@ -144,23 +130,19 @@ const productSchema = {
 };
 
 /* ── Shared styles (same language as the homepage) ─────────────────────── */
-const SECTION = 'scroll-mt-20 border-b border-slate-200 px-6 py-20 dark:border-white/[0.08] lg:py-24';
-const BAND = 'bg-sand-50 dark:bg-slate-950';
-const WRAP = 'mx-auto max-w-[1180px]';
-const H2 =
-  'font-display font-medium text-[clamp(36px,4.2vw,58px)] leading-[1.05] text-slate-950 dark:text-white';
-const LEAD = 'text-[18px] leading-[1.5] text-slate-600 dark:text-slate-300';
+// Same shell as Data Building: sand page, white cards, ember accents; follows the site theme.
+const SECTION = 'scroll-mt-20 border-b border-slate-200 px-6 py-20 dark:border-white/[0.06] lg:py-24';
+const BAND = 'bg-sand-50 dark:bg-[#0A0908]';
+const WRAP = 'reveal-on-scroll mx-auto max-w-[1180px]';
 const SURFACE =
-  'rounded-card border border-slate-200 bg-sand-50 dark:border-rule dark:bg-surface';
+  'rounded-2xl border border-slate-200 bg-pure shadow-[0_18px_44px_rgba(15,23,42,0.06)] dark:border-white/[0.08] dark:bg-[#0E0D0B] dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]';
 
 /** Small sentence-case label above a headline: plain stone text, no ember. */
 function Eyebrow({ children, onPaper }: { children: ReactNode; onPaper?: boolean }) {
   return (
     <p
-      className={[
-        'text-[14px] font-medium',
-        onPaper ? 'text-stone-dark' : 'text-slate-500 dark:text-slate-400',
-      ].join(' ')}
+      // Same uppercase ember label as Data Building / the homepage.
+      className={`text-[12px] font-semibold uppercase tracking-[0.16em] ${onPaper ? 'text-ember-600' : 'text-ember-500 dark:text-ember-400'}`}
     >
       {children}
     </p>
@@ -169,7 +151,7 @@ function Eyebrow({ children, onPaper }: { children: ReactNode; onPaper?: boolean
 
 const GROUP_ICONS = { free: Gift, research: FileSearch, contacts: Mail, exports: ArrowDownToLine, signals: Bell } as const;
 
-const RULE_ICONS = [ShieldCheck, Repeat, Upload, Coins, Users, RefreshCcw, CalendarClock, PackagePlus, Check];
+const RULE_GROUP_ICONS = { charge: Coins, free: Gift, validity: CalendarClock, team: Users } as const;
 
 /** Worked-example bar colours, in WORKED_EXAMPLE order. */
 const WORKED_COLORS = ['bg-ember-500', 'bg-slate-400 dark:bg-slate-300', 'bg-slate-600 dark:bg-slate-400'];
@@ -180,9 +162,8 @@ export default function PricingPage() {
   const workedTotal = WORKED_EXAMPLE.reduce((sum, r) => sum + r.credits, 0);
 
   return (
-    // This page is always dark: the `dark` class here switches every dark: variant
-    // below (Navbar, sections, FAQ, footer) regardless of the site theme toggle.
-    <div className="dark min-h-screen bg-slate-950 text-white [color-scheme:dark]">
+    // Follows the site theme like Data Building: sand in light mode, near-black in dark.
+    <div className="min-h-screen bg-sand-100 text-slate-900 transition-colors duration-300 dark:bg-[#040404] dark:text-white">
       <JsonLd
         data={graph(
           breadcrumbSchema([
@@ -194,20 +175,24 @@ export default function PricingPage() {
           ...(PRICING_APPROVED ? [productSchema] : []),
         )}
       />
-      <Navbar alwaysDark startFree />
+      <Navbar />
 
       <BillingProvider>
       <main>
         {/* ═══ Hero + plans ═════════════════════════════════════════════════ */}
         {/* Not id="hero": the Navbar switches to its on-dark styling over any #hero. */}
-        <section id="pricing-hero" className="relative overflow-hidden border-b border-slate-200 px-6 pb-20 pt-32 dark:border-white/[0.08] lg:pb-24 lg:pt-40">
+        <section id="pricing-hero" className="relative isolate overflow-hidden border-b border-slate-200 px-6 pb-20 pt-36 dark:border-white/[0.06] lg:pb-24 lg:pt-40">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.07),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.16),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.10),transparent_50%)]"
+          />
           <div className="relative mx-auto max-w-[1240px]">
             <div className="max-w-[860px]">
-              <p className="animate-fade-up text-[14px] font-medium text-slate-500 dark:text-slate-400">Pricing</p>
-              <h1 className="mt-5 animate-fade-up font-display text-[clamp(44px,6vw,80px)] font-medium leading-[1.02] text-slate-950 [animation-delay:80ms] [animation-fill-mode:both] dark:text-white">
-                Start free. <span className="italic text-ember-600 dark:text-ember-400">Pay for what Harvin AI finds.</span>
+              <p className="animate-fade-up text-[11px] font-semibold uppercase tracking-[0.16em] text-ember-500 dark:text-ember-400">Pricing</p>
+              <h1 className={`${H1} mt-5 animate-fade-up text-slate-950 [animation-delay:80ms] [animation-fill-mode:both] dark:text-white`}>
+                Start free. <span className="text-ember-500 dark:text-ember-400">Pay for what Harvin AI finds.</span>
               </h1>
-              <p className="mt-6 max-w-[640px] animate-fade-up text-[18px] leading-[1.5] text-slate-600 [animation-delay:160ms] [animation-fill-mode:both] dark:text-slate-300 sm:text-[19px]">
+              <p className={`${LEAD} mt-6 max-w-[640px] animate-fade-up text-slate-600 [animation-delay:160ms] [animation-fill-mode:both] dark:text-slate-300`}>
                 Every plan uses credits, and every paid plan includes unlimited seats. You spend credits on the companies
                 Harvin AI researches and scores, the fields you add, and the emails and phone numbers it finds. Contacts
                 are charged only when found.
@@ -222,49 +207,67 @@ export default function PricingPage() {
         {/* ═══ Credit menu ══════════════════════════════════════════════════ */}
         <section id="credit-menu" className={`${SECTION} ${BAND}`}>
           <div className={WRAP}>
-            <div className="max-w-[720px]">
-              <Eyebrow>Credits</Eyebrow>
-              <h2 className={`mt-5 ${H2}`}>What do credits pay for?</h2>
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-[640px]">
+                <Eyebrow>Credits</Eyebrow>
+                <h2 className={`mt-5 ${H2}`}>What do credits pay for?</h2>
+                <p className={`${LEAD} mt-4 text-slate-600 dark:text-slate-300`}>
+                  Finding companies and people is free. Credits pay for research, verified contacts and signal monitoring.
+                </p>
+              </div>
+              <a href="#calculator" className="group inline-flex shrink-0 items-center gap-1.5 text-[14.5px] font-semibold text-slate-950 underline decoration-slate-300 decoration-2 underline-offset-[6px] hover:decoration-ember-500 dark:text-white dark:decoration-white/25">
+                Estimate your credits
+                <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              </a>
             </div>
-            <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+
+            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {CREDIT_MENU_GROUPS.map((g) => {
                 const Icon = GROUP_ICONS[g.id];
                 const free = g.id === 'free';
                 return (
-                  <div
-                    key={g.id}
-                    className={[
-                      'border-t pt-6',
-                      g.id === 'signals' ? 'md:col-span-2' : '',
-                      'border-slate-300 dark:border-rule',
-                    ].join(' ')}
-                  >
+                  <div key={g.id} className={`${SURFACE} flex flex-col p-6 ${free ? 'lg:row-span-2' : ''}`}>
                     <div className="flex items-center gap-3">
-                      <Icon size={18} aria-hidden="true" className="text-slate-500 dark:text-slate-400" />
-                      <h3 className="font-display text-[24px] font-medium text-slate-950 dark:text-white">{g.title}</h3>
+                      <span
+                        className={`grid h-9 w-9 place-items-center rounded-lg ${
+                          free ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'bg-ember-500/10 text-ember-600 dark:text-ember-400'
+                        }`}
+                      >
+                        <Icon size={17} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="text-[17px] font-semibold text-slate-950 dark:text-white">{g.title}</h3>
+                        <p className="text-[13px] text-slate-500 dark:text-slate-400">{g.blurb}</p>
+                      </div>
                     </div>
-                    <dl className="mt-4 divide-y divide-slate-200 dark:divide-rule">
-                      {g.rows.map((row) => (
-                        <div key={row.action} className="flex items-start justify-between gap-4 py-3">
-                          <dt className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">{row.action}</dt>
-                          <dd
-                            className={[
-                              'shrink-0 whitespace-nowrap text-[15px] font-semibold tabular-nums',
-                              free ? 'text-ember-600 dark:text-ember-400' : 'text-slate-950 dark:text-white',
-                            ].join(' ')}
-                          >
-                            {row.credits}
-                          </dd>
-                        </div>
-                      ))}
+                    <dl className="mt-5 divide-y divide-slate-100 border-t border-slate-100 dark:divide-white/[0.06] dark:border-white/[0.06]">
+                      {g.rows.map((row) => {
+                        const isFree = row.credits === 'Free' || row.credits === 'Refunded';
+                        return (
+                          <div key={row.action} className="flex items-start justify-between gap-4 py-3.5">
+                            <dt className="min-w-0">
+                              <span className="block text-[14.5px] font-medium text-slate-900 dark:text-white">{row.action}</span>
+                              {row.detail ? <span className="mt-0.5 block text-[12.5px] leading-snug text-slate-500 dark:text-slate-400">{row.detail}</span> : null}
+                            </dt>
+                            <dd
+                              className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[12.5px] font-semibold tabular-nums ${
+                                isFree ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 text-slate-900 dark:bg-white/[0.06] dark:text-white'
+                              }`}
+                            >
+                              {/^\d+$/.test(row.credits) ? `${row.credits} credit${row.credits === '1' ? '' : 's'}` : row.credits}
+                            </dd>
+                          </div>
+                        );
+                      })}
                     </dl>
                   </div>
                 );
               })}
             </div>
-            <p className="mt-10 flex items-start gap-2.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-              <Repeat size={16} aria-hidden="true" className="mt-1 shrink-0 text-slate-500 dark:text-slate-400" />
-              Each record is paid for once. Re-exporting it or syncing it to your CRM again is always free.
+
+            <p className="mt-8 flex items-start gap-2.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <Repeat size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-ember-500" />
+              Each record is paid for once. Exporting it again or syncing it to your CRM is always free.
             </p>
           </div>
         </section>
@@ -335,66 +338,100 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* ═══ Top-ups + rules ══════════════════════════════════════════════ */}
+        {/* ═══ Credit packs + how credits work ════════════════════════════ */}
+        {/* Figures and rules mirror the product (lib/pricing.ts → CREDIT_PACKS, CREDIT_RULE_GROUPS). */}
         <section className={SECTION}>
-          <div className={`${WRAP} grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
-            <div id="top-ups" className={`${SURFACE} flex flex-col p-8`}>
-              <PackagePlus size={24} aria-hidden="true" className="text-slate-500 dark:text-slate-400" />
-              <h2 className="mt-6 font-display text-[clamp(28px,2.8vw,36px)] font-medium leading-[1.1] text-slate-950 dark:text-white">
-                Need more credits this month?
-              </h2>
-              <ul className="mt-6 grid grid-cols-2 gap-3">
-                {CREDIT_PACKS.map((p, i) => {
-                  const per = (p.price / p.credits) * 1000;
-                  const save = Math.round((1 - per / ((CREDIT_PACKS[0].price / CREDIT_PACKS[0].credits) * 1000)) * 100);
-                  const best = i === CREDIT_PACKS.length - 1;
-                  return (
-                    <li
-                      key={p.credits}
-                      className={`relative rounded-2xl border p-4 ${best ? 'border-ember-500' : 'border-slate-200 dark:border-rule'}`}
-                    >
-                      {best ? (
-                        <span className="absolute -top-2.5 left-4 rounded-full bg-ember-500 px-2 py-0.5 text-[11px] font-medium text-white">
-                          Best value
-                        </span>
-                      ) : null}
-                      <p className="font-display text-[28px] font-medium leading-none text-slate-950 dark:text-white">${p.price}</p>
-                      <p className="mt-1.5 text-[14px] text-slate-600 dark:text-slate-300">{p.credits.toLocaleString('en-US')} credits</p>
-                      <p className="mt-2 text-[12.5px] text-slate-500 dark:text-slate-400">
-                        ${per.toFixed(2)} per 1,000{save > 0 ? ` · save ${save}%` : ''}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-              <p className="mt-6 text-[16px] leading-[1.5] text-slate-600 dark:text-slate-300">
-                Add a credit pack any time on a paid plan. Each pack is a one-time price, not a subscription. Bigger
-                packs cost less per credit, and unused pack credits stay valid for 12 months.
-              </p>
+          <div className={WRAP}>
+            <div className="max-w-[720px]">
+              <Eyebrow>Credits</Eyebrow>
+              <h2 className={`mt-5 ${H2}`}>Top up when you need to. Pay only for what Harvin AI finds.</h2>
             </div>
 
-            <div id="rules" className={`${SURFACE} p-8`}>
-              <h2 className="font-display text-[clamp(28px,2.8vw,36px)] font-medium leading-[1.1] text-slate-950 dark:text-white">
-                How credits work
-              </h2>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-                {RULES.map((rule, i) => {
-                  const Icon = RULE_ICONS[i] ?? Check;
-                  return (
-                    <li key={rule} className="flex gap-3">
-                      <Icon size={16} aria-hidden="true" className="mt-1 shrink-0 text-slate-500 dark:text-slate-400" />
-                      <span className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">{rule}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <Link
-                href="/refund"
-                className="group mt-6 inline-flex items-center gap-1.5 text-[15px] font-medium text-slate-950 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-950 dark:text-white dark:decoration-rule dark:hover:decoration-white"
-              >
-                Refund Policy
-                <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-              </Link>
+            <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+              {/* Packs */}
+              <div id="top-ups" className={`${SURFACE} flex flex-col p-7 sm:p-8`}>
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-ember-500/10 text-ember-600 dark:text-ember-400">
+                    <PackagePlus size={18} aria-hidden="true" />
+                  </span>
+                  <h3 className="text-[18px] font-semibold text-slate-950 dark:text-white">Credit packs</h3>
+                </div>
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+                  Add credits on any paid plan. Each pack is a one-time purchase, not a subscription, and its credits stay valid for {PACK_MONTHS} months.
+                </p>
+
+                <ul className="mt-6 space-y-2.5">
+                  {CREDIT_PACKS.map((p, i) => {
+                    const base = (CREDIT_PACKS[0].price / CREDIT_PACKS[0].credits) * 1000;
+                    const per = (p.price / p.credits) * 1000;
+                    const save = Math.round((1 - per / base) * 100);
+                    const best = i === CREDIT_PACKS.length - 1;
+                    return (
+                      <li
+                        key={p.credits}
+                        className={`relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-xl border px-4 py-3.5 transition-colors ${
+                          best ? 'border-ember-500 bg-ember-500/[0.04]' : 'border-slate-200 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/20'
+                        }`}
+                      >
+                        {best ? (
+                          <span className="absolute -top-2.5 right-4 rounded-full bg-ember-500 px-2 py-0.5 text-[11px] font-semibold text-pure">Best value</span>
+                        ) : null}
+                        <div className="min-w-0">
+                          <p className="text-[16px] font-semibold tabular-nums text-slate-950 dark:text-white">{p.credits.toLocaleString('en-US')} credits</p>
+                          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-slate-500 dark:text-slate-400">
+                            <span className="tabular-nums">${per.toFixed(2)} per 1,000</span>
+                            {save > 0 ? (
+                              <span className="rounded-full bg-emerald-500/10 px-1.5 py-[1px] text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Save {save}%</span>
+                            ) : null}
+                          </p>
+                        </div>
+                        <p className="font-display text-[26px] font-medium leading-none tabular-nums text-slate-950 dark:text-white">${p.price}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mt-5 text-[13px] text-slate-500 dark:text-slate-400">Savings are compared with the {CREDIT_PACKS[0].credits.toLocaleString('en-US')}-credit pack. Packs aren’t available on the Free plan.</p>
+              </div>
+
+              {/* Rules */}
+              <div id="rules" className={`${SURFACE} p-7 sm:p-8`}>
+                <h3 className="text-[18px] font-semibold text-slate-950 dark:text-white">How credits work</h3>
+                <div className="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                  {CREDIT_RULE_GROUPS.map((g) => {
+                    const Icon = RULE_GROUP_ICONS[g.id];
+                    return (
+                      <div key={g.id}>
+                        <p className="flex items-center gap-2.5 text-[14.5px] font-semibold text-slate-950 dark:text-white">
+                          <span className="grid h-7 w-7 place-items-center rounded-lg bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
+                            <Icon size={14} aria-hidden="true" />
+                          </span>
+                          {g.title}
+                        </p>
+                        <ul className="mt-3 space-y-2.5">
+                          {g.rules.map((rule) => (
+                            <li key={rule} className="flex gap-2.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
+                              <Check size={14} strokeWidth={2.6} aria-hidden="true" className="mt-[5px] shrink-0 text-ember-500" />
+                              <span>{rule}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200 pt-5 dark:border-white/[0.08]">
+                  <Link
+                    href="/refund"
+                    className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-slate-950 underline decoration-slate-300 decoration-2 underline-offset-[6px] transition-colors hover:decoration-ember-500 dark:text-white dark:decoration-white/25"
+                  >
+                    Refund Policy
+                    <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                  <a href="#credit-menu" className="text-[14px] text-slate-500 underline-offset-4 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-white">
+                    See what each action costs
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -468,29 +505,29 @@ export default function PricingPage() {
 
         {/* ═══ Enterprise CTA ═══════════════════════════════════════════════ */}
         {/* The page's one warm-paper band. */}
-        <section id="enterprise-cta" className="bg-paper px-6 py-24 text-slate-950">
-          <div className={`${WRAP} grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center`}>
+        <section id="enterprise-cta" className="px-4 py-20 sm:px-6 lg:px-8">
+          <div className="reveal-on-scroll relative mx-auto grid max-w-[1300px] gap-10 overflow-hidden rounded-2xl border border-slate-200 bg-white px-6 py-12 shadow-[0_4px_32px_rgba(0,0,0,0.06)] dark:border-white/[0.08] dark:bg-[#0F0E0C] dark:shadow-[0_4px_40px_rgba(0,0,0,0.35)] sm:px-10 sm:py-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:px-14">
             <div>
               <Eyebrow onPaper>Enterprise</Eyebrow>
-              <h2 className="mt-5 font-display text-[clamp(36px,4.2vw,58px)] font-medium leading-[1.05] text-slate-950">
-                Buying for a <span className="italic text-ember-600">larger team?</span>
+              <h2 className={`${H2} mt-3 text-slate-900 dark:text-white`}>
+                Buying for a <span className="text-ember-500 dark:text-ember-400">larger team?</span>
               </h2>
-              <p className="mt-5 max-w-[580px] text-[18px] leading-[1.5] text-stone-dark">
+              <p className={`${LEAD} mt-4 max-w-[580px] text-slate-600 dark:text-slate-400`}>
                 Enterprise gives you annual credits, unlimited seats, SSO, guided onboarding and your first list built
                 with our team. Bring one market and we&rsquo;ll show you what Harvin AI finds.
               </p>
               <Link
                 href={BOOK_DEMO_HREF}
-                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-btn bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-pure transition-all duration-150 hover:bg-ember-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-ember-500 px-6 py-3.5 text-[14.5px] font-semibold text-pure shadow-[0_4px_14px_rgba(201,76,30,0.4)] transition-all duration-200 hover:bg-ember-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
               >
                 Talk to sales
                 <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
-            <ul className="divide-y divide-paper-rule border-y border-paper-rule" aria-hidden="true">
+            <ul className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10" aria-hidden="true">
               {['Annual credits', 'Unlimited seats', 'SSO', 'Guided onboarding', 'First list built with you'].map((f) => (
-                <li key={f} className="flex items-center gap-3 py-3.5 text-[16px] text-slate-950">
-                  <Check size={16} strokeWidth={2.5} className="shrink-0 text-stone-dark" />
+                <li key={f} className="flex items-center gap-3 py-3.5 text-[16px] text-slate-900 dark:text-white">
+                  <Check size={16} strokeWidth={2.5} className="shrink-0 text-ember-500" />
                   {f}
                 </li>
               ))}

@@ -11,6 +11,7 @@ const config: Config = {
   content: [
     './app/page.tsx',
     './components/legacy-home/**/*.{ts,tsx}',
+    './components/type.ts', // shared heading scale
   ],
   theme: {
     extend: {
@@ -76,6 +77,8 @@ const config: Config = {
         sans:      ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono:      ['var(--font-mono)', 'monospace'],
         bricolage: ['var(--font-bricolage)', 'system-ui', 'sans-serif'],
+        // Newsreader, loaded once in app/layout.tsx; same family the rest of the site uses.
+        display:   ['var(--font-display)', 'Georgia', 'serif'],
       },
       borderRadius: {
         btn:   '8px',

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Loader2, Mail, Phone, Search, ShieldCheck, UserRound } from 'lucide-react';
 import { Accent, Eyebrow, Heading, Lead, Section } from '../ui';
-import { CompanyLogo, Tag } from './shared';
+import { CompanyLogo, DemoCursor, Tag } from './shared';
 
 /**
  * Decision-makers, then email & phone.
@@ -71,25 +71,6 @@ const dEaseInOut = (v: number) => {
   const x = dClamp(v);
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 };
-
-function DemoCursor({ x, y, clickAt, t }: { x: number; y: number; clickAt: number; t: number }) {
-  const d = t - clickAt;
-  const ring = d >= 0 && d < 500;
-  const press = d >= 0 && d < 220 ? Math.sin(Math.PI * (d / 220)) : 0;
-  return (
-    <span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-30" style={{ transform: `translate(${x}px, ${y}px)` }}>
-      {ring && (
-        <span
-          className="absolute -left-3 -top-3 h-6 w-6 rounded-full border-2 border-slate-900/40 dark:border-white/50"
-          style={{ transform: `scale(${0.4 + (d / 500) * 1.4})`, opacity: 1 - d / 500 }}
-        />
-      )}
-      <svg width="20" height="22" viewBox="0 0 20 22" style={{ transform: `scale(${1 - 0.15 * press})`, transformOrigin: '2px 2px' }} className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]">
-        <path d="M2 2 L2 17 L6.2 13.2 L9 19.5 L11.8 18.3 L9.1 12.1 L14.8 12.1 Z" fill="#fff" stroke="#0F172A" strokeWidth="1.4" strokeLinejoin="round" />
-      </svg>
-    </span>
-  );
-}
 
 function OrgDemo({ t }: { t: number }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -310,7 +291,7 @@ function DecisionMakers() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setT((v) => (v + dt >= D_DUR ? 0 : v + dt));
       raf = requestAnimationFrame(loop);
@@ -564,7 +545,7 @@ function Contacts() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setT((v) => (v + dt >= W_DUR ? 0 : v + dt));
       raf = requestAnimationFrame(loop);

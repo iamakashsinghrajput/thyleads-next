@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/legacy-home/Navbar';
 import Footer from '@/components/Footer';
-import AccountIntelligenceClient from './AccountIntelligenceClient';
+import '@/components/legacy-home/legacy-home.css';
+import { legacyFontVars } from '@/components/legacy-home/fonts';
+import AccountIntelligence from '@/components/legacy-home/account-intelligence/AccountIntelligence';
 
 export const metadata: Metadata = {
   title: 'Account Intelligence — Know Which Accounts to Work, and Why Now | Harvin',
@@ -19,14 +21,21 @@ export const metadata: Metadata = {
 
 export default function AccountIntelligencePage() {
   return (
-    // This page is always dark (like /pricing and /data-building): the `dark` class here
-    // switches every dark: variant below (Navbar, sections, footer) regardless of the site theme toggle.
-    <div className="dark min-h-screen bg-slate-950 text-white [color-scheme:dark]">
-      <Navbar alwaysDark />
-      <main>
-        <AccountIntelligenceClient />
-      </main>
-      <Footer />
-    </div>
+    // Built exactly like /data-building: the homepage design system scoped to
+    // .legacy-home, sand in light mode and near-black in dark.
+    <>
+      <div className={`legacy-home ${legacyFontVars}`}>
+        <div className="min-h-screen bg-sand-100 transition-colors duration-300 dark:bg-slate-950">
+          <Navbar />
+          <main>
+            <AccountIntelligence />
+          </main>
+        </div>
+      </div>
+      {/* Footer sits outside .legacy-home, as on /data-building. */}
+      <div className="relative z-10">
+        <Footer />
+      </div>
+    </>
   );
 }

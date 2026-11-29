@@ -1,4 +1,5 @@
 'use client';
+import { H2, LEAD } from '@/components/type';
 
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -710,10 +711,10 @@ export default function ProductSteps() {
     <section className="border-y border-slate-200 bg-sand-100 px-4 py-24 dark:border-white/[0.06] dark:bg-[#040404] sm:px-6 lg:px-8">
       <div className="mx-auto mb-14 max-w-[720px] text-center lg:mb-16">
         <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">How it works</p>
-        <h2 className="font-display font-medium mt-4 text-[clamp(28px,3.4vw,44px)] leading-[1.08] tracking-[-0.025em] text-slate-900 dark:text-white">
+        <h2 className={`${H2} mt-4 text-slate-900 dark:text-white`}>
           From signal to signed deal in four steps
         </h2>
-        <p className="mx-auto mt-5 max-w-[600px] text-[17px] leading-[1.7] text-slate-600 dark:text-slate-400">
+        <p className={`${LEAD} mx-auto mt-5 max-w-[600px] text-slate-600 dark:text-slate-400`}>
           Filter the universe, catch the move, score the window, launch the campaign. Each step hands
           its output to the next, so nothing is rebuilt by hand along the way.
         </p>

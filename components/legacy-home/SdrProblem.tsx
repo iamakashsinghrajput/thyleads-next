@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Search, Sparkles, X } from 'lucide-react';
+import { HEADING, SUBHEAD } from './ui';
 
 /**
  * The problem: best-fit customers are defined by context a database filter
@@ -415,7 +416,7 @@ export default function SdrProblem() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setPos((p) => (p.t + dt >= DUR ? { scene: (p.scene + 1) % EXAMPLES.length, t: 0 } : { scene: p.scene, t: p.t + dt }));
       raf = requestAnimationFrame(loop);
@@ -439,12 +440,12 @@ export default function SdrProblem() {
       <div className="mx-auto max-w-[1180px]">
         <div className="mb-12 max-w-[760px] lg:mb-14">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">The problem</p>
-          <h2 className="mt-4 text-[clamp(27px,3.2vw,42px)] font-semibold leading-[1.09] tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h2 className={`mt-4 ${HEADING} text-slate-900 dark:text-white`}>
             B2B company discovery that starts
             <br />
             with your business, not a filter.
           </h2>
-          <p className="mt-5 text-[16px] leading-[1.7] text-slate-600 dark:text-slate-400">
+          <p className={`mt-5 ${SUBHEAD} text-slate-600 dark:text-slate-400`}>
             Your best-fit customers are rarely defined by industry, size and location alone.
           </p>
         </div>

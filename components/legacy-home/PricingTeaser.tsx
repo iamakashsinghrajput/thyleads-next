@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { portalUrl } from '@/lib/portal';
 import { FREE_CREDITS, PLANS, PREVIEW_COMPANIES } from '@/lib/pricing';
-import { Section } from './ui';
+import { HEADING, SUBHEAD, Section } from './ui';
 
 /**
  * Pricing teaser — the close of the product story. A dark panel in both themes
@@ -37,10 +37,10 @@ export default function PricingTeaser() {
         <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-400">Pricing</p>
-            <h2 className="mt-3 text-[clamp(27px,3vw,40px)] font-semibold leading-[1.09] tracking-[-0.025em] short:text-[34px]">
+            <h2 className={`mt-3 ${HEADING}`}>
               Start free. <span className="text-ember-400">Pay for what Harvin finds.</span>
             </h2>
-            <p className="mt-4 max-w-[480px] text-[15.5px] leading-[1.65] text-white/65">
+            <p className={`mt-4 max-w-[480px] ${SUBHEAD} text-white/65`}>
               Start with {fmt(FREE_CREDITS)} free credits and see your first {PREVIEW_COMPANIES} companies
               with fit reasons. Paid plans start at {STEPS[2].value} a month
               {STARTER?.monthlyCredits ? ` for ${fmt(STARTER.monthlyCredits)} credits` : ''}. Emails and

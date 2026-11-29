@@ -1,3 +1,4 @@
+import { H1, LEAD } from '@/components/type';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Building2, Clock, Mail, MapPin } from 'lucide-react';
@@ -68,7 +69,7 @@ export default function ContactPage() {
   return (
     // This page is always dark (like /pricing, /data-building, /account-intelligence): the `dark`
     // class here switches every dark: variant below (Navbar, sections, form, footer) regardless of the site theme toggle.
-    <div className="dark min-h-screen bg-slate-950 text-white [color-scheme:dark]">
+    <div className="min-h-screen bg-sand-100 text-slate-900 transition-colors duration-300 dark:bg-[#040404] dark:text-white">
       <JsonLd
         data={graph(
           {
@@ -102,17 +103,22 @@ export default function ContactPage() {
           ])
         )}
       />
-      <Navbar alwaysDark />
+      <Navbar />
 
       {/* ═══ HEADER ═══════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden border-b border-slate-200 px-4 pb-16 pt-28 dark:border-rule sm:px-6 lg:px-8 lg:pb-20 lg:pt-36">
+      {/* Same hero language as Data Building: ember wash, uppercase eyebrow, staggered entrance. */}
+      <section className="relative isolate overflow-hidden border-b border-slate-200 px-4 pb-16 pt-36 dark:border-white/[0.06] sm:px-6 lg:px-8 lg:pb-20 lg:pt-40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.07),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.16),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.10),transparent_50%)]"
+        />
         <div className="relative mx-auto max-w-[1180px]">
           <div className="max-w-[720px]">
-            <p className="text-[14px] font-medium text-slate-500 dark:text-slate-400">Contact</p>
-            <h1 className="font-display font-medium mt-5 text-[clamp(44px,6vw,80px)] leading-[1.02] text-slate-950 dark:text-white">
-              Talk to <span className="italic text-ember-600 dark:text-ember-500">us</span>
+            <p className="animate-fade-up text-[11px] font-semibold uppercase tracking-[0.16em] text-ember-500 dark:text-ember-400">Contact</p>
+            <h1 className={`${H1} mt-4 animate-fade-up text-slate-900 [animation-delay:120ms] [animation-fill-mode:both] dark:text-white`}>
+              Talk to <span className="text-ember-500 dark:text-ember-400">us.</span>
             </h1>
-            <p className="mt-6 text-[18px] leading-[1.5] text-slate-600 dark:text-slate-300">
+            <p className={`${LEAD} mt-5 animate-fade-up text-slate-600 [animation-delay:240ms] [animation-fill-mode:both] dark:text-white/70`}>
               A demo, a question about how the platform handles your team’s setup, or something
               about an account you already have — it reaches the same small team either way. Tell us
               what you are working with and we will reply within one working day.
@@ -122,9 +128,9 @@ export default function ContactPage() {
       </section>
 
       {/* ═══ FORM + DETAILS ═══════════════════════════════════════════════ */}
-      <section className="border-b border-slate-200 px-4 py-14 dark:border-rule sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20">
-          <div className="self-start rounded-card border border-slate-200 bg-sand-50 p-6 dark:border-rule dark:bg-surface sm:p-9">
+      <section className="border-b border-slate-200 px-4 py-14 dark:border-white/[0.06] sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto grid max-w-[1180px] animate-fade-up gap-12 [animation-delay:360ms] [animation-fill-mode:both] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="self-start rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_44px_rgba(15,23,42,0.06)] dark:border-white/[0.08] dark:bg-[#0E0D0B] dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)] sm:p-9">
             <h2 className="font-display font-medium text-[28px] leading-[1.1] text-slate-950 dark:text-white">
               Send us a message
             </h2>
@@ -135,14 +141,20 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:pt-9">
-            <h2 className="font-display font-medium text-[28px] leading-[1.1] text-slate-950 dark:text-white">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500 dark:text-ember-400">Other ways in</p>
+            <h2 className="mt-3 font-display text-[28px] font-medium leading-[1.1] text-slate-950 dark:text-white">
               Or reach us directly
             </h2>
 
-            <dl className="mt-8 border-t border-slate-200 dark:border-rule">
+            <dl className="mt-7 space-y-3">
               {DETAILS.map(({ Icon, label, lines, href }) => (
-                <div key={label} className="flex gap-4 border-b border-slate-200 py-5 dark:border-rule">
-                  <Icon size={16} strokeWidth={2} aria-hidden="true" className="mt-0.5 flex-shrink-0 text-slate-500 dark:text-slate-400" />
+                <div
+                  key={label}
+                  className="flex gap-4 rounded-card border border-slate-200 bg-sand-50 p-4 transition-colors duration-200 hover:border-slate-300 hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.02] dark:hover:bg-white/[0.04]"
+                >
+                  <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg bg-ember-500/10 text-ember-500 dark:text-ember-400">
+                    <Icon size={16} strokeWidth={2} aria-hidden="true" />
+                  </span>
                   <div className="min-w-0">
                     <dt className="text-[14px] font-medium text-slate-500 dark:text-slate-400">
                       {label}

@@ -119,8 +119,10 @@ const RESOURCES: NavLink[] = [
  * Nav link styling. The underline is an ::after that wipes in from the left on
  * hover; on the solid bar the label also picks up the brand colour.
  */
-/** Routes whose hero is dark and full-bleed. */
-const DARK_HERO_ROUTES = ['/'];
+/** Routes whose hero is dark and full-bleed. The homepage hero follows the
+ *  theme now (light by default), so it is no longer listed; to restore the dark
+ *  HeroClassic, add '/' back here. */
+const DARK_HERO_ROUTES: string[] = [];
 
 function navLinkClass(overlay: boolean, active: boolean) {
   const base =

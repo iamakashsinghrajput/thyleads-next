@@ -1,4 +1,5 @@
 'use client';
+import { H2, LEAD } from '@/components/type';
 
 import { useState } from 'react';
 import { ArrowRight, Check, Zap } from 'lucide-react';
@@ -155,13 +156,13 @@ export default function CTA() {
               Book a demo
             </p>
 
-            <h2 className="font-display font-medium mt-4 text-[clamp(30px,3.5vw,46px)] leading-[1.08] tracking-[-0.03em] text-slate-900 dark:text-white">
+            <h2 className={`${H2} mt-4 text-slate-900 dark:text-white`}>
               Give Harvin
               <br />
               <span className="text-ember-500">one market</span>
             </h2>
 
-            <p className="mt-4 max-w-[480px] text-[16px] leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className={`${LEAD} mt-4 max-w-[480px] text-slate-600 dark:text-slate-300`}>
               Share your targeting criteria, your best customers, or the spreadsheet your SDR team is working
               from today. We&rsquo;ll show you what Harvin finds.
             </p>

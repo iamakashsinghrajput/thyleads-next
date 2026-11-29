@@ -1,3 +1,4 @@
+import { H2 } from '@/components/type';
 /**
  * The category questions, answered on the page.
  *
@@ -47,7 +48,7 @@ export default function PlatformFaq() {
       <div className="mx-auto max-w-[1180px]">
         <div className="mb-12 max-w-[720px]">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">Common questions</p>
-          <h2 className="font-display font-medium mt-4 text-[clamp(27px,3.2vw,42px)] leading-[1.09] tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h2 className={`${H2} mt-4 text-slate-900 dark:text-white`}>
             What an SDR management platform is, and what it is not
           </h2>
         </div>

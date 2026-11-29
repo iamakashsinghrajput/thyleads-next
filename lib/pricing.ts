@@ -1,5 +1,8 @@
 /**
- * Pricing from "Harvin AI Pricing Page: Developer Handoff" (9 Nov 2026).
+ * Pricing from "Harvin AI Pricing Page: Developer Handoff" (9 Nov 2026), with
+ * credit rates, packs and credit rules checked against the product's own
+ * source of truth (employee-tracking: src/lib/enterprise/pricing.ts,
+ * CREDIT_RATES / CREDIT_PACKS / CREDIT_RULES_TEXT). Keep the two in step.
  * The homepage teaser, pricing page and calculator all read from this file so
  * an approved change lands in one place.
  *
@@ -12,6 +15,11 @@ export const PRICING_APPROVED = true;
 export const FREE_CREDITS = 250;
 export const PREVIEW_COMPANIES = 25;
 export const FREE_REVEALS = 10;
+/** Decision-makers found per company: free on every plan, capped by plan. */
+export const FREE_LEADS_PER_COMPANY = 3;
+export const MAX_LEADS_PER_COMPANY = 10;
+/** Pack credits stay valid this many months after purchase. */
+export const PACK_MONTHS = 12;
 
 /** Credit pack — paid plans only [DECISION B]. */
 export const CREDIT_PACK = { credits: 2500, price: 59 } as const;
@@ -68,7 +76,7 @@ export const PLANS: Plan[] = [
     seats: 'Unlimited seats',
     bestFor: 'One SDR or founder, or a small team working one market',
     oneLiner: 'Everything one person needs to build and work a list each month.',
-    inclusions: ['Everything in Free', 'Unlimited seats', 'Full research and Company Fit', 'People Search & Contacts', 'CSV export'],
+    inclusions: ['Everything in Free', 'Unlimited seats', 'Full research and Company Fit', 'People Search & Contacts', 'Data Enrichment (upload lists)', 'CSV export'],
     cta: 'Start with Starter',
   },
   {
@@ -117,34 +125,42 @@ export const PLANS: Plan[] = [
   },
 ];
 
-/** Credit menu, grouped for display. Row text is the handoff's, word for word. */
+/**
+ * Credit menu, grouped for display. Rates match the product's CREDIT_RATES;
+ * `detail` holds the qualifier so the action itself stays short.
+ */
 export const CREDIT_MENU_GROUPS: {
   id: 'free' | 'research' | 'contacts' | 'exports' | 'signals';
   title: string;
-  rows: { action: string; credits: string }[];
+  blurb: string;
+  rows: { action: string; detail?: string; credits: string }[];
 }[] = [
   {
     id: 'free',
-    title: 'Free',
+    title: 'Always free',
+    blurb: 'Finding companies and people costs nothing.',
     rows: [
-      { action: 'Discovery preview (up to 25 companies per search, with fit reasons)', credits: 'Free' },
-      { action: 'Decision-makers matched to your Target Profile', credits: 'Free, up to 3 per company' },
+      { action: 'Finding companies', detail: 'Free plan: previews of up to 25 companies per search', credits: 'Free' },
+      { action: 'Decision-makers matched to your Target Profile', detail: `Up to ${FREE_LEADS_PER_COMPANY} per company on Free, ${MAX_LEADS_PER_COMPANY} on paid plans`, credits: 'Free' },
+      { action: 'Firmographics', detail: 'Industry, employee size, annual revenue, headquarters, country', credits: 'Free' },
       { action: 'Email or phone with no qualifying result', credits: 'Free' },
-      { action: 'Invalid contact', credits: 'Refunded as credits, automatically' },
+      { action: 'Invalid contact', detail: 'Credits are returned automatically', credits: 'Refunded' },
     ],
   },
   {
     id: 'research',
     title: 'Company research',
+    blurb: 'Pay for the research that decides fit.',
     rows: [
-      { action: 'Company Fit scoring (optional)', credits: '1 per 22 companies' },
-      { action: 'Standard research field (category, funding, tech stack, revenue estimate)', credits: '1 per company' },
-      { action: 'Deep-research field (store count, monthly active users, location count, countries served)', credits: '3 per company' },
+      { action: 'Company Fit scoring', detail: 'Optional', credits: '1 per 22 companies' },
+      { action: 'Standard research field', detail: 'Category, business model, funding, tech stack', credits: '1 per company' },
+      { action: 'Deep-research field', detail: 'Store count, monthly active users, location count', credits: '3 per company' },
     ],
   },
   {
     id: 'contacts',
     title: 'Contacts',
+    blurb: 'Charged only when a contact is found.',
     rows: [
       { action: 'Work email found', credits: '1' },
       { action: 'Phone number found', credits: '14' },
@@ -153,15 +169,17 @@ export const CREDIT_MENU_GROUPS: {
   {
     id: 'exports',
     title: 'Exports',
+    blurb: 'Each record is paid for once.',
     rows: [
-      { action: 'Researched companies, and people with a revealed email or phone', credits: 'Free, always' },
-      { action: 'Person exported without a revealed email or phone', credits: '1, charged once per person' },
+      { action: 'Researched companies', detail: 'And people with a revealed email or phone', credits: 'Free' },
+      { action: 'Person without a revealed email or phone', detail: 'Charged once per person', credits: '1' },
     ],
   },
   {
     id: 'signals',
     title: 'Signals',
-    rows: [{ action: 'Signal monitoring', credits: '5 per account per month' }],
+    blurb: 'Growth plan and above.',
+    rows: [{ action: 'Signal monitoring', detail: 'Per account, per month', credits: '5' }],
   },
 ];
 
@@ -183,6 +201,47 @@ export const WORKED_EXAMPLE: { work: string; credits: number }[] = [
   { work: '100 phone numbers found', credits: 100 * CREDIT_COSTS.phone },
 ];
 
+/** "How credits work", grouped. Mirrors the product's CREDIT_RULES_TEXT. */
+export const CREDIT_RULE_GROUPS: { id: 'charge' | 'free' | 'validity' | 'team'; title: string; rules: string[] }[] = [
+  {
+    id: 'charge',
+    title: 'You pay for results',
+    rules: [
+      'Emails and phone numbers are charged only when found. Invalid contacts are refunded as credits automatically.',
+      'Each record is charged once. Exporting it again or syncing it to your CRM is free.',
+      'A person exported without a revealed email or phone uses 1 credit, charged once.',
+    ],
+  },
+  {
+    id: 'free',
+    title: 'Included at no cost',
+    rules: [
+      `Finding companies and decision-makers: up to ${FREE_LEADS_PER_COMPANY} per company on Free and up to ${MAX_LEADS_PER_COMPANY} on paid plans.`,
+      'Industry, employee size, annual revenue, headquarters and country on every company.',
+      'Exporting researched companies, and people with a revealed email or phone.',
+    ],
+  },
+  {
+    id: 'validity',
+    title: 'How long credits last',
+    rules: [
+      'Monthly plan credits roll over for one month and are used first, then expire.',
+      'Annual plans receive the full year’s credits up front.',
+      `Credit pack credits stay valid for ${PACK_MONTHS} months after purchase.`,
+      'Free plan credits don’t expire.',
+    ],
+  },
+  {
+    id: 'team',
+    title: 'Built for teams',
+    rules: [
+      'Every paid plan includes unlimited seats for people at your company.',
+      'Credits are shared across the team, and admins can set a monthly limit for each person.',
+      'Change or cancel your plan any time. Changes apply from your next billing date.',
+    ],
+  },
+];
+
 /** '–' renders as "Not included", 'Yes' as "Included"; anything else is shown as text. */
 type Cell = string;
 export const FEATURE_TABLE: { feature: string; cells: [Cell, Cell, Cell, Cell, Cell] }[] = [
@@ -202,6 +261,7 @@ export const FEATURE_TABLE: { feature: string; cells: [Cell, Cell, Cell, Cell, C
   { feature: 'Signals', cells: ['–', '–', 'Yes', 'Yes', 'Yes'] },
   { feature: 'Client workspaces and guest seats', cells: ['–', '–', '–', 'Yes', 'Yes'] },
   { feature: 'Per-person credit limits', cells: ['–', 'Yes', 'Yes', 'Yes', 'Yes'] },
+  { feature: 'Credit packs', cells: ['–', 'Yes', 'Yes', 'Yes', 'Yes'] },
   { feature: 'SSO', cells: ['–', '–', '–', '–', 'Yes'] },
   { feature: 'Guided onboarding', cells: ['–', '–', '–', '–', 'Yes'] },
 ];
@@ -213,6 +273,8 @@ export type Recommendation =
       kind: 'plan';
       plan: Plan;
       packs: number;
+      /** Pack sizes added on top of the plan (may be empty). */
+      packSizes: number[];
       /** Plan credits plus pack credits. */
       credits: number;
       /** USD this month. */
@@ -223,7 +285,7 @@ export type Recommendation =
 
 /**
  * Calculator recommendation (handoff "Recommendation logic"):
- * candidates are each paid plan alone or plus 1–2 credit packs; any signal
+ * candidates are each paid plan alone or plus 1–2 credit packs of any size; any signal
  * accounts remove Starter; the cheapest option that covers the total wins;
  * nothing covers it → Enterprise; total 0 → no recommendation.
  */
@@ -232,12 +294,19 @@ export function recommendPlan(totalCredits: number, usesSignals: boolean): Recom
   const paid = PLANS.filter((p) => p.monthlyCredits !== undefined && p.monthly !== null);
   const eligible = usesSignals ? paid.filter((p) => p.id !== 'starter') : paid;
 
+  // Plan alone, or plus up to two packs of any size (the product sells four).
+  const combos: (typeof CREDIT_PACKS)[number][][] = [[]];
+  CREDIT_PACKS.forEach((a, i) => {
+    combos.push([a]);
+    CREDIT_PACKS.slice(i).forEach((b) => combos.push([a, b]));
+  });
   const options = eligible.flatMap((plan) =>
-    [0, 1, 2].map((packs) => ({
+    combos.map((c) => ({
       plan,
-      packs,
-      credits: (plan.monthlyCredits ?? 0) + packs * CREDIT_PACK.credits,
-      price: (plan.monthly ?? 0) + packs * CREDIT_PACK.price,
+      packs: c.length,
+      packSizes: c.map((p) => p.credits),
+      credits: (plan.monthlyCredits ?? 0) + c.reduce((s, p) => s + p.credits, 0),
+      price: (plan.monthly ?? 0) + c.reduce((s, p) => s + p.price, 0),
     })),
   );
   const best = options

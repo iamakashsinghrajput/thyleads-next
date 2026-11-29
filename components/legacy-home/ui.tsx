@@ -7,6 +7,13 @@ import { ArrowRight } from 'lucide-react';
  * heading, lead copy and the underlined "Explore …" link.
  */
 
+/*
+ * The homepage uses the site-wide type scale (components/type.ts), under the
+ * names its sections already import.
+ */
+export { H1 as DISPLAY, H2 as HEADING, LEAD as SUBHEAD } from '@/components/type';
+import { H2 as HEADING, LEAD as SUBHEAD } from '@/components/type';
+
 export function Section({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <section
@@ -24,7 +31,7 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
 export function Heading({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <h2
-      className={`mt-3 text-[clamp(27px,3vw,40px)] font-semibold leading-[1.09] tracking-[-0.025em] text-slate-900 short:text-[34px] dark:text-white ${className}`}
+      className={`mt-3 ${HEADING} text-slate-900 dark:text-white ${className}`}
     >
       {children}
     </h2>
@@ -39,7 +46,7 @@ export function Accent({ children }: { children: React.ReactNode }) {
 export function Lead({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <p
-      className={`mt-4 max-w-[560px] text-[15.5px] leading-[1.65] text-slate-600 short:text-[14.5px] short:leading-[1.55] dark:text-slate-400 ${className}`}
+      className={`mt-4 max-w-[560px] ${SUBHEAD} text-slate-600 dark:text-slate-400 ${className}`}
     >
       {children}
     </p>

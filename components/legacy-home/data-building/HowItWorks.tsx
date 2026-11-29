@@ -822,7 +822,7 @@ export default function HowItWorks() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setPos((p) => (p.t + dt >= STEPS[p.scene].dur ? { scene: (p.scene + 1) % STEPS.length, t: 0 } : { scene: p.scene, t: p.t + dt }));
       raf = requestAnimationFrame(loop);

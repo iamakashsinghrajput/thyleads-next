@@ -181,7 +181,7 @@ function SignalsVisual() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setT((v) => (v + dt >= S_DUR ? 0 : v + dt));
       raf = requestAnimationFrame(loop);
@@ -405,7 +405,7 @@ function Outcomes() {
     let raf = 0;
     let last = performance.now();
     const loop = (now: number) => {
-      const dt = Math.min(64, now - last);
+      const dt = Math.min(64, Math.max(0, now - last));
       last = now;
       setT((v) => (v + dt >= O_DUR ? 0 : v + dt));
       raf = requestAnimationFrame(loop);

@@ -1,4 +1,5 @@
 'use client';
+import { H2 } from '@/components/type';
 
 import { useState } from 'react';
 
@@ -21,12 +22,12 @@ export default function Faq({
   return (
     <section
       id={id}
-      className="scroll-mt-20 border-b border-slate-200 px-6 py-24 dark:border-rule lg:py-32"
+      className="scroll-mt-20 border-b border-slate-200 px-6 py-24 dark:border-white/[0.06] lg:py-32"
     >
       <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="text-[15px] font-medium text-slate-500 dark:text-stone">FAQ</p>
-          <h2 className="mt-4 font-display text-[clamp(36px,4.2vw,58px)] font-medium leading-[1.05] text-slate-950 dark:text-white">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500 dark:text-ember-400">FAQ</p>
+          <h2 className={`${H2} mt-3 text-slate-950 dark:text-white`}>
             {title}
           </h2>
         </div>

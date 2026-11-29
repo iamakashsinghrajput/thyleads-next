@@ -48,7 +48,7 @@ const HOLD_MS = 3400; // time a set rests before the board turns
  */
 const DEAL = TILES + 1;
 
-function Face({ logo, back }: { logo: (typeof LOGOS)[number]; back?: boolean }) {
+function Face({ logo, back, adaptive }: { logo: (typeof LOGOS)[number]; back?: boolean; adaptive?: boolean }) {
   return (
     <span
       className="absolute inset-0 grid place-items-center [backface-visibility:hidden]"
@@ -58,7 +58,7 @@ function Face({ logo, back }: { logo: (typeof LOGOS)[number]; back?: boolean }) 
         src={logo.src}
         alt=""
         loading="lazy"
-        className={`${logo.h} w-auto object-contain opacity-60 brightness-0 invert`}
+        className={`${logo.h} w-auto object-contain brightness-0 ${adaptive ? 'opacity-45 dark:opacity-60 dark:invert' : 'opacity-60 invert'}`}
       />
     </span>
   );
@@ -75,7 +75,12 @@ function Star() {
 const setFrom = (start: number) =>
   Array.from({ length: TILES }, (_, k) => (start + k) % LOGOS.length);
 
-export default function TrustedStrip() {
+/**
+ * `adaptive` = sits on a light/dark themed surface (the current hero) instead
+ * of an always-dark one (HeroClassic): logos and text follow the theme.
+ */
+export default function TrustedStrip({ adaptive = false }: { adaptive?: boolean } = {}) {
+  const t = (dark: string, auto: string) => (adaptive ? auto : dark);
   const [board, setBoard] = useState({ step: 0, a: setFrom(0), b: setFrom(DEAL) });
   const cursor = useRef(DEAL);
 
@@ -132,7 +137,7 @@ export default function TrustedStrip() {
 
   return (
     <div className="relative pb-8 pt-6">
-      <p className="text-center text-[11.5px] font-semibold uppercase tracking-[0.2em] text-white/40">
+      <p className={`text-center text-[11.5px] font-semibold uppercase tracking-[0.2em] ${t('text-white/40', 'text-slate-500 dark:text-white/40')}`}>
         Trusted by revenue teams at
       </p>
 
@@ -159,8 +164,8 @@ export default function TrustedStrip() {
               className="relative h-[64px] w-[26%] transition-transform duration-[1200ms] ease-[cubic-bezier(0.62,0,0.34,1)] [transform-style:preserve-3d] sm:w-auto sm:flex-1"
               style={{ transform: `rotateX(${board.step * 180}deg)` }}
             >
-              <Face logo={LOGOS[board.a[i]]} />
-              <Face logo={LOGOS[board.b[i]]} back />
+              <Face logo={LOGOS[board.a[i]]} adaptive={adaptive} />
+              <Face logo={LOGOS[board.b[i]]} back adaptive={adaptive} />
             </div>
           ))}
         </div>
@@ -175,14 +180,14 @@ export default function TrustedStrip() {
       <div className="mt-7 flex items-center justify-center gap-3.5">
         <span className="flex items-center gap-0.5"><Star /><Star /><Star /><Star /><Star /></span>
         <span className="text-[14px] leading-none">
-          <span className="font-bold text-white">4.7</span>
-          <span className="text-white/40">/5</span>
+          <span className={`font-bold ${t('text-white', 'text-slate-900 dark:text-white')}`}>4.7</span>
+          <span className={t('text-white/40', 'text-slate-400 dark:text-white/40')}>/5</span>
         </span>
-        <span aria-hidden="true" className="h-3.5 w-px bg-white/15" />
+        <span aria-hidden="true" className={`h-3.5 w-px ${t('bg-white/15', 'bg-slate-300 dark:bg-white/15')}`} />
         <span className="text-[13px] font-medium">
-          <span className="text-white/55">Trusted by</span>{' '}
+          <span className={t('text-white/55', 'text-slate-500 dark:text-white/55')}>Trusted by</span>{' '}
           <span className="font-bold text-[#F2841C]">growing</span>{' '}
-          <span className="text-white/55">revenue teams</span>
+          <span className={t('text-white/55', 'text-slate-500 dark:text-white/55')}>revenue teams</span>
         </span>
       </div>
     </div>

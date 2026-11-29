@@ -238,14 +238,17 @@ const LOGOS: Record<string, { bg: string; mark: React.ReactNode }> = {
 const REAL_LOGOS: Record<string, string> = {
   Etsy: 'etsy.svg', eBay: 'ebay.svg', Twilio: 'twilio.svg', HubSpot: 'hubspot.svg', Mailchimp: 'mailchimp.svg',
   Instacart: 'instacart.svg', Gusto: 'gusto.svg', DoorDash: 'doordash.svg', Walmart: 'walmart.svg', Starbucks: 'starbucks.svg', Target: 'target.svg', Ford: 'ford.svg',
+  PayPal: 'paypal.svg', Stripe: 'stripe.svg', Coinbase: 'coinbase.svg', Netflix: 'netflix.svg',
 };
 
 export function CompanyLogo({ name, className = '', style }: { name: string; className?: string; style?: React.CSSProperties }) {
   const real = REAL_LOGOS[name];
+  // Default 32px only when the caller doesn't size it (otherwise h-8 can outrank a smaller h-*).
+  const size = /(^|\s)h-/.test(className) || style?.height ? '' : 'h-8 w-8';
   if (real) {
     return (
       <span
-        className={`grid h-8 w-8 flex-shrink-0 place-items-center overflow-hidden rounded-lg bg-white p-[3px] shadow-[inset_0_0_0_1px_rgba(15,23,42,0.08)] ${className}`}
+        className={`grid ${size} flex-shrink-0 place-items-center overflow-hidden rounded-lg bg-white p-[3px] shadow-[inset_0_0_0_1px_rgba(15,23,42,0.08)] ${className}`}
         style={style}
       >
         <img src={`/logos/${real}`} alt={`${name} logo`} className="h-full w-full object-contain" />
@@ -257,7 +260,7 @@ export function CompanyLogo({ name, className = '', style }: { name: string; cla
     const initials = name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
     return (
       <span
-        className={`grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg border border-slate-200 bg-sand-50 text-[11px] font-bold text-slate-600
+        className={`grid ${size} flex-shrink-0 place-items-center rounded-lg border border-slate-200 bg-sand-50 text-[11px] font-bold text-slate-600
                     dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 ${className}`}
         style={style}
       >
@@ -267,7 +270,7 @@ export function CompanyLogo({ name, className = '', style }: { name: string; cla
   }
   return (
     <span
-      className={`grid h-8 w-8 flex-shrink-0 place-items-center overflow-hidden rounded-lg shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] ${className}`}
+      className={`grid ${size} flex-shrink-0 place-items-center overflow-hidden rounded-lg shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] ${className}`}
       style={{ background: logo.bg, ...style }}
       role="img"
       aria-label={`${name} logo`}
@@ -300,3 +303,23 @@ export const stageVars = (cls: string) => `
   .${cls} { --ink: 28 27 25; --panel: #FFFFFF; --panel2: #FBFAF7; --stage: #EFEADF; --sh: 0.10; }
   .dark .${cls} { --ink: 255 255 255; --panel: #141210; --panel2: #1A1714; --stage: #0A0908; --sh: 0.6; }
 `;
+
+/** Pointer used by the cursor-driven demos; ripples when it clicks at `clickAt`. */
+export function DemoCursor({ x, y, clickAt, t }: { x: number; y: number; clickAt: number; t: number }) {
+  const d = t - clickAt;
+  const ring = d >= 0 && d < 500;
+  const press = d >= 0 && d < 220 ? Math.sin(Math.PI * (d / 220)) : 0;
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-30" style={{ transform: `translate(${x}px, ${y}px)` }}>
+      {ring && (
+        <span
+          className="absolute -left-3 -top-3 h-6 w-6 rounded-full border-2 border-slate-900/40 dark:border-white/50"
+          style={{ transform: `scale(${0.4 + (d / 500) * 1.4})`, opacity: 1 - d / 500 }}
+        />
+      )}
+      <svg width="20" height="22" viewBox="0 0 20 22" style={{ transform: `scale(${1 - 0.15 * press})`, transformOrigin: '2px 2px' }} className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]">
+        <path d="M2 2 L2 17 L6.2 13.2 L9 19.5 L11.8 18.3 L9.1 12.1 L14.8 12.1 Z" fill="#fff" stroke="#0F172A" strokeWidth="1.4" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}

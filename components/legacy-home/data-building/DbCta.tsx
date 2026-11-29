@@ -1,4 +1,5 @@
 'use client';
+import { H2, LEAD } from '@/components/type';
 
 import { ArrowRight, FileSpreadsheet, Mail, Phone, Radar, SlidersHorizontal, Star, Users } from 'lucide-react';
 import { useModal } from '@/components/ModalContext';
@@ -95,10 +96,10 @@ export default function DbCta() {
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">See it on your market</p>
-            <h2 className="mt-4 text-[clamp(30px,3.5vw,46px)] font-semibold leading-[1.06] tracking-[-0.03em] text-slate-900 dark:text-white">
+            <h2 className={`${H2} mt-4 text-slate-900 dark:text-white`}>
               Give Harvin <span className="text-ember-500">one market.</span>
             </h2>
-            <p className="mt-4 max-w-[500px] text-[16px] leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className={`${LEAD} mt-4 max-w-[500px] text-slate-600 dark:text-slate-400`}>
               Share your targeting criteria, your best customers, or the spreadsheet your SDR team is working today. We’ll
               show you what Harvin finds.
             </p>
