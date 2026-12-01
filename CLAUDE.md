@@ -339,7 +339,7 @@ Font families (CSS variables from `next/font`):
   auth-db.ts                MongoDB user/session helpers
 /public/                    Static assets (images, fonts, svgs)
 /scripts/                   Node scripts (run with `node scripts/<name>.js`)
-/extension/                 Chrome extension source (separate build target — popup.html/css/js)
+(extension moved)           The Chrome extension now lives in the portal repo (HarvinAI/Thyleadspods, extension/)
 /docs/                      Internal markdown notes
 auth.ts                     NextAuth configuration (root level, imported by route handlers)
 next.config.ts              Next config
