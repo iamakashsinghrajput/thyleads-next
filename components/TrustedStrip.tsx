@@ -6,13 +6,13 @@ import { useEffect, useRef, useState } from 'react';
  * TrustedStrip — "flip board".
  *
  * Five logos, no tile chrome, all flipping in unison to reveal the next five.
- * The roster is 8 and the board is 5, so the set that comes back is never the
+ * The roster is 9 and the board is 5, so the set that comes back is never the
  * set you just saw and the cycle doesn't land on an obvious loop.
  *
  * Two properties worth keeping if this gets edited:
  *
  *  1. NO DUPLICATES WITHIN A SET. Each turn deals TILES consecutive entries
- *     from a single moving cursor over an 8-long ring. TILES < LOGOS.length
+ *     from a single moving cursor over a 9-long ring. TILES < LOGOS.length
  *     guarantees the four on screen are always distinct — it falls out of the
  *     structure, so there is nothing to check at runtime.
  *  2. NO MID-FLIP FLASH. The board carries two face-sets and rotates 180° per
@@ -40,8 +40,8 @@ const TILES = 5;      // must stay < LOGOS.length — see note 1 above
 const HOLD_MS = 3400; // time a set rests before the board turns
 
 /**
- * How far the cursor walks per turn. With 5 tiles over an 8-logo ring, a
- * stride of 6 walks the window through 4 distinct board states (starts
+ * How far the cursor walks per turn. With 5 tiles over a 9-logo ring, a
+ * stride of 6 walks the window through 3 distinct board states (starts
  * 0,6,4,2) before repeating, and since 6 is not a multiple of 8 no tile ever
  * lands on the logo it was already showing.
  */
