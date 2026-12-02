@@ -59,7 +59,7 @@ export default function PlatformFaq() {
               key={f.q}
               className="grid gap-3 border-b border-slate-200 py-7 dark:border-white/[0.08] md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-12"
             >
-              <h3 className="font-display font-medium text-[17px] leading-[1.35] tracking-[-0.015em] text-slate-900 dark:text-white">
+              <h3 className="font-display font-[300] text-[17px] leading-[1.35] tracking-[-0.015em] text-slate-900 dark:text-white">
                 {f.q}
               </h3>
               <p className="text-[15.5px] leading-[1.7] text-slate-600 dark:text-slate-400">{f.a}</p>

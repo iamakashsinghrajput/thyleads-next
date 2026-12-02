@@ -79,15 +79,19 @@ const config: Config = {
           950: '#0D0D0C',
         },
       },
-      // Brand (Harvin AI brand guidelines, 12 Nov 2026): two typefaces only.
-      //   display → Newsreader: headlines, large numbers, quotes (medium 500)
-      //   sans    → Instrument Sans: everything else (400–600)
-      // Universal Sans, Bricolage Grotesque and JetBrains Mono are retired; the
-      // old `mono` / `bricolage` keys now resolve to Instrument Sans so legacy
-      // classes can't bring them back (numbers use tabular figures instead).
+      // One typeface site-wide: Hanken Grotesk (loaded in app/layout.tsx as
+      // --font-sans). `display`, `mono` and `bricolage` are kept as keys so
+      // existing classes work, but all resolve to the same family.
+      // Every weight sits 50 below Tailwind's default (Hanken Grotesk is a
+      // variable font, so in-between weights render). h2–h4 use fixed
+      // font-[N] weights and are not affected.
+      fontWeight: {
+        thin: '50', extralight: '150', light: '250', normal: '350',
+        medium: '450', semibold: '550', bold: '650', extrabold: '750', black: '850',
+      },
       fontFamily: {
         sans:      ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        display:   ['var(--font-display)', 'Georgia', 'serif'],
+        display:   ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono:      ['var(--font-sans)', 'system-ui', 'sans-serif'],
         bricolage: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },

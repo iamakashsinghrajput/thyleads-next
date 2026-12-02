@@ -91,7 +91,7 @@ export default function PricingPlans() {
             >
               <div className="relative flex flex-1 flex-col">
                 <div className="flex items-baseline justify-between gap-3">
-                  <h2 className="font-display text-[24px] font-medium text-slate-950 dark:text-white">{plan.name}</h2>
+                  <h2 className="font-display text-[24px] font-[300] text-slate-950 dark:text-white">{plan.name}</h2>
                   {dark && (
                     <span className="text-[13px] font-medium text-ember-600 dark:text-ember-400">{plan.badge}</span>
                   )}
@@ -206,7 +206,7 @@ export default function PricingPlans() {
           <div>
             <div className="flex items-center gap-3">
               <Building size={18} aria-hidden="true" className="text-slate-500 dark:text-slate-400" />
-              <h2 className="font-display text-[24px] font-medium text-slate-950 dark:text-white">{enterprise.name}</h2>
+              <h2 className="font-display text-[24px] font-[300] text-slate-950 dark:text-white">{enterprise.name}</h2>
             </div>
             <p className="mt-4 font-display text-[30px] font-medium leading-none text-slate-950 dark:text-white">
               {enterprise.priceNote}

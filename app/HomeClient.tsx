@@ -88,8 +88,8 @@ function CountUp({ to, prefix = '' }: { to: number; prefix?: string }) {
 
 const WRAP = 'mx-auto max-w-[1200px] px-6 sm:px-8';
 const SECTION = 'scroll-mt-20 border-t border-rule py-[clamp(72px,9vw,128px)]';
-const H2 = 'max-w-[17em] font-display text-[clamp(34px,4.2vw,58px)] font-medium leading-[1.06] [text-wrap:balance]';
-const H3 = 'font-display text-[clamp(26px,2.6vw,34px)] font-medium leading-[1.12]';
+const H2 = 'max-w-[17em] font-display text-[clamp(34px,4.2vw,58px)] font-[300] leading-[1.06] [text-wrap:balance]';
+const H3 = 'font-display text-[clamp(26px,2.6vw,34px)] font-[300] leading-[1.12]';
 const LEAD = 'max-w-[34em] text-[clamp(18px,1.5vw,20px)] leading-[1.5]';
 const TAKE = 'font-display text-[clamp(22px,2.2vw,30px)] font-normal italic leading-[1.25]';
 const CARD = 'rounded-card border border-rule bg-surface p-7';
@@ -647,7 +647,7 @@ function DecisionMakers() {
           {/* Without Harvin */}
           <div className={CARD}>
             <div className="mb-[18px] flex items-center justify-between gap-3">
-              <h4 className="text-[19px] font-semibold">Title keyword search</h4>
+              <h4 className="text-[19px] font-[400]">Title keyword search</h4>
               <Tag>Without Harvin</Tag>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-rule px-4 py-3 text-[15px] text-paper-soft">
@@ -678,7 +678,7 @@ function DecisionMakers() {
           {/* With Harvin */}
           <div className="rounded-card border-2 border-ember-500 bg-surface p-7">
             <div className="mb-[18px] flex items-center justify-between gap-3">
-              <h4 className="text-[19px] font-semibold">Matched by meaning</h4>
+              <h4 className="text-[19px] font-[400]">Matched by meaning</h4>
               <Tag tone="found">With Harvin</Tag>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-rule px-4 py-3 text-[15px] text-paper-soft">

@@ -297,7 +297,7 @@ export default function CompanyProfile() {
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-4 px-5 pb-3 pt-4 sm:px-6">
-              <h4 className="text-[19px] font-bold tracking-[-0.025em] text-slate-900 dark:text-white">Company Profile</h4>
+              <h4 className="text-[19px] font-[500] tracking-[-0.025em] text-slate-900 dark:text-white">Company Profile</h4>
               <span
                 className={`inline-flex flex-shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[12px] font-semibold transition-colors duration-300 ${
                   saved

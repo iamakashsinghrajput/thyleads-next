@@ -574,7 +574,7 @@ function LookalikeVisual() {
         />
 
         <div className="overflow-hidden rounded-l-[22px] bg-white pt-5 dark:bg-[#16130F]">
-          <h4 className="px-7 pb-3 text-[22px] font-bold tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h4 className="px-7 pb-3 text-[22px] font-[500] tracking-[-0.025em] text-slate-900 dark:text-white">
             Look-a-like Accounts
           </h4>
 
@@ -739,7 +739,7 @@ function DeviceScreen({ title, toolbar, children }: {
           className="pointer-events-none absolute inset-y-0 left-0 w-[3px] rounded-l-[32px] bg-gradient-to-b from-white/30 via-white/[0.06] to-transparent"
         />
         <div className="overflow-hidden rounded-l-[22px] bg-white pt-5 dark:bg-[#16130F]">
-          <h4 className="px-7 pb-3 text-[22px] font-bold tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h4 className="px-7 pb-3 text-[22px] font-[500] tracking-[-0.025em] text-slate-900 dark:text-white">
             {title}
           </h4>
           {toolbar && <div className="px-7 pb-4">{toolbar}</div>}
@@ -1419,7 +1419,7 @@ export default function Platform() {
           <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500 mb-5">
             One SDR management platform
           </p>
-          <h2 className="text-[clamp(28px,4.2vw,48px)] font-semibold leading-[1.08] tracking-[-0.025em] text-slate-900 dark:text-white mb-4">
+          <h2 className="text-[clamp(28px,4.2vw,48px)] font-[400] leading-[1.08] tracking-[-0.025em] text-slate-900 dark:text-white mb-4">
             Built around the way an SDR<br className="hidden sm:block" /> team actually operates
           </h2>
           <p className="mx-auto max-w-[600px] text-[17px] leading-[1.7] text-slate-600 dark:text-slate-400">
@@ -1477,7 +1477,7 @@ function ModuleRow({ mod, index, flipped, isDark }: {
 
         {/* Display face + tighter tracking: at this size the body sans reads
             flat, and negative tracking is what stops large type looking loose. */}
-        <h3 className="font-bricolage text-[30px] font-bold leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white sm:text-[38px]">
+        <h3 className="font-bricolage text-[30px] font-[500] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white sm:text-[38px]">
           {mod.title}
         </h3>
 

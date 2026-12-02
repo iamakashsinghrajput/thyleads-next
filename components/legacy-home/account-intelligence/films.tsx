@@ -800,7 +800,7 @@ export function HowItWorksFilm() {
         </Stage>
         <div>
           <Eyebrow>How it works</Eyebrow>
-          <h2 className="mt-3 font-display text-[clamp(26px,2.5vw,34px)] font-medium leading-[1.12] tracking-[-0.015em] text-slate-900 dark:text-white">
+          <h2 className="mt-3 font-display text-[clamp(26px,2.5vw,34px)] font-[300] leading-[1.12] tracking-[-0.015em] text-slate-900 dark:text-white">
             Harvin knows what a good account looks like, <Accent>then watches for the moment it’s ready.</Accent>
           </h2>
           <p className="mt-3 font-display text-[16.5px] leading-[1.5] text-slate-600 dark:text-slate-400">

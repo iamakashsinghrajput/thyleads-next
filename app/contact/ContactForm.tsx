@@ -52,7 +52,7 @@ export default function ContactForm() {
     return (
       <div className="border-t border-slate-200 pt-8 dark:border-rule">
         <Check size={20} strokeWidth={2.4} aria-hidden="true" className="text-ember-600 dark:text-ember-400" />
-        <h2 className="font-display font-medium mt-5 text-[28px] leading-[1.1] text-slate-900 dark:text-white">
+        <h2 className="font-display font-[300] mt-5 text-[28px] leading-[1.1] text-slate-900 dark:text-white">
           Message sent
         </h2>
         <p className="mt-3 text-[17px] leading-[1.5] text-slate-600 dark:text-slate-300">

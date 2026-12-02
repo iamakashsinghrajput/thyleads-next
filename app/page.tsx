@@ -23,7 +23,6 @@ import Testimonials from '@/components/legacy-home/Testimonials';
 import CTA         from '@/components/legacy-home/CTA';
 import Footer      from '@/components/Footer';
 import '@/components/legacy-home/legacy-home.css';
-import { legacyFontVars } from '@/components/legacy-home/fonts';
 
 /*
  * The homepage deliberately keeps the pre-rebrand design (hero with the man
@@ -54,7 +53,7 @@ export default function Home() {
   return (
     <>
     <div
-      className={`legacy-home ${legacyFontVars}`}
+      className="legacy-home"
     >
       <div className="min-h-screen bg-sand-100 dark:bg-slate-950 transition-colors duration-300">
         {/* Declared once, here: every other page references these @ids rather

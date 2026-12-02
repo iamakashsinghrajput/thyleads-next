@@ -119,7 +119,7 @@ function Blocks({ content }: { content: string | ContentBlock[] }) {
           return (
             <h3
               key={i}
-              className="mt-9 font-display font-medium text-[24px] leading-[1.25] text-slate-900 dark:text-white"
+              className="mt-9 font-display font-[300] text-[24px] leading-[1.25] text-slate-900 dark:text-white"
             >
               {b.text}
             </h3>
@@ -231,7 +231,7 @@ function RelatedCard({ post }: { post: BlogPost }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
         <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ember-500 dark:text-ember-400">{post.category}</span>
-        <h3 className="mt-2 font-display text-[21px] font-medium leading-[1.2] text-slate-900 dark:text-white">{post.title}</h3>
+        <h3 className="mt-2 font-display text-[21px] font-[300] leading-[1.2] text-slate-900 dark:text-white">{post.title}</h3>
         <span className="mt-auto flex items-center gap-1.5 pt-4 text-[13px] font-semibold text-slate-700 dark:text-slate-300">
           Read <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
         </span>
@@ -342,7 +342,7 @@ export default async function BlogPostPage(
 
               {post.content.sections.map((sec) => (
                 <section key={sec.heading} id={anchor(sec.heading)} className="mt-12 scroll-mt-28">
-                  <h2 className="font-display text-[clamp(24px,2.2vw,30px)] font-medium leading-[1.15] tracking-[-0.015em] text-slate-900 dark:text-white">
+                  <h2 className="font-display text-[clamp(24px,2.2vw,30px)] font-[300] leading-[1.15] tracking-[-0.015em] text-slate-900 dark:text-white">
                     {sec.heading}
                   </h2>
                   <div className="mt-4">

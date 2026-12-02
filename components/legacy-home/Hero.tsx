@@ -1338,7 +1338,7 @@ export default function Hero() {
             </p>
 
             <h1 className={`mt-6 ${DISPLAY} text-slate-900 dark:text-white`} style={{ animation: `hwFadeUp 0.8s ${EASE} 0.06s both` }}>
-              Find companies traditional database searches <em className="italic text-ember-500 dark:text-ember-400">miss.</em>
+              Find companies traditional database searches <span className="text-ember-500 dark:text-ember-400">miss.</span>
             </h1>
 
             <p className={`mt-5 max-w-[520px] ${SUBHEAD} text-slate-600 dark:text-white/65`} style={{ animation: `hwFadeUp 0.8s ${EASE} 0.12s both` }}>

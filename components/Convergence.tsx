@@ -39,7 +39,7 @@ function Device({ title, toolbar, chips, children }: {
         />
 
         <div className="overflow-hidden rounded-l-[22px] bg-white pt-5 dark:bg-[#16130F]">
-          <h4 className="px-7 pb-3 text-[22px] font-bold tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h4 className="px-7 pb-3 text-[22px] font-[500] tracking-[-0.025em] text-slate-900 dark:text-white">
             {title}
           </h4>
           {toolbar && <div className="px-7 pb-4">{toolbar}</div>}
@@ -568,7 +568,7 @@ function StageRow({ stage, index }: { stage: typeof STAGES[0]; index: number }) 
           </span>
         </div>
 
-        <h3 className="font-display font-medium text-[30px] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white sm:text-[38px]">
+        <h3 className="font-display font-[300] text-[30px] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white sm:text-[38px]">
           {stage.title}
         </h3>
 
@@ -604,7 +604,7 @@ export default function Convergence() {
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">
               The SDR management layer
             </p>
-            <h2 className="font-display font-medium mt-3.5 text-[clamp(27px,3vw,40px)] leading-[1.09] tracking-[-0.025em] text-slate-900 dark:text-white">
+            <h2 className="font-display font-[300] mt-3.5 text-[clamp(27px,3vw,40px)] leading-[1.09] tracking-[-0.025em] text-slate-900 dark:text-white">
               The place where your SDR team gets run
             </h2>
           </div>

@@ -575,7 +575,7 @@ function LookalikeVisual() {
         />
 
         <div className="overflow-hidden rounded-l-[22px] bg-white pt-5 dark:bg-[#16130F]">
-          <h4 className="px-7 pb-3 text-[22px] font-bold tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h4 className="px-7 pb-3 text-[22px] font-[500] tracking-[-0.025em] text-slate-900 dark:text-white">
             Look-a-like Accounts
           </h4>
 
@@ -740,7 +740,7 @@ function DeviceScreen({ title, toolbar, children }: {
           className="pointer-events-none absolute inset-y-0 left-0 w-[3px] rounded-l-[32px] bg-gradient-to-b from-white/30 via-white/[0.06] to-transparent"
         />
         <div className="overflow-hidden rounded-l-[22px] bg-white pt-5 dark:bg-[#16130F]">
-          <h4 className="px-7 pb-3 text-[22px] font-bold tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h4 className="px-7 pb-3 text-[22px] font-[500] tracking-[-0.025em] text-slate-900 dark:text-white">
             {title}
           </h4>
           {toolbar && <div className="px-7 pb-4">{toolbar}</div>}
@@ -1478,7 +1478,7 @@ function ModuleRow({ mod, index, flipped, isDark }: {
 
         {/* Display face + tighter tracking: at this size the body sans reads
             flat, and negative tracking is what stops large type looking loose. */}
-        <h3 className="font-display font-medium text-[30px] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white sm:text-[38px]">
+        <h3 className="font-display font-[300] text-[30px] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white sm:text-[38px]">
           {mod.title}
         </h3>
 

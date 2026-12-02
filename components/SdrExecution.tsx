@@ -140,7 +140,7 @@ function ChannelScreen({ active, title, sub, right, chips, children }: {
           <div className="min-w-0 flex-1 bg-white pr-6 dark:bg-[#16130F] sm:pr-14">
             <div className="flex items-start justify-between gap-4 px-4 pb-4 pt-5 sm:px-6">
               <div className="min-w-0">
-                <h4 className="truncate text-[22px] font-bold tracking-[-0.03em] text-slate-900 dark:text-white">{title}</h4>
+                <h4 className="truncate text-[22px] font-[500] tracking-[-0.03em] text-slate-900 dark:text-white">{title}</h4>
                 <p className="mt-0.5 truncate text-[12.5px] text-slate-500 dark:text-slate-400">{sub}</p>
               </div>
               {right}
@@ -584,7 +584,7 @@ function Copy() {
   return (
     <>
       <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">Execution</p>
-      <h2 className="font-display font-medium mt-4 max-w-[820px] text-[clamp(27px,3.2vw,42px)] leading-[1.09] tracking-[-0.025em] text-slate-900 dark:text-white">
+      <h2 className="font-display font-[300] mt-4 max-w-[820px] text-[clamp(27px,3.2vw,42px)] leading-[1.09] tracking-[-0.025em] text-slate-900 dark:text-white">
         Give your team the channels they need without losing management visibility.
       </h2>
       <p className="mt-4 text-[16px] leading-[1.7] text-slate-600 dark:text-slate-400">
@@ -606,7 +606,7 @@ function ChannelCopy({ c, i, last }: { c: typeof CHANNELS[0]; i: number; last: b
         <c.Icon size={16} strokeWidth={2.1} className="flex-shrink-0 text-ember-500" />
       </div>
 
-      <h3 className="font-display font-medium text-[30px] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white sm:text-[38px]">
+      <h3 className="font-display font-[300] text-[30px] leading-[1.12] tracking-[-0.025em] text-slate-900 dark:text-white sm:text-[38px]">
         {c.t}
       </h3>
 

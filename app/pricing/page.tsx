@@ -236,7 +236,7 @@ export default function PricingPage() {
                         <Icon size={17} aria-hidden="true" />
                       </span>
                       <div>
-                        <h3 className="text-[17px] font-semibold text-slate-950 dark:text-white">{g.title}</h3>
+                        <h3 className="text-[17px] font-[400] text-slate-950 dark:text-white">{g.title}</h3>
                         <p className="text-[13px] text-slate-500 dark:text-slate-400">{g.blurb}</p>
                       </div>
                     </div>
@@ -354,7 +354,7 @@ export default function PricingPage() {
                   <span className="grid h-9 w-9 place-items-center rounded-lg bg-ember-500/10 text-ember-600 dark:text-ember-400">
                     <PackagePlus size={18} aria-hidden="true" />
                   </span>
-                  <h3 className="text-[18px] font-semibold text-slate-950 dark:text-white">Credit packs</h3>
+                  <h3 className="text-[18px] font-[400] text-slate-950 dark:text-white">Credit packs</h3>
                 </div>
                 <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                   Add credits on any paid plan. Each pack is a one-time purchase, not a subscription, and its credits stay valid for {PACK_MONTHS} months.
@@ -395,7 +395,7 @@ export default function PricingPage() {
 
               {/* Rules */}
               <div id="rules" className={`${SURFACE} p-7 sm:p-8`}>
-                <h3 className="text-[18px] font-semibold text-slate-950 dark:text-white">How credits work</h3>
+                <h3 className="text-[18px] font-[400] text-slate-950 dark:text-white">How credits work</h3>
                 <div className="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2">
                   {CREDIT_RULE_GROUPS.map((g) => {
                     const Icon = RULE_GROUP_ICONS[g.id];

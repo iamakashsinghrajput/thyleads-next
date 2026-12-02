@@ -438,7 +438,7 @@ export default function SdrProblem() {
     <section className="border-t border-slate-200 bg-sand-100 px-4 py-20 dark:border-white/[0.06] dark:bg-[#040404] sm:px-6 lg:px-8 lg:py-24">
       <style>{styles}</style>
       <div className="mx-auto max-w-[1180px]">
-        <div className="mb-12 max-w-[760px] lg:mb-14">
+        <div className="mx-auto mb-12 max-w-[760px] text-center lg:mb-14">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">The problem</p>
           <h2 className={`mt-4 ${HEADING} text-slate-900 dark:text-white`}>
             B2B company discovery that starts
@@ -550,7 +550,7 @@ export default function SdrProblem() {
           <p className="text-[16px] leading-[1.7] text-slate-600 dark:text-slate-400">
             That context is hard to fit into a few database filters.
           </p>
-          <p className="mx-auto mt-4 text-[clamp(22px,2.6vw,34px)] font-semibold leading-[1.3] tracking-[-0.02em] text-slate-900 [text-wrap:balance] dark:text-white">
+          <p className="mx-auto mt-4 text-[clamp(22px,2.6vw,34px)] font-[300] leading-[1.3] tracking-[-0.02em] text-slate-900 [text-wrap:balance] dark:text-white">
             So teams still spend hours researching companies, checking whether they actually fit, and
             finding the right people inside them.{' '}
             <span className="text-ember-500 dark:text-ember-400">Harvin was built to do that work.</span>

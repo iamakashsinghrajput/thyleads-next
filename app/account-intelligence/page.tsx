@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/legacy-home/Navbar';
 import Footer from '@/components/Footer';
 import '@/components/legacy-home/legacy-home.css';
-import { legacyFontVars } from '@/components/legacy-home/fonts';
 import AccountIntelligence from '@/components/legacy-home/account-intelligence/AccountIntelligence';
 
 export const metadata: Metadata = {
@@ -24,7 +23,7 @@ export default function AccountIntelligencePage() {
     // Built exactly like /data-building: the homepage design system scoped to
     // .legacy-home, sand in light mode and near-black in dark.
     <>
-      <div className={`legacy-home ${legacyFontVars}`}>
+      <div className="legacy-home">
         <div className="min-h-screen bg-sand-100 transition-colors duration-300 dark:bg-slate-950">
           <Navbar />
           <main>

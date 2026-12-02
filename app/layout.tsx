@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { SITE_URL } from '@/lib/site';
-import { Instrument_Sans, Newsreader } from 'next/font/google';
+import { Hanken_Grotesk } from 'next/font/google';
 import './globals.css';
 import ThemeProvider from '@/components/ThemeProvider';
 import { ModalProvider } from '@/components/ModalContext';
@@ -8,19 +8,14 @@ import SessionWrapper from '@/components/SessionWrapper';
 import CookieConsent from '@/components/CookieConsent';
 import ChatBot from '@/components/ChatBot';
 
-/* ── Brand typefaces (Harvin AI brand guidelines) ─────────────────────────
-   Instrument Sans for body, names, labels, navigation and buttons; Newsreader
-   for headlines, large numbers and quotes. Both SIL Open Font License. */
-const instrumentSans = Instrument_Sans({
-  subsets:  ['latin'],
-  variable: '--font-sans',
-  display:  'swap',
-});
-
-const newsreader = Newsreader({
+/* ── Site typeface ─────────────────────────────────────────────────────────
+   Hanken Grotesk for everything: body, headlines, numbers, labels, buttons.
+   Every Tailwind font key (sans / display / mono / bricolage) resolves to
+   this variable. SIL Open Font License. */
+const hankenGrotesk = Hanken_Grotesk({
   subsets:  ['latin'],
   style:    ['normal', 'italic'],
-  variable: '--font-display',
+  variable: '--font-sans',
   display:  'swap',
 });
 
@@ -130,7 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${instrumentSans.variable} ${newsreader.variable}`}
+        className={hankenGrotesk.variable}
       >
         <SessionWrapper>
           <ThemeProvider>

@@ -143,7 +143,7 @@ export default function BlogIndex() {
                 <span className="text-[14px] font-medium text-slate-500 dark:text-slate-400">
                   Featured · {featured.category}
                 </span>
-                <h2 className="font-display font-medium mt-4 text-[clamp(28px,3vw,40px)] leading-[1.1] text-slate-900 dark:text-white">
+                <h2 className="font-display font-[300] mt-4 text-[clamp(28px,3vw,40px)] leading-[1.1] text-slate-900 dark:text-white">
                   {featured.title}
                 </h2>
                 <p className="mt-3 line-clamp-3 text-[17px] leading-[1.5] text-slate-600 dark:text-slate-300">
@@ -195,7 +195,7 @@ export default function BlogIndex() {
                     <span className="text-[14px] font-medium text-slate-500 dark:text-slate-400">
                       {p.category}
                     </span>
-                    <h3 className="font-display font-medium mt-2.5 text-[22px] leading-[1.2] text-slate-900 underline-offset-4 group-hover:underline dark:text-white">
+                    <h3 className="font-display font-[300] mt-2.5 text-[22px] leading-[1.2] text-slate-900 underline-offset-4 group-hover:underline dark:text-white">
                       {p.title}
                     </h3>
                     <p className="mt-2.5 line-clamp-3 flex-1 text-[15px] leading-[1.5] text-slate-600 dark:text-slate-300">

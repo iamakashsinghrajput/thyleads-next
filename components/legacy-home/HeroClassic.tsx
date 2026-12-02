@@ -300,7 +300,7 @@ function CohortCard() {
       <div style={{ animation: 'heroCardFloat 9s ease-in-out infinite', animationDelay: '1.2s' }}>
         <div className="rounded-[22px] bg-[linear-gradient(152deg,#F2841C_0%,#E9701B_11%,#6455C8_40%,#2F6AE8_70%,#3F7DF5_100%)] p-[1.5px] shadow-[0_0_38px_rgba(47,106,232,0.22),0_18px_46px_rgba(0,0,0,0.55)]">
           <div className="rounded-[21px] bg-[linear-gradient(158deg,#0B1A3A_0%,#101F49_50%,#0A1631_100%)] px-[18px] py-[16px] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
-            <h3 className="font-bricolage text-[19px] font-bold leading-[1.18] tracking-[-0.02em] text-white">
+            <h3 className="font-bricolage text-[19px] font-[500] leading-[1.18] tracking-[-0.02em] text-white">
               High-Intent,
               <br />
               Untouched Leads
@@ -515,7 +515,7 @@ export default function HeroClassic() {
             </p>
 
             <h1
-              className="font-sans font-semibold tracking-[-0.02em] leading-[1.05]
+              className="font-sans font-medium tracking-[-0.02em] leading-[1.05]
                          text-[clamp(30px,3.55vw,44px)] text-white"
               style={{ animation: 'heroFadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.06s both' }}
             >

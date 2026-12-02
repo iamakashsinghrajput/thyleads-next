@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/legacy-home/Navbar';
 import Footer from '@/components/Footer';
 import '@/components/legacy-home/legacy-home.css';
-import { legacyFontVars } from '@/components/legacy-home/fonts';
 import DbHero from '@/components/legacy-home/data-building/DbHero';
 import Problem from '@/components/legacy-home/data-building/Problem';
 import HowItWorks from '@/components/legacy-home/data-building/HowItWorks';
@@ -33,7 +32,7 @@ export default function DataBuildingPage() {
     // Follows the site theme like the homepage: sand in light mode, near-black in
     // dark. The hero is a dark band in both themes, as on the homepage.
     <>
-      <div className={`legacy-home ${legacyFontVars}`}>
+      <div className="legacy-home">
         <div className="min-h-screen bg-sand-100 transition-colors duration-300 dark:bg-slate-950">
           <Navbar />
           <main>

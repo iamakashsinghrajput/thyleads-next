@@ -65,7 +65,7 @@ export default function EarlyAccessModal({ open, type, onClose }: Props) {
           {!submitted ? (
             <>
               <div className="mb-6">
-                <h2 className="font-display font-medium text-[32px] leading-[1.1] text-slate-900 dark:text-white">
+                <h2 className="font-display font-[300] text-[32px] leading-[1.1] text-slate-900 dark:text-white">
                   {isSales ? 'Talk to our sales team' : 'Get early access'}
                 </h2>
                 <p className="mt-2 text-[16px] leading-[1.5] text-slate-600 dark:text-slate-300">
@@ -161,7 +161,7 @@ export default function EarlyAccessModal({ open, type, onClose }: Props) {
           ) : (
             <div className="flex flex-col items-start py-4">
               <CheckCircle size={24} aria-hidden="true" className="mb-5 text-ember-600 dark:text-ember-400" strokeWidth={1.8} />
-              <h2 className="font-display font-medium text-[32px] leading-[1.1] text-slate-900 dark:text-white mb-3">
+              <h2 className="font-display font-[300] text-[32px] leading-[1.1] text-slate-900 dark:text-white mb-3">
                 {isSales ? 'Message received!' : "You're on the list!"}
               </h2>
               <p className="text-[16px] leading-[1.5] text-slate-600 dark:text-slate-300 max-w-[360px]">

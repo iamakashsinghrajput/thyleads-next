@@ -130,7 +130,7 @@ export default function Testimonials() {
         {/* ── Fixed column: heading, speaker, controls ─────────────────── */}
         <div>
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-500">What teams say</p>
-          <h2 className="mt-4 text-[clamp(27px,3.2vw,42px)] font-semibold leading-[1.09] tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h2 className="mt-4 text-[clamp(27px,3.2vw,42px)] font-[400] leading-[1.09] tracking-[-0.025em] text-slate-900 dark:text-white">
             Revenue leaders who run outbound on Harvin
           </h2>
 

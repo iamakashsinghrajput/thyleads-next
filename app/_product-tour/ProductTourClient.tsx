@@ -693,7 +693,7 @@ const FAQS = [
   },
 ];
 
-const H2 = 'font-display font-medium text-[clamp(36px,4.2vw,58px)] leading-[1.05] text-slate-950 dark:text-white';
+const H2 = 'font-display font-[300] text-[clamp(36px,4.2vw,58px)] leading-[1.05] text-slate-950 dark:text-white';
 
 /** Small sentence-case label above a headline: plain stone text, no ember. */
 function Eyebrow({ children }: { children: ReactNode }) {
@@ -790,7 +790,7 @@ export default function ProductTourClient() {
             <Compass size={14} aria-hidden="true" />
             Product tour
           </p>
-          <h1 className="mt-5 max-w-[900px] font-display font-medium text-[clamp(44px,6vw,80px)] leading-[1.02] text-slate-950 dark:text-white">
+          <h1 className="mt-5 max-w-[900px] font-display font-normal text-[clamp(44px,6vw,80px)] leading-[1.02] text-slate-950 dark:text-white">
             See how the SDR operation <span className="italic text-ember-600 dark:text-ember-400">comes together</span>
           </h1>
           <p className="mt-6 max-w-[640px] text-[18px] leading-[1.5] text-slate-600 dark:text-slate-300 sm:text-[20px]">
@@ -854,7 +854,7 @@ export default function ProductTourClient() {
                   <Icon size={16} aria-hidden="true" />
                   <span className="text-[14px] font-medium">{role}</span>
                 </div>
-                <h3 className="mt-5 font-display font-medium text-[28px] leading-[1.15] text-slate-950 dark:text-white">&ldquo;{q}&rdquo;</h3>
+                <h3 className="mt-5 font-display font-[300] text-[28px] leading-[1.15] text-slate-950 dark:text-white">&ldquo;{q}&rdquo;</h3>
                 <p className="mt-3 flex-1 text-[17px] leading-[1.5] text-slate-600 dark:text-slate-300">{body}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-slate-900 dark:text-white">
                   Start at Step {step.slice(-2)}
@@ -919,7 +919,7 @@ export default function ProductTourClient() {
                           {s.role}
                         </span>
                       </div>
-                      <h3 className="mt-4 font-display font-medium text-[clamp(28px,3vw,40px)] leading-[1.1] text-slate-950 dark:text-white">{s.title}</h3>
+                      <h3 className="mt-4 font-display font-[300] text-[clamp(28px,3vw,40px)] leading-[1.1] text-slate-950 dark:text-white">{s.title}</h3>
                     </div>
                     <div className="space-y-3 lg:pt-14">
                       {s.body.map((p, j) => (
@@ -990,7 +990,7 @@ export default function ProductTourClient() {
       {/* The page's one warm-paper band. */}
       <section className="bg-paper px-6 py-24 text-slate-950 lg:py-32">
         <div className="mx-auto max-w-[1180px]">
-          <h2 className="max-w-[840px] font-display font-medium text-[clamp(36px,4.2vw,58px)] leading-[1.05] text-slate-950">
+          <h2 className="max-w-[840px] font-display font-[300] text-[clamp(36px,4.2vw,58px)] leading-[1.05] text-slate-950">
             One operation. <span className="italic text-ember-600">One connected workspace.</span>
           </h2>
           <p className="mt-5 max-w-2xl text-[18px] leading-[1.5] text-stone-dark sm:text-[19px]">

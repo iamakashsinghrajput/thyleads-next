@@ -220,7 +220,7 @@ export default function CreditCalculator() {
                 <span className="grid h-8 w-8 place-items-center rounded-lg bg-ember-500/10 text-ember-600 dark:text-ember-400">
                   <Icon size={16} />
                 </span>
-                <h3 className="flex-1 text-[15px] font-semibold text-slate-900 dark:text-white">{g.title}</h3>
+                <h3 className="flex-1 text-[15px] font-[400] text-slate-900 dark:text-white">{g.title}</h3>
                 <span className="rounded-full bg-sand-100 px-2.5 py-1 text-[12px] font-semibold tabular-nums text-slate-700 dark:bg-white/[0.05] dark:text-slate-300">
                   {fmt(groupTotal(g.id))} credits
                 </span>

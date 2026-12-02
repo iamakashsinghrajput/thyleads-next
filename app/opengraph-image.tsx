@@ -13,9 +13,8 @@ import { ImageResponse } from 'next/og';
  * block (there are five) replaces the parent's wholesale and would otherwise
  * ship with no card at all.
  *
- * Harvin AI brand guidelines (12 Nov 2026): black canvas, warm-paper
- * Newsreader headline, one ember-light accent phrase in italic, Instrument Sans
- * for everything else, and the logo as a small signature bottom-left — never
+ * Black canvas, warm-paper Hanken Grotesk headline, one ember-light accent
+ * phrase, Hanken Grotesk for everything else, and the logo as a small signature bottom-left — never
  * the hero. The headline is the brand idea, from "Lines to reuse".
  */
 export const alt = 'Harvin AI — databases search the label. Harvin AI looks at the business.';
@@ -35,10 +34,9 @@ const EMBER_LIGHT = '#E56B2C';
 const font = (name: string) => readFile(join(process.cwd(), 'public/fonts/brand', name));
 
 export default async function OpengraphImage() {
-  const [newsreader, newsreaderItalic, instrument, logo] = await Promise.all([
-    font('newsreader-latin-500-normal.woff'),
-    font('newsreader-latin-400-italic.woff'),
-    font('instrument-sans-latin-400-normal.woff'),
+  const [hankenSemibold, hanken, logo] = await Promise.all([
+    font('hanken-grotesk-latin-600-normal.woff'),
+    font('hanken-grotesk-latin-400-normal.woff'),
     /* The on-black lockup the navbar and footer use: ember mark + warm-paper "Harvin AI". 704×120. */
     readFile(join(process.cwd(), 'public/harvin-logo-light.png')),
   ]);
@@ -63,7 +61,8 @@ export default async function OpengraphImage() {
           <div
             style={{
               display: 'flex',
-              fontFamily: 'Newsreader',
+              fontFamily: 'Hanken Grotesk',
+              fontWeight: 600,
               fontSize: 92,
               lineHeight: 1.02,
               letterSpacing: '-0.02em',
@@ -76,7 +75,8 @@ export default async function OpengraphImage() {
             style={{
               display: 'flex',
               marginTop: 14,
-              fontFamily: 'Newsreader Italic',
+              fontFamily: 'Hanken Grotesk',
+              fontWeight: 400,
               fontSize: 58,
               lineHeight: 1.1,
               color: EMBER_LIGHT,
@@ -88,7 +88,7 @@ export default async function OpengraphImage() {
             style={{
               marginTop: 30,
               maxWidth: 900,
-              fontFamily: 'Instrument Sans',
+              fontFamily: 'Hanken Grotesk',
               fontSize: 27,
               lineHeight: 1.5,
               color: PAPER_SOFT,
@@ -103,7 +103,7 @@ export default async function OpengraphImage() {
           <div style={{ display: 'flex', height: 1, backgroundColor: RULE, marginBottom: 26 }} />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <img src={logoSrc} width={211} height={36} alt="" />
-            <span style={{ fontFamily: 'Instrument Sans', fontSize: 24, color: STONE }}>harvin.ai</span>
+            <span style={{ fontFamily: 'Hanken Grotesk', fontSize: 24, color: STONE }}>harvin.ai</span>
           </div>
         </div>
       </div>
@@ -111,9 +111,8 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: 'Newsreader', data: newsreader, weight: 500, style: 'normal' },
-        { name: 'Newsreader Italic', data: newsreaderItalic, weight: 400, style: 'italic' },
-        { name: 'Instrument Sans', data: instrument, weight: 400, style: 'normal' },
+        { name: 'Hanken Grotesk', data: hankenSemibold, weight: 600, style: 'normal' },
+        { name: 'Hanken Grotesk', data: hanken, weight: 400, style: 'normal' },
       ],
     },
   );

@@ -10,7 +10,7 @@ export default function CtaStartFree() {
     <section id="final-cta" className="border-t border-rule bg-slate-950 px-6 py-[clamp(72px,9vw,128px)] text-white">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-end justify-between gap-x-16 gap-y-9 sm:px-2">
         <div className="min-w-0 flex-[1_1_520px]">
-          <h2 className="max-w-[17em] font-display text-[clamp(34px,4.2vw,58px)] font-medium leading-[1.06]">
+          <h2 className="max-w-[17em] font-display text-[clamp(34px,4.2vw,58px)] font-[300] leading-[1.06]">
             See the companies your database <em className="text-ember-400">misses</em>
           </h2>
           <p className="mt-[22px] max-w-[34em] text-[clamp(18px,1.5vw,20px)] leading-[1.5] text-slate-300">

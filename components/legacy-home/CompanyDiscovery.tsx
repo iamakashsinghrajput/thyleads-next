@@ -132,7 +132,7 @@ export default function CompanyDiscovery() {
             what they sell, who they serve, the tools they use and the problems they may have.
           </p>
 
-          <h3 className="mt-8 text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-500 short:mt-5 dark:text-slate-400">
+          <h3 className="mt-8 text-[13px] font-[400] uppercase tracking-[0.12em] text-slate-500 short:mt-5 dark:text-slate-400">
             Search by what matters to your business
           </h3>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">

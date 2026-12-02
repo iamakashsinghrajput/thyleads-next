@@ -546,7 +546,7 @@ function Example() {
         <div className="relative">
           <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-ember-500/20 blur-[90px]" />
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ember-400">Illustrative example</p>
-          <h2 className="mt-3 max-w-[860px] font-display text-[clamp(30px,3.3vw,44px)] font-medium leading-[1.08] tracking-[-0.015em] text-white">
+          <h2 className="mt-3 max-w-[860px] font-display text-[clamp(30px,3.3vw,44px)] font-[300] leading-[1.08] tracking-[-0.015em] text-white">
             A quiet account can become <span className="text-ember-400">the right account overnight.</span>
           </h2>
           <div style={{ opacity: seam }} role="img" aria-label="Last month Etsy fit well but had no signals; this week three signals arrive; Harvin moves it to Work now with a verified Head of Payments.">

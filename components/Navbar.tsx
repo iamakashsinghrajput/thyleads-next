@@ -1,5 +1,4 @@
 import LegacyNavbar from '@/components/legacy-home/Navbar';
-import { legacyFontVars } from '@/components/legacy-home/fonts';
 import '@/components/legacy-home/legacy-home.css';
 
 /**
@@ -19,7 +18,7 @@ import '@/components/legacy-home/legacy-home.css';
  */
 export default function Navbar({ alwaysDark = false }: { alwaysDark?: boolean; startFree?: boolean } = {}) {
   return (
-    <div className={`legacy-home ${legacyFontVars}`}>
+    <div className="legacy-home">
       <LegacyNavbar darkTop={alwaysDark} />
     </div>
   );

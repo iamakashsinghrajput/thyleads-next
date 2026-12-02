@@ -73,12 +73,19 @@ const config: Config = {
           950: '#0D0D0C',
         },
       },
+      // Every weight sits 50 below Tailwind's default (Hanken Grotesk is a
+      // variable font, so in-between weights render). h2–h4 use fixed
+      // font-[N] weights and are not affected.
+      fontWeight: {
+        thin: '50', extralight: '150', light: '250', normal: '350',
+        medium: '450', semibold: '550', bold: '650', extrabold: '750', black: '850',
+      },
       fontFamily: {
         sans:      ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        mono:      ['var(--font-mono)', 'monospace'],
-        bricolage: ['var(--font-bricolage)', 'system-ui', 'sans-serif'],
-        // Newsreader, loaded once in app/layout.tsx; same family the rest of the site uses.
-        display:   ['var(--font-display)', 'Georgia', 'serif'],
+        mono:      ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        bricolage: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        // All keys → Hanken Grotesk (loaded once in app/layout.tsx).
+        display:   ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         btn:   '8px',

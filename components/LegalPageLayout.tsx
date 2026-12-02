@@ -80,7 +80,7 @@ export default function LegalPageLayout({
 export function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-slate-200 dark:border-rule pt-8">
-      <h2 className="font-display font-medium text-[clamp(28px,3vw,36px)] leading-[1.1] text-slate-900 dark:text-white mb-5">{title}</h2>
+      <h2 className="font-display font-[300] text-[clamp(28px,3vw,36px)] leading-[1.1] text-slate-900 dark:text-white mb-5">{title}</h2>
       <div className="text-[17px] text-slate-600 dark:text-slate-300 leading-[1.6] space-y-4">
         {children}
       </div>
@@ -91,7 +91,7 @@ export function LegalSection({ title, children }: { title: string; children: Rea
 export function LegalSubsection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="pt-2">
-      <h3 className="font-display font-medium text-[22px] leading-[1.2] text-slate-900 dark:text-white mb-2">{title}</h3>
+      <h3 className="font-display font-[300] text-[22px] leading-[1.2] text-slate-900 dark:text-white mb-2">{title}</h3>
       <div className="space-y-2">{children}</div>
     </div>
   );
@@ -161,7 +161,7 @@ export function LegalContact() {
   const chip = 'w-5 flex items-center justify-center flex-shrink-0 text-slate-500 dark:text-slate-400';
   return (
     <section className="border-t border-slate-200 dark:border-rule pt-8">
-      <h2 className="font-display font-medium text-[clamp(28px,3vw,36px)] leading-[1.1] text-slate-900 dark:text-white mb-5">Contact</h2>
+      <h2 className="font-display font-[300] text-[clamp(28px,3vw,36px)] leading-[1.1] text-slate-900 dark:text-white mb-5">Contact</h2>
       <div className="text-[17px] text-slate-600 dark:text-slate-300 leading-[1.6]">
         <p className="font-semibold text-slate-900 dark:text-white">Thyleads Private Limited, operating Harvin AI</p>
         <div className="mt-4 space-y-2">
