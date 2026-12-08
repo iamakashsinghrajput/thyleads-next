@@ -110,7 +110,7 @@ export default function ContactPage() {
       <section className="relative isolate overflow-hidden border-b border-slate-200 px-4 pb-16 pt-36 dark:border-white/[0.06] sm:px-6 lg:px-8 lg:pb-20 lg:pt-40">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.07),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.16),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.10),transparent_50%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.07),transparent_45%),radial-gradient(circle_at_78%_55%,rgb(var(--ember-500)/0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.16),transparent_45%),radial-gradient(circle_at_78%_55%,rgb(var(--ember-500)/0.10),transparent_50%)]"
         />
         <div className="relative mx-auto max-w-[1180px]">
           <div className="max-w-[720px]">

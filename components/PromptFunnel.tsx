@@ -96,14 +96,14 @@ function Fan({ h, dir }: { h: number; dir: 'out' | 'in' }) {
           <path
             key={x}
             d={`M ${x1} ${top} C ${x1} ${top + span * 0.55}, ${x2} ${top + span * 0.45}, ${x2} ${bot}`}
-            stroke="#C94C1E"
+            stroke="rgb(var(--ember-500))"
             strokeOpacity={0.42 - edge * 0.22}
             strokeWidth="1"
           />
         );
       })}
       {/* the single point the fan gathers at */}
-      <circle cx={cx} cy={dir === 'out' ? top : bot} r="2.6" fill="#C94C1E" />
+      <circle cx={cx} cy={dir === 'out' ? top : bot} r="2.6" fill="rgb(var(--ember-500))" />
     </svg>
   );
 }
@@ -150,7 +150,7 @@ export default function PromptFunnel({ className = '' }: { className?: string })
           <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg border border-slate-200 text-slate-400 dark:border-white/10 dark:text-slate-500">
             <Mic size={14} strokeWidth={2} />
           </span>
-          <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-ember-500 text-white">
+          <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
             <ArrowUp size={15} strokeWidth={2.6} />
           </span>
         </div>
@@ -173,7 +173,7 @@ export default function PromptFunnel({ className = '' }: { className?: string })
         <span
           aria-hidden="true"
           className="pf-scan pointer-events-none absolute inset-y-0 left-0 w-[15%]
-                     bg-[linear-gradient(90deg,transparent,rgba(201,76,30,0.16)_45%,rgba(242,132,28,0.30)_50%,rgba(201,76,30,0.16)_55%,transparent)]"
+                     bg-[linear-gradient(90deg,transparent,rgb(var(--ember-500)/0.16)_45%,rgba(242,132,28,0.30)_50%,rgb(var(--ember-500)/0.16)_55%,transparent)]"
           style={{ animation: 'pfScan 3.8s linear infinite' }}
         />
       </div>

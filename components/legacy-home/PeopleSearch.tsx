@@ -428,8 +428,8 @@ function Film({ clock }: { clock: number }) {
             top: ring.y - PILL.h / 2 - 7,
             width: PILL.w + 14,
             height: PILL.h + 14,
-            border: '2px solid rgb(201 76 30 / 0.9)',
-            boxShadow: '0 0 0 6px rgb(201 76 30 / 0.12), 0 0 24px rgb(201 76 30 / 0.25)',
+            border: '2px solid rgb(var(--ember-500) / 0.9)',
+            boxShadow: '0 0 0 6px rgb(var(--ember-500) / 0.12), 0 0 24px rgb(var(--ember-500) / 0.25)',
             opacity: ring.o,
           }}
           aria-hidden="true"
@@ -586,7 +586,7 @@ function Person({
         </span>
       </span>
       {matched && n.rank && (
-        <span className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-ember-500 text-[10.5px] font-bold text-white shadow">
+        <span className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-slate-950 dark:bg-white text-[10.5px] font-bold text-pure dark:text-slate-950 shadow">
           {n.rank}
         </span>
       )}
@@ -630,7 +630,7 @@ function Shortlist({ clock, appear }: { clock: number; appear: number }) {
               className="flex items-center gap-3 border-b px-4 py-3 last:border-b-0"
               style={{ borderColor: 'rgb(var(--ink)/0.06)', opacity: e, transform: `translateX(${(1 - e) * -16}px)` }}
             >
-              <span className="grid h-6 w-6 flex-shrink-0 place-items-center rounded-full bg-ember-500 text-[11px] font-bold text-white">
+              <span className="grid h-6 w-6 flex-shrink-0 place-items-center rounded-full bg-slate-950 dark:bg-white text-[11px] font-bold text-pure dark:text-slate-950">
                 {i + 1}
               </span>
               <span

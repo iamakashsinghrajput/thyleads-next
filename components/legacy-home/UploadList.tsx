@@ -185,7 +185,7 @@ export default function UploadList() {
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a
               href={PORTAL}
-              className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-ember-500 dark:bg-white dark:text-slate-900 dark:hover:bg-ember-500 dark:hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-white"
             >
               Upload your list
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
@@ -334,7 +334,7 @@ function Demo({ clock, reduced }: { clock: number; reduced: boolean }) {
               style={{
                 top: rowY(0) + ((clock - phaseAt(phase) - 250) / ROW_STEP) * ROW_H,
                 opacity: clamp((clock - phaseAt(phase) - 150) / 150) * (1 - clamp((clock - phaseAt(phase) - 250 - ROWS.length * ROW_STEP) / 200)),
-                background: 'linear-gradient(90deg, transparent, rgb(201 76 30 / 0.7), transparent)',
+                background: 'linear-gradient(90deg, transparent, rgb(var(--ember-500) / 0.7), transparent)',
               }}
               aria-hidden="true"
             />
@@ -351,11 +351,11 @@ function Demo({ clock, reduced }: { clock: number; reduced: boolean }) {
               <div
                 key={o.name}
                 className="flex flex-col items-center justify-center"
-                style={{ borderLeft: k ? '1px solid rgb(var(--ink)/0.06)' : 'none', background: hover ? 'rgb(201 76 30 / 0.07)' : 'transparent', transition: 'background 250ms' }}
+                style={{ borderLeft: k ? '1px solid rgb(var(--ink)/0.06)' : 'none', background: hover ? 'rgb(var(--ember-500) / 0.07)' : 'transparent', transition: 'background 250ms' }}
               >
                 <span
                   className="text-[17px] font-semibold leading-none tabular-nums"
-                  style={{ color: last ? 'rgb(201 76 30)' : 'rgb(var(--ink))', opacity: 0.15 + 0.85 * e, transform: `translateY(${(1 - e) * 4}px)` }}
+                  style={{ color: last ? 'rgb(var(--ember-500))' : 'rgb(var(--ink))', opacity: 0.15 + 0.85 * e, transform: `translateY(${(1 - e) * 4}px)` }}
                 >
                   {e > 0.01 ? o.value : '—'}
                 </span>
@@ -457,7 +457,7 @@ function TableRow({ r, i, clock }: { r: Row; i: number; clock: number }) {
         opacity: visible,
         transform: `translateY(${(1 - visible) * (r.isNew ? 14 : 6)}px)`,
         borderColor: 'rgb(var(--ink)/0.06)',
-        background: r.isNew ? 'rgb(201 76 30 / 0.05)' : 'transparent',
+        background: r.isNew ? 'rgb(var(--ember-500) / 0.05)' : 'transparent',
       }}
     >
       {/* Company */}
@@ -471,11 +471,11 @@ function TableRow({ r, i, clock }: { r: Row; i: number; clock: number }) {
         )}
         <span
           className={`min-w-0 truncate text-[12.5px] ${cleaned ? 'font-semibold' : 'font-mono text-[11.5px]'}`}
-          style={{ color: cleaned ? 'rgb(var(--ink))' : 'rgb(var(--ink)/0.55)', textShadow: flash(0) ? `0 0 ${8 * flash(0)}px rgb(201 76 30 / 0.6)` : 'none' }}
+          style={{ color: cleaned ? 'rgb(var(--ink))' : 'rgb(var(--ink)/0.55)', textShadow: flash(0) ? `0 0 ${8 * flash(0)}px rgb(var(--ember-500) / 0.6)` : 'none' }}
         >
           {cleaned ? r.name : r.messy}
         </span>
-        {r.isNew && <span className="flex-shrink-0 rounded-full bg-ember-500 px-1.5 py-px text-[9.5px] font-bold text-white">New</span>}
+        {r.isNew && <span className="flex-shrink-0 rounded-full bg-slate-950 dark:bg-white px-1.5 py-px text-[9.5px] font-bold text-pure dark:text-slate-950">New</span>}
       </span>
       {/* Revenue */}
       <Fill x={COL.revenue} w={COL.fit - COL.revenue - 8} on={filled(1)} glow={flash(1)}>
@@ -506,7 +506,7 @@ function Fill({ x, w, on, glow, children }: { x: number; w: number; on: boolean;
     <span className="absolute flex items-center" style={{ left: x - 4, top: 0, height: ROW_H, width: w }}>
       <span
         className="flex h-7 w-full items-center rounded-md px-1"
-        style={{ boxShadow: glow > 0 ? `0 0 0 ${3 * glow}px rgb(201 76 30 / ${0.22 * glow})` : 'none', background: glow > 0 ? `rgb(201 76 30 / ${0.06 * glow})` : 'transparent' }}
+        style={{ boxShadow: glow > 0 ? `0 0 0 ${3 * glow}px rgb(var(--ember-500) / ${0.22 * glow})` : 'none', background: glow > 0 ? `rgb(var(--ember-500) / ${0.06 * glow})` : 'transparent' }}
       >
         {on ? children : <span className="h-2 w-12 rounded-full" style={{ background: 'rgb(var(--ink)/0.07)' }} />}
       </span>

@@ -226,7 +226,7 @@ export default function ChatBot() {
                 disabled={!input.trim() || loading}
                 aria-label="Send"
                 className={`rounded-btn p-1.5 transition-colors ${
-                  input.trim() && !loading ? 'bg-ember-500 text-pure hover:bg-ember-400' : 'text-slate-300 dark:text-slate-500'
+                  input.trim() && !loading ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200' : 'text-slate-300 dark:text-slate-500'
                 }`}
               >
                 <Send size={14} />

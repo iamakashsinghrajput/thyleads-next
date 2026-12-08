@@ -140,9 +140,9 @@ export default function CTA() {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
                 href={startFreeHref()}
-                className="group inline-flex items-center gap-2 rounded-xl bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white
-                           shadow-[0_2px_8px_rgba(201,76,30,0.3)] transition-all duration-200
-                           hover:bg-ember-400 hover:shadow-[0_4px_16px_rgba(201,76,30,0.45)]
+                className="group inline-flex items-center gap-2 rounded-xl bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
+                           shadow-[0_2px_8px_rgba(13,13,12,0.3)] transition-all duration-200
+                           hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_16px_rgba(13,13,12,0.45)]
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
               >
                 Start free
@@ -172,7 +172,7 @@ export default function CTA() {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(201,76,30,0.10),transparent_55%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgb(var(--ember-500)/0.10),transparent_55%)]"
             />
             {/* Layered: a dimmed card behind for depth, the preview, then the
                 database's empty result overlapping its lower-left. */}

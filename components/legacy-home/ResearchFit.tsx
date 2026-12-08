@@ -518,7 +518,7 @@ function RecordCard({ clock, status, doneCount, verdict }: { clock: number; stat
               background: done ? 'var(--panel)' : 'transparent',
               boxShadow:
                 pulse > 0
-                  ? `0 0 0 ${5 * pulse}px rgb(201 76 30 / ${0.2 * pulse})`
+                  ? `0 0 0 ${5 * pulse}px rgb(var(--ember-500) / ${0.2 * pulse})`
                   : provingLit
                     ? '0 0 0 3px rgb(var(--ink) / 0.07)'
                     : 'none',

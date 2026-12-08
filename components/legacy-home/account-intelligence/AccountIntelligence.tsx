@@ -207,7 +207,7 @@ function Watchlist({ t }: { t: number }) {
               <FitRing value={a.fit} run={drop > 0.5} size={34} numberClass="text-[10.5px]" />
               <span className="w-[92px] text-right">
                 {a.work ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-ember-500 px-2.5 py-1 text-[11px] font-semibold text-white" style={{ opacity: e }}>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-950 dark:bg-white px-2.5 py-1 text-[11px] font-semibold text-pure dark:text-slate-950" style={{ opacity: e }}>
                     <Zap size={11} /> Work now
                   </span>
                 ) : a.fit >= 60 ? (
@@ -248,7 +248,7 @@ function Hero() {
     <section className="relative isolate overflow-hidden border-b border-slate-200 bg-sand-100 text-slate-900 dark:border-white/[0.06] dark:bg-[#040404] dark:text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.07),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.16),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.10),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.07),transparent_45%),radial-gradient(circle_at_78%_55%,rgb(var(--ember-500)/0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.16),transparent_45%),radial-gradient(circle_at_78%_55%,rgb(var(--ember-500)/0.10),transparent_50%)]"
       />
       <div className="relative z-10 mx-auto max-w-[1340px] px-6 pt-36 lg:pt-40">
         <div className="grid grid-cols-1 items-center gap-12 pb-14 lg:grid-cols-[1fr_1fr] lg:gap-12 lg:pb-20">
@@ -266,7 +266,7 @@ function Hero() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-full bg-ember-500 px-6 py-3.5 text-[14.5px] font-semibold text-white shadow-[0_4px_14px_rgba(201,76,30,0.45)] transition-colors hover:bg-ember-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2"
+                className="group inline-flex items-center gap-2 rounded-full bg-slate-950 dark:bg-white px-6 py-3.5 text-[14.5px] font-semibold text-pure dark:text-slate-950 shadow-[0_4px_14px_rgba(13,13,12,0.45)] transition-colors hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2"
               >
                 See Harvin on your accounts
                 <ArrowRight size={16} strokeWidth={2.4} className="transition-transform group-hover:translate-x-0.5" />
@@ -393,7 +393,7 @@ function FitBoard({ t }: { t: number }) {
                 {t < FS_SIG + 200 ? (
                   <span className="text-[11px] text-slate-300 dark:text-white/20">…</span>
                 ) : r.pr === 0 ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-ember-500 px-2 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-950 dark:bg-white px-2 py-0.5 text-[11px] font-semibold text-pure dark:text-slate-950">
                     <Zap size={10} /> Work now
                   </span>
                 ) : r.pr === 1 ? (
@@ -519,7 +519,7 @@ function ExampleFilm({ t }: { t: number }) {
         </div>
 
         <div
-          className={`flex flex-col items-start rounded-2xl border p-6 transition-all duration-500 ${stage === 2 ? 'border-ember-500 bg-[#1A120D] shadow-[0_20px_60px_rgba(201,76,30,0.25)]' : 'border-white/[0.08] bg-white/[0.02] opacity-55'}`}
+          className={`flex flex-col items-start rounded-2xl border p-6 transition-all duration-500 ${stage === 2 ? 'border-ember-500 bg-[#1A120D] shadow-[0_20px_60px_rgb(var(--ember-500)/0.25)]' : 'border-white/[0.08] bg-white/[0.02] opacity-55'}`}
         >
           <p className="text-[13px] text-white/50">Priority</p>
           <div className="relative my-4 grid place-items-center">
@@ -1026,7 +1026,7 @@ function Faq() {
                   >
                     <span className={`w-6 flex-shrink-0 font-mono text-[12px] font-semibold tabular-nums ${isOpen ? 'text-ember-500' : 'text-slate-400 dark:text-slate-500'}`}>{String(i + 1).padStart(2, '0')}</span>
                     <span className="flex-1 text-[15px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-white">{item.q}</span>
-                    <span className={`grid h-7 w-7 flex-shrink-0 place-items-center rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 bg-ember-500 text-white' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400'}`}>
+                    <span className={`grid h-7 w-7 flex-shrink-0 place-items-center rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400'}`}>
                       <Plus size={14} strokeWidth={2.5} />
                     </span>
                   </button>
@@ -1111,7 +1111,7 @@ function Cta() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-xl bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_2px_8px_rgba(201,76,30,0.3)] transition-all duration-200 hover:bg-ember-400 hover:shadow-[0_4px_16px_rgba(201,76,30,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
+                className="group inline-flex items-center gap-2 rounded-xl bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950 shadow-[0_2px_8px_rgba(13,13,12,0.3)] transition-all duration-200 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_16px_rgba(13,13,12,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
               >
                 See Harvin on your accounts
                 <ArrowRight size={16} strokeWidth={2.4} className="transition-transform group-hover:translate-x-0.5" />
@@ -1119,7 +1119,7 @@ function Cta() {
             </div>
           </div>
           <div ref={ref} className="relative flex items-center overflow-hidden border-t border-slate-200 bg-sand-200/60 p-6 dark:border-white/[0.08] dark:bg-white/[0.02] sm:p-8 lg:border-l lg:border-t-0 lg:p-10">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(201,76,30,0.10),transparent_55%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgb(var(--ember-500)/0.10),transparent_55%)]" />
             <div className="relative w-full" style={{ opacity: seam }}>
               <ListCard t={clock} />
             </div>

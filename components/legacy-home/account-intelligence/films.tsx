@@ -561,7 +561,7 @@ function SceneWatch({ t }: { t: number }) {
             className="absolute left-1/2 top-1/2 h-[200%] w-[200%]"
             style={{
               transform: `translate(-50%,-50%) rotate(${sweep}deg)`,
-              background: 'conic-gradient(from 0deg, transparent 0deg, transparent 300deg, rgba(229,107,44,0.16) 355deg, rgba(229,107,44,0.32) 360deg)',
+              background: 'conic-gradient(from 0deg, transparent 0deg, transparent 300deg, rgb(var(--ember-400)/0.16) 355deg, rgb(var(--ember-400)/0.32) 360deg)',
             }}
           />
         </div>
@@ -581,7 +581,7 @@ function SceneWatch({ t }: { t: number }) {
                 <CompanyLogo name={n} className="h-8 w-8 rounded-lg" />
               </span>
               {ping && pd >= 0 && (
-                <span className="ai-pop absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-ember-500 px-1.5 py-[1px] text-[9.5px] font-semibold text-white">{ping.label}</span>
+                <span className="ai-pop absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-slate-950 dark:bg-white px-1.5 py-[1px] text-[9.5px] font-semibold text-pure dark:text-slate-950">{ping.label}</span>
               )}
             </div>
           );
@@ -673,7 +673,7 @@ function ScenePrioritize({ t }: { t: number }) {
                 <FitRing value={r.fit} run={scan} size={34} numberClass="text-[10.5px]" />
                 <span className="w-[78px] text-right">
                   {work ? (
-                    <span className="ai-pop inline-flex items-center gap-1 rounded-full bg-ember-500 px-2 py-0.5 text-[10.5px] font-semibold text-white">
+                    <span className="ai-pop inline-flex items-center gap-1 rounded-full bg-slate-950 dark:bg-white px-2 py-0.5 text-[10.5px] font-semibold text-pure dark:text-slate-950">
                       <Zap size={10} /> Work now
                     </span>
                   ) : t >= PR_SORT ? (
@@ -846,7 +846,7 @@ function TypeVisual({ k, t }: { k: number; t: number }) {
           <span className="ml-auto text-[10px]">{swap > 0.5 ? 'Left' : 'Current'}</span>
         </div>
         <div className={`${row} border-ember-500/40 bg-ember-500/[0.06] font-semibold text-[rgb(var(--ink))]`} style={{ opacity: swap, transform: `translateY(${(1 - swap) * 8}px)` }}>
-          <Users size={12} className="text-ember-500" /> VP Finance <span className="ml-auto rounded bg-ember-500 px-1.5 text-[9.5px] font-semibold text-white">Joined</span>
+          <Users size={12} className="text-ember-500" /> VP Finance <span className="ml-auto rounded bg-slate-950 dark:bg-white px-1.5 text-[9.5px] font-semibold text-pure dark:text-slate-950">Joined</span>
         </div>
       </div>
     );
@@ -931,7 +931,7 @@ function SignalCard({ k, t, live }: { k: number; t: number; live: boolean }) {
   return (
     <Panel className="w-full">
       <div className="flex items-center gap-2.5 border-b border-[rgb(var(--ink)/0.07)] px-4 py-3">
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-ember-500 text-white">
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
           <TI size={15} />
         </span>
         <span className="min-w-0 flex-1">
@@ -1021,7 +1021,7 @@ export function SignalTypesFilm() {
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className={`grid h-7 w-7 flex-shrink-0 place-items-center rounded-lg transition-colors ${active ? 'bg-ember-500 text-white' : 'bg-white text-slate-500 dark:bg-white/[0.05] dark:text-slate-400'}`}>
+                    <span className={`grid h-7 w-7 flex-shrink-0 place-items-center rounded-lg transition-colors ${active ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-white text-slate-500 dark:bg-white/[0.05] dark:text-slate-400'}`}>
                       <TI size={13} />
                     </span>
                     <span className={`text-[13px] font-semibold transition-colors ${active ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-white/50'}`}>{ty.type}</span>

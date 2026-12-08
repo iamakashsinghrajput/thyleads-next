@@ -288,7 +288,7 @@ export default function ScanResultPage() {
             </svg>
             Back
           </button>
-          <button onClick={() => router.push('/')} className="text-[13px] font-medium text-[#C94C1E] hover:underline">
+          <button onClick={() => router.push('/')} className="text-[13px] font-medium text-[rgb(var(--ember-500))] hover:underline">
             Scan another
           </button>
         </div>
@@ -300,7 +300,7 @@ export default function ScanResultPage() {
           <div className="flex flex-col items-center justify-center py-24">
             <div className="relative w-14 h-14 mb-5">
               <div className="absolute inset-0 rounded-full border-[3px] border-slate-200 dark:border-white/[0.08]" />
-              <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#C94C1E] animate-spin" />
+              <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[rgb(var(--ember-500))] animate-spin" />
             </div>
             <h2 className="font-display font-[300] text-[18px] mb-1">Scanning {domain}</h2>
             <p className="text-[13px] text-slate-500 dark:text-slate-400">Detecting technologies and company info&hellip;</p>
@@ -318,7 +318,7 @@ export default function ScanResultPage() {
             <h2 className="font-display font-[300] text-[18px] mb-1">Scan failed</h2>
             <p className="text-[14px] text-slate-500 dark:text-slate-400 mb-5 max-w-md text-center">{error}</p>
             <div className="flex gap-3">
-              <button onClick={() => window.location.reload()} className="px-5 py-2.5 rounded-lg text-[14px] font-semibold text-white bg-[#C94C1E] hover:bg-[#b5431a] transition-all">Retry</button>
+              <button onClick={() => window.location.reload()} className="px-5 py-2.5 rounded-lg text-[14px] font-semibold text-white bg-[rgb(var(--ember-500))] hover:bg-[#b5431a] transition-all">Retry</button>
               <button onClick={() => router.push('/')} className="px-5 py-2.5 rounded-lg text-[14px] font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.1] hover:bg-slate-100 dark:hover:bg-white/[0.05] transition-all">Go back</button>
             </div>
           </div>
@@ -331,7 +331,7 @@ export default function ScanResultPage() {
             <div className="flex flex-col items-center py-12">
               <div className="relative w-10 h-10 mb-3">
                 <div className="absolute inset-0 rounded-full border-[3px] border-slate-200 dark:border-white/[0.08]" />
-                <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#C94C1E] animate-spin" />
+                <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[rgb(var(--ember-500))] animate-spin" />
               </div>
               <p className="text-[13px] text-slate-500 dark:text-slate-400">Scanning tech stack&hellip;</p>
             </div>
@@ -357,7 +357,7 @@ export default function ScanResultPage() {
                       {result.message || 'We couldn\'t scan this site from our servers. Use the Harvin AI Chrome extension to scan from your real browser.'}
                     </p>
                     <a href="https://chromewebstore.google.com" target="_blank" rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[14px] font-semibold text-white bg-[#C94C1E] hover:bg-[#b5431a] transition-all">
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[14px] font-semibold text-white bg-[rgb(var(--ember-500))] hover:bg-[#b5431a] transition-all">
                       Get Chrome Extension
                     </a>
                   </div>
@@ -374,7 +374,7 @@ export default function ScanResultPage() {
                       onClick={() => setActiveFilter(null)}
                       className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium transition-all ${
                         !activeFilter
-                          ? 'bg-[#C94C1E] text-white shadow-sm'
+                          ? 'bg-[rgb(var(--ember-500))] text-white shadow-sm'
                           : 'bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:bg-white/[0.08]'
                       }`}
                     >
@@ -389,7 +389,7 @@ export default function ScanResultPage() {
                         onClick={() => setActiveFilter(activeFilter === cat ? null : cat)}
                         className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium transition-all ${
                           activeFilter === cat
-                            ? 'bg-[#C94C1E] text-white shadow-sm'
+                            ? 'bg-[rgb(var(--ember-500))] text-white shadow-sm'
                             : 'bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:bg-white/[0.08]'
                         }`}
                       >
@@ -461,7 +461,7 @@ export default function ScanResultPage() {
           </div>
           {dedupedTechs.length > 0 && (
             <div className="ml-auto hidden sm:block text-right">
-              <p className="text-[28px] font-bold text-[#C94C1E] leading-none">{dedupedTechs.length}</p>
+              <p className="text-[28px] font-bold text-[rgb(var(--ember-500))] leading-none">{dedupedTechs.length}</p>
               <p className="text-[12px] text-slate-500 dark:text-slate-400">technologies</p>
             </div>
           )}

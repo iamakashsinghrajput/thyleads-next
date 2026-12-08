@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Accent palette — oxblood (Tailwind `ember-*`). Values are RGB channels so
+   Tailwind opacity modifiers work; change the accent here and in the two
+   hard-coded spots (app/opengraph-image.tsx, app/api/notify/route.ts). */
+:root {
+  --ember-50: 250 239 241;
+  --ember-100: 242 214 218;
+  --ember-200: 231 178 185;
+  --ember-300: 217 138 149;
+  --ember-400: 182 84 99;
+  --ember-500: 139 46 58;
+  --ember-600: 112 35 46;
+  --ember-700: 86 28 36;
+  --ember-800: 61 21 26;
+  --ember-900: 38 13 17;
+}
+
 @layer base {
   body {
     @apply bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-sans antialiased;
@@ -73,9 +89,9 @@
   background: conic-gradient(
     from var(--border-angle),
     transparent 40%,
-    #C94C1E 50%,
-    #f59e0b 55%,
-    #C94C1E 60%,
+    rgb(var(--ember-500)) 50%,
+    rgb(var(--ember-300)) 55%,
+    rgb(var(--ember-500)) 60%,
     transparent 70%
   );
   -webkit-mask: none;

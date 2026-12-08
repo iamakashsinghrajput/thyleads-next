@@ -23,6 +23,7 @@ import {
     ChevronRight,
     type LucideIcon,
 } from 'lucide-react';
+import HarvinLogo from '@/components/HarvinLogo';
 
 /* ═══════════════════════════════════════════════════════════════════════════════
    TAB DATA
@@ -96,8 +97,8 @@ function Skeleton() {
     return (
         <div aria-hidden="true" className="absolute inset-0">
             {/* colour wash — strong ember glow top-left, softer warm glow bottom-right */}
-            <div className="absolute inset-0 bg-[radial-gradient(70%_90%_at_0%_0%,rgba(201,76,30,0.45)_0%,rgba(201,76,30,0.12)_45%,transparent_75%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(60%_80%_at_100%_100%,rgba(244,142,86,0.18)_0%,transparent_70%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(70%_90%_at_0%_0%,rgb(var(--ember-500)/0.45)_0%,rgb(var(--ember-500)/0.12)_45%,transparent_75%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(60%_80%_at_100%_100%,rgb(var(--ember-300)/0.18)_0%,transparent_70%)]" />
 
             <div className="absolute inset-0 motion-safe:animate-pulse">
                 {/* top bar — sits in the top margin */}
@@ -289,8 +290,8 @@ function CrmMock() {
                     <SyncTrack label="Calls · meetings · dispositions · outcomes" reverse />
                 </div>
 
-                <div className="rounded-card border border-ember-500/30 bg-white p-3.5 shadow-[0_0_0_4px_rgba(201,76,30,0.06),0_4px_32px_rgba(0,0,0,0.06)]">
-                    <img src="/harvin-logo.png" alt="" className="h-[18px] w-auto" />
+                <div className="rounded-card border border-ember-500/30 bg-white p-3.5 shadow-[0_0_0_4px_rgb(var(--ember-500)/0.06),0_4px_32px_rgba(0,0,0,0.06)]">
+                    <HarvinLogo alt="" className="h-[18px]" />
                     <p className="mt-1 text-[9.5px] text-slate-400">SDR workspace</p>
                     <div className="mt-3 flex items-center gap-1.5 border-t border-slate-100 pt-2.5 text-[10px] text-slate-500">
                         <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-white">
@@ -670,7 +671,7 @@ function EmailMock() {
                             <TypedText text={t.reply} />
                         </p>
                         <div className="mt-1.5 flex justify-end">
-                            <span className="rounded-[6px] bg-ember-500 px-3 py-1 text-[10px] font-semibold text-white">Send</span>
+                            <span className="rounded-[6px] bg-slate-950 dark:bg-white px-3 py-1 text-[10px] font-semibold text-pure dark:text-slate-950">Send</span>
                         </div>
                     </div>
                 </div>
@@ -768,7 +769,7 @@ function CalendarMock() {
                                     className={[
                                         'absolute overflow-hidden rounded-[5px] border-l-2 px-1.5 py-1',
                                         isNew
-                                            ? 'border-ember-500 bg-ember-500 text-white shadow-[0_4px_14px_rgba(201,76,30,0.4)] opacity-0 animate-fade-up motion-reduce:opacity-100 motion-reduce:animate-none'
+                                            ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950 shadow-[0_4px_14px_rgba(13,13,12,0.4)] opacity-0 animate-fade-up motion-reduce:opacity-100 motion-reduce:animate-none'
                                             : 'sdr' in m && m.sdr
                                               ? 'border-ember-500 bg-ember-50 text-slate-900'
                                               : 'border-slate-400 bg-slate-100 text-slate-900',
@@ -1118,7 +1119,7 @@ export default function FeatureSection() {
                                         // desktop rail item
                                         'lg:-ml-px lg:rounded-none lg:border-0 lg:border-l-2 lg:px-5 lg:py-4',
                                         isActive
-                                            ? 'border-ember-500 bg-ember-500 text-white lg:bg-transparent'
+                                            ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950 lg:bg-transparent'
                                             : 'border-white/[0.12] text-slate-400 hover:text-white lg:border-transparent',
                                     ].join(' ')}
                                 >

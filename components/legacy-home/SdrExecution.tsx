@@ -75,7 +75,7 @@ function ChannelScreen({ title, pill, groups, rows, chips }: {
                       <p key={it.label} className="flex items-center gap-2.5">
                         <span
                           className={`grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-[5px] ${
-                            it.on ? 'bg-ember-500 text-white' : 'ring-1 ring-slate-300 dark:ring-white/20'
+                            it.on ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'ring-1 ring-slate-300 dark:ring-white/20'
                           }`}
                         >
                           {it.on && <Check size={12} strokeWidth={3.2} />}
@@ -123,7 +123,7 @@ function ChannelScreen({ title, pill, groups, rows, chips }: {
             key={c.label}
             className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold shadow-[0_10px_28px_rgba(15,23,42,0.16)] ${
               c.solid
-                ? 'bg-ember-500 text-white'
+                ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
                 : 'border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-[#16130F] dark:text-slate-200'
             }`}
           >

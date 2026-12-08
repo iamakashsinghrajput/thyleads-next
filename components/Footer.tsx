@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Sparkles } from 'lucide-react';
 import { portalUrl } from '@/lib/portal';
 import { openCookieSettings } from '@/components/CookieConsent';
+import HarvinLogo from '@/components/HarvinLogo';
 
 /* ── Nav data ─────────────────────────────────────────────────────────────
    Every href below resolves to a real route in /app. The previous footer
@@ -139,7 +140,7 @@ export default function Footer() {
           <div className="col-span-2 flex flex-col gap-6 sm:col-span-3 lg:col-span-1 lg:pr-10">
             {/* Same lockup as the navbar ("Harvin AI"), light ink on the dark footer. */}
             <Link href="/" aria-label="Harvin AI home" className="flex w-fit items-center transition-opacity hover:opacity-90">
-              <img src="/harvin-logo-light.png" alt="Harvin AI" loading="lazy" className="h-[30px] w-auto" />
+              <HarvinLogo tone="light" className="h-[30px]" />
             </Link>
 
             <p className="max-w-[340px] text-[15px] leading-[1.7] text-slate-300">
@@ -150,7 +151,7 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={portalUrl()}
-                className="inline-flex h-10 items-center rounded-lg bg-ember-500 px-4 text-[14px] font-medium text-white transition-colors hover:bg-ember-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="inline-flex h-10 items-center rounded-lg bg-slate-950 dark:bg-white px-4 text-[14px] font-medium text-pure dark:text-slate-950 transition-colors hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               >
                 Sign up for free
               </a>

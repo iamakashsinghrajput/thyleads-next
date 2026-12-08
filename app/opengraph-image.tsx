@@ -28,7 +28,7 @@ const PAPER = '#F7F3EB';
 const PAPER_SOFT = '#CFC8BA';
 const STONE = '#A8A294';
 const RULE = '#2E2B27';
-const EMBER_LIGHT = '#E56B2C';
+const EMBER_LIGHT = '#D98A95'; // oxblood 300 — accent on black
 
 /* Static instances of the brand faces (Satori can't read woff2 or variable fonts). */
 const font = (name: string) => readFile(join(process.cwd(), 'public/fonts/brand', name));
@@ -37,8 +37,8 @@ export default async function OpengraphImage() {
   const [hankenSemibold, hanken, logo] = await Promise.all([
     font('hanken-grotesk-latin-600-normal.woff'),
     font('hanken-grotesk-latin-400-normal.woff'),
-    /* The on-black lockup the navbar and footer use: ember mark + warm-paper "Harvin AI". 704×120. */
-    readFile(join(process.cwd(), 'public/harvin-logo-light.png')),
+    /* On-black lockup: oxblood mark + warm-paper "Harvin AI". 704×120. */
+    readFile(join(process.cwd(), 'public/harvin-logo-og.png')),
   ]);
 
   const logoSrc = `data:image/png;base64,${logo.toString('base64')}`;

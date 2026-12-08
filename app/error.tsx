@@ -21,7 +21,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         </p>
         <button
           onClick={reset}
-          className="px-5 py-2.5 rounded-lg bg-[#C94C1E] text-white text-sm font-medium hover:bg-[#B3421A] transition-colors"
+          className="px-5 py-2.5 rounded-lg bg-[rgb(var(--ember-500))] text-white text-sm font-medium hover:bg-ember-600 transition-colors"
         >
           Try again
         </button>

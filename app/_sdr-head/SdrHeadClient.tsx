@@ -316,7 +316,7 @@ export default function SdrHeadClient() {
       <section className="relative overflow-hidden border-b border-slate-200 px-6 pb-20 pt-28 dark:border-white/[0.08] lg:pb-28 lg:pt-36">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_0%,rgba(201,76,30,0.12),transparent_70%)] dark:bg-[radial-gradient(55%_60%_at_50%_0%,rgba(201,76,30,0.2),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_0%,rgb(var(--ember-500)/0.12),transparent_70%)] dark:bg-[radial-gradient(55%_60%_at_50%_0%,rgb(var(--ember-500)/0.2),transparent_70%)]"
         />
         <div
           aria-hidden="true"
@@ -341,9 +341,9 @@ export default function SdrHeadClient() {
             <button
               type="button"
               onClick={() => openModal('talk-to-sales')}
-              className="group inline-flex items-center gap-2 rounded-btn bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white
-                         shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all duration-150
-                         hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.4)]
+              className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
+                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
+                         hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
             >
               Book a demo
@@ -385,7 +385,7 @@ export default function SdrHeadClient() {
                 }
               >
                 {card.highlight && (
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_80%_at_100%_0%,rgba(201,76,30,0.35),transparent_70%)]" />
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_80%_at_100%_0%,rgb(var(--ember-500)/0.35),transparent_70%)]" />
                 )}
                 <span className={`relative font-mono text-[12px] font-medium ${card.highlight ? 'text-ember-400' : 'text-ember-500'}`}>{card.num}</span>
                 <h3 className={`relative mt-4 font-display font-[300] text-[19px] leading-snug ${card.highlight ? 'text-white' : 'text-slate-950 dark:text-white'}`}>{card.title}</h3>
@@ -408,7 +408,7 @@ export default function SdrHeadClient() {
             <ul className="mt-7 space-y-3.5">
               {HELPS.map((item) => (
                 <li key={item.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ember-500 text-white">
+                  <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
                     <Check size={11} strokeWidth={3} aria-hidden="true" />
                   </span>
                   <p className="text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-400">
@@ -516,7 +516,7 @@ export default function SdrHeadClient() {
                     <span className="flex-1 text-[16px] font-semibold text-slate-900 transition-colors group-hover:text-ember-500 dark:text-white">{faq.q}</span>
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                        isOpen ? 'rotate-45 border-ember-500 bg-ember-500 text-white' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
+                        isOpen ? 'rotate-45 border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
                       }`}
                     >
                       <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
@@ -532,7 +532,7 @@ export default function SdrHeadClient() {
 
       {/* ═══ 7. FINAL CTA ═════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#0C0B09] px-6 py-24 text-white lg:py-32">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_0%,rgba(201,76,30,0.3),transparent_70%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_0%,rgb(var(--ember-500)/0.3),transparent_70%)]" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(60%_70%_at_50%_30%,#000,transparent)]"
@@ -556,8 +556,8 @@ export default function SdrHeadClient() {
             />
             <button
               type="submit"
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white
-                         shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all duration-150 hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.4)]"
+              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
+                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
             >
               Book a demo
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />

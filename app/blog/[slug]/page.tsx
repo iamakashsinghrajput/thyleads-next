@@ -282,7 +282,7 @@ export default async function BlogPostPage(
         <header className="relative isolate overflow-hidden border-b border-slate-200 px-4 pb-12 pt-32 dark:border-white/[0.06] sm:px-6 lg:px-8 lg:pt-36">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_18%_20%,rgba(201,76,30,0.07),transparent_45%),radial-gradient(circle_at_85%_60%,rgba(201,76,30,0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_20%,rgba(201,76,30,0.16),transparent_45%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_18%_20%,rgb(var(--ember-500)/0.07),transparent_45%),radial-gradient(circle_at_85%_60%,rgb(var(--ember-500)/0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_20%,rgb(var(--ember-500)/0.16),transparent_45%)]"
           />
           <div className="mx-auto max-w-[1180px]">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-slate-500 dark:text-slate-400 animate-fade-up">

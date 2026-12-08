@@ -165,7 +165,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={state === 'sending'}
-          className="inline-flex items-center gap-2 rounded-btn bg-ember-500 px-5 py-3 text-[14px] font-semibold text-pure transition-colors hover:bg-ember-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-5 py-3 text-[14px] font-semibold text-pure dark:text-slate-950 transition-colors hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-60"
         >
           {state === 'sending' ? 'Sending…' : 'Send message'}
           {state !== 'sending' && <ArrowRight size={15} strokeWidth={2.4} aria-hidden="true" />}

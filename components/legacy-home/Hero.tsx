@@ -59,6 +59,7 @@ import {
 import { useModal } from '@/components/ModalContext';
 import TrustedStrip from '@/components/legacy-home/TrustedStrip';
 import { DISPLAY, SUBHEAD } from '@/components/legacy-home/ui';
+import HarvinMark from '@/components/HarvinMark';
 
 const styles = `
   @property --hw-n { syntax: '<integer>'; inherits: false; initial-value: 0; }
@@ -80,13 +81,13 @@ const styles = `
   @keyframes hwLift    { 0%, 100% { transform: none; box-shadow: none; } 15%, 85% { transform: scale(1.025); box-shadow: 0 10px 24px rgba(0,0,0,.18); } }
   @keyframes hwRise    { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @keyframes hwRipple  { 0% { opacity: .7; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.7); } }
-  @keyframes hwFlash   { 0% { background: rgba(229,107,44,.25); } 100% { background: transparent; } }
+  @keyframes hwFlash   { 0% { background: rgb(var(--ember-400)/.25); } 100% { background: transparent; } }
   @keyframes hwBeam    { from { transform: translateX(-30%); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { transform: translateX(560px); opacity: 0; } }
   @keyframes hwShimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
   @keyframes hwKnob    { to { transform: translateX(16px); } }
-  @keyframes hwGlow    { 0%, 100% { box-shadow: 0 0 0 0 rgba(229,107,44,0); } 50% { box-shadow: 0 0 0 5px rgba(229,107,44,.18); } }
-  @keyframes hwCaretOn { 0% { box-shadow: 1.5px 0 0 #E56B2C; } 100% { box-shadow: none; } }
-  @keyframes hwCaret   { 0%, 49% { box-shadow: 1.5px 0 0 #E56B2C; } 50%, 100% { box-shadow: none; } }
+  @keyframes hwGlow    { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--ember-400)/0); } 50% { box-shadow: 0 0 0 5px rgb(var(--ember-400)/.18); } }
+  @keyframes hwCaretOn { 0% { box-shadow: 1.5px 0 0 rgb(var(--ember-400)); } 100% { box-shadow: none; } }
+  @keyframes hwCaret   { 0%, 49% { box-shadow: 1.5px 0 0 rgb(var(--ember-400)); } 50%, 100% { box-shadow: none; } }
   @keyframes hwFloat   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
   .hw-count { counter-reset: hwn var(--hw-n); animation: hwCount var(--hw-dur, 1.3s) cubic-bezier(.2,.8,.2,1) both; }
@@ -147,7 +148,7 @@ function Logo({ name, size = 24 }: { name: string; size?: number }) {
 
 /** Harvin's own mark, used wherever the product is "speaking". */
 const Mark = ({ size = 14 }: { size?: number }) => (
-  <img src="/harvin-mark.png" alt="" aria-hidden="true" className="flex-shrink-0 object-contain" style={{ width: size, height: size }} />
+  <HarvinMark className="flex-shrink-0" style={{ width: size, height: size }} />
 );
 
 /* ── Stage primitives ──────────────────────────────────────────────────── */
@@ -238,7 +239,7 @@ function Box({ at }: { at?: number }) {
   return (
     <span className={`relative grid h-4 w-4 flex-shrink-0 place-items-center rounded-[4px] border ${LINE2} ${PANEL}`}>
       {at !== undefined && (
-        <span className="absolute inset-[-1px] grid place-items-center rounded-[4px] bg-ember-500 text-white opacity-0" style={a('hwPop', at, 0.3)}>
+        <span className="absolute inset-[-1px] grid place-items-center rounded-[4px] bg-slate-950 dark:bg-white text-pure dark:text-slate-950 opacity-0" style={a('hwPop', at, 0.3)}>
           <Check size={11} strokeWidth={3.2} aria-hidden="true" />
         </span>
       )}
@@ -287,7 +288,7 @@ function AppTabs({ active }: { active: 'Discover' | 'Lists' | 'Leads' }) {
 function Action({ children, at, className, style }: { children: React.ReactNode; at?: number; className: string; style?: React.CSSProperties }) {
   return (
     <span
-      className={`absolute flex items-center justify-center gap-1.5 rounded-btn bg-ember-500 font-semibold text-white shadow-[0_4px_14px_rgba(201,76,30,0.3)] ${className}`}
+      className={`absolute flex items-center justify-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white font-semibold text-pure dark:text-slate-950 shadow-[0_4px_14px_rgba(13,13,12,0.3)] ${className}`}
       style={style}
     >
       {children}
@@ -786,7 +787,7 @@ function SceneList({ listName, accounts, leads, rows }: { listName: string; acco
         <span className={`inline-flex h-8 items-center gap-1.5 rounded-btn border ${LINE2} ${PANEL} px-3 text-[11.5px] font-semibold ${T2}`}>
           <Download size={12} aria-hidden="true" /> Export CSV
         </span>
-        <span className="inline-flex h-8 items-center gap-1.5 rounded-btn bg-ember-500 px-3 text-[11.5px] font-semibold text-white" style={{ animation: `hwGlow 1.6s ease-in-out 2.2s infinite` }}>
+        <span className="inline-flex h-8 items-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white px-3 text-[11.5px] font-semibold text-pure dark:text-slate-950" style={{ animation: `hwGlow 1.6s ease-in-out 2.2s infinite` }}>
           <RefreshCw size={12} aria-hidden="true" /> Sync to CRM
         </span>
       </div>
@@ -821,7 +822,7 @@ const Chip = ({ children, at }: { children: React.ReactNode; at: number }) => (
 );
 /** Focus ring that lights a field while the cursor is working in it. */
 const Focus = ({ from, to }: { from: number; to: number }) => (
-  <span className="pointer-events-none absolute inset-[-1px] rounded-md border border-ember-500 opacity-0 shadow-[0_0_0_3px_rgba(229,107,44,0.15)]" style={{ animation: `hwShow .15s ${from}s both, hwOut .2s ${to}s forwards` }} />
+  <span className="pointer-events-none absolute inset-[-1px] rounded-md border border-ember-500 opacity-0 shadow-[0_0_0_3px_rgb(var(--ember-400)/0.15)]" style={{ animation: `hwShow .15s ${from}s both, hwOut .2s ${to}s forwards` }} />
 );
 
 /* B1 — target companies form (mirrors the app's "Target companies" step) */
@@ -1113,7 +1114,7 @@ function StepDot({ n, active, done, ms, paused, reduced }: { n: number; active: 
         <svg viewBox="0 0 20 20" className="absolute inset-0 -rotate-90" aria-hidden="true">
           <circle cx="10" cy="10" r="8" fill="none" stroke="rgb(var(--ink) / 0.12)" strokeWidth="2" />
           <circle
-            cx="10" cy="10" r="8" fill="none" stroke="#E56B2C" strokeWidth="2" strokeLinecap="round" strokeDasharray="50.27"
+            cx="10" cy="10" r="8" fill="none" stroke="rgb(var(--ember-400))" strokeWidth="2" strokeLinecap="round" strokeDasharray="50.27"
             style={{ animation: `hwRingRun ${ms}ms linear both`, animationPlayState: paused ? 'paused' : 'running' }}
           />
         </svg>
@@ -1121,7 +1122,7 @@ function StepDot({ n, active, done, ms, paused, reduced }: { n: number; active: 
       <span
         className={[
           'grid h-[16px] w-[16px] place-items-center rounded-full text-[9.5px] font-semibold',
-          active ? 'bg-ember-500 text-white' : done ? `bg-[rgb(var(--ink)/0.1)] ${T2}` : `border ${LINE2} ${T3}`,
+          active ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : done ? `bg-[rgb(var(--ink)/0.1)] ${T2}` : `border ${LINE2} ${T3}`,
         ].join(' ')}
       >
         {done ? <Check size={9} strokeWidth={3.2} aria-hidden="true" /> : n}
@@ -1364,8 +1365,8 @@ export default function Hero() {
               />
               <button
                 type="submit"
-                className="group flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-ember-500 px-5 py-2.5 text-[14px] font-semibold text-white
-                           shadow-[0_4px_14px_rgba(201,76,30,0.35)] transition-all duration-150 hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.45)]"
+                className="group flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-950 dark:bg-white px-5 py-2.5 text-[14px] font-semibold text-pure dark:text-slate-950
+                           shadow-[0_4px_14px_rgba(13,13,12,0.35)] transition-all duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.45)]"
               >
                 Get demo
                 <ArrowRight size={14} strokeWidth={2.4} className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -1396,7 +1397,7 @@ export default function Hero() {
                         <span
                           className={[
                             'grid h-7 w-7 place-items-center rounded-lg transition-colors duration-300',
-                            on ? 'bg-ember-500 text-white' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-white/55',
+                            on ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-white/55',
                           ].join(' ')}
                         >
                           <Icon size={14} aria-hidden="true" />

@@ -145,7 +145,7 @@ function EngagementMock() {
               <div key={t} className={`relative flex items-center gap-3 py-2 transition-all duration-500 ${on ? 'opacity-100' : 'translate-y-1 opacity-0'}`}>
                 <span
                   className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${
-                    tone === 'ember' ? 'border-ember-500 bg-ember-500 text-white' : tone === 'emerald' ? 'border-emerald-200 bg-emerald-50 text-emerald-600' : tone === 'amber' ? 'border-amber-200 bg-amber-50 text-amber-600' : 'border-slate-200 bg-white text-slate-500'
+                    tone === 'ember' ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : tone === 'emerald' ? 'border-emerald-200 bg-emerald-50 text-emerald-600' : tone === 'amber' ? 'border-amber-200 bg-amber-50 text-amber-600' : 'border-slate-200 bg-white text-slate-500'
                   }`}
                 >
                   <Icon size={13} />
@@ -240,7 +240,7 @@ function CampaignMock() {
             {SEQUENCE.map(({ day, icon: Icon, ch, name, tpl, stat }, i) => (
               <div key={day} className={`flex items-center gap-3 rounded-btn border px-3 py-2 transition-colors duration-500 ${i === active ? 'border-ember-300 bg-ember-50' : 'border-slate-100'}`}>
                 <span className="w-10 text-[9.5px] font-semibold text-slate-400">{day}</span>
-                <span className={`flex h-6 w-6 items-center justify-center rounded-md ${i === active ? 'bg-ember-500 text-white' : 'bg-sand-100 text-slate-500'}`}>
+                <span className={`flex h-6 w-6 items-center justify-center rounded-md ${i === active ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-sand-100 text-slate-500'}`}>
                   <Icon size={12} />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -376,7 +376,7 @@ function DialerConsoleMock() {
               <span
                 key={o}
                 className={`rounded-btn border py-2 text-center text-[10.5px] font-medium transition-colors duration-500 ${
-                  o === 'Meeting' && logged ? 'border-ember-500 bg-ember-500 text-white' : 'border-slate-200 text-slate-600'
+                  o === 'Meeting' && logged ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'border-slate-200 text-slate-600'
                 }`}
               >
                 {o}
@@ -464,7 +464,7 @@ function InboxMock() {
             </div>
           </div>
           <div className="flex items-center gap-2 border-t border-slate-100 px-4 py-3">
-            <span className="flex items-center gap-1.5 rounded-btn bg-ember-500 px-3 py-1.5 text-[10px] font-semibold text-white">
+            <span className="flex items-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white px-3 py-1.5 text-[10px] font-semibold text-pure dark:text-slate-950">
               <CalendarCheck size={11} /> Book meeting
             </span>
             <span className="flex items-center gap-1.5 rounded-btn border border-slate-200 px-3 py-1.5 text-[10px] font-semibold text-slate-700">
@@ -500,7 +500,7 @@ function FeatureList({ items, dark }: { items: { title: string; desc: string }[]
     <ul className="mt-7 space-y-3.5">
       {items.map((f) => (
         <li key={f.title} className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ember-500 text-white">
+          <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
             <Check size={11} strokeWidth={3} aria-hidden="true" />
           </span>
           <p className={`text-[14.5px] leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600 dark:text-slate-400'}`}>
@@ -531,7 +531,7 @@ export default function OutreachClient() {
       <section className="relative overflow-hidden border-b border-slate-200 px-6 pb-20 pt-28 dark:border-white/[0.08] lg:pb-24 lg:pt-36">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_50%_at_50%_0%,rgba(201,76,30,0.12),transparent_70%)] dark:bg-[radial-gradient(55%_50%_at_50%_0%,rgba(201,76,30,0.2),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_50%_at_50%_0%,rgb(var(--ember-500)/0.12),transparent_70%)] dark:bg-[radial-gradient(55%_50%_at_50%_0%,rgb(var(--ember-500)/0.2),transparent_70%)]"
         />
         <div
           aria-hidden="true"
@@ -559,9 +559,9 @@ export default function OutreachClient() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-btn bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white
-                           shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all duration-150
-                           hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.4)]"
+                className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
+                           shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
+                           hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
               >
                 Book a demo
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
@@ -607,7 +607,7 @@ export default function OutreachClient() {
 
       {/* ═══ 3. DIALER ═══════════════════════════════════════════════════════ */}
       <section id="dialer" className="relative scroll-mt-24 overflow-hidden border-b border-white/[0.06] bg-[#0C0B09] px-6 py-20 text-white lg:py-28">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_100%_0%,rgba(201,76,30,0.22),transparent_70%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_100%_0%,rgb(var(--ember-500)/0.22),transparent_70%)]" />
         <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="order-2 lg:order-1">
             <Frame w={760} h={430} label="Power dialer with call queue and live call" aspect="aspect-[1.6/1]">
@@ -692,7 +692,7 @@ export default function OutreachClient() {
           </div>
 
           <div className="relative mx-auto mt-8 max-w-[980px] overflow-hidden rounded-modal border border-white/[0.08] bg-[#0C0B09] px-8 py-8 text-center">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_120%_at_50%_0%,rgba(201,76,30,0.3),transparent_70%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_120%_at_50%_0%,rgb(var(--ember-500)/0.3),transparent_70%)]" />
             <p className="relative text-[17px] font-medium leading-[1.65] text-white/80 sm:text-[19px]">
               <strong className="font-semibold text-ember-400">See what changes when execution and context live together:</strong> Harvin connects outreach with the information around
               it, giving every role a clearer view of what happened, what matters and what comes next.
@@ -795,7 +795,7 @@ export default function OutreachClient() {
                     <span className="flex-1 text-[16px] font-semibold text-slate-900 transition-colors group-hover:text-ember-500 dark:text-white">{faq.q}</span>
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                        isOpen ? 'rotate-45 border-ember-500 bg-ember-500 text-white' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
+                        isOpen ? 'rotate-45 border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
                       }`}
                     >
                       <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
@@ -811,7 +811,7 @@ export default function OutreachClient() {
 
       {/* ═══ 8. FINAL CTA ════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#0C0B09] px-6 py-24 text-white lg:py-32">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_0%,rgba(201,76,30,0.3),transparent_70%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_0%,rgb(var(--ember-500)/0.3),transparent_70%)]" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(60%_70%_at_50%_30%,#000,transparent)]"
@@ -835,8 +835,8 @@ export default function OutreachClient() {
             />
             <button
               type="submit"
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white
-                         shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all duration-150 hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.4)]"
+              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
+                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
             >
               Book a demo
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />

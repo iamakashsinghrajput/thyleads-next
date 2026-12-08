@@ -280,7 +280,7 @@ const Meta = ({ children }: { children: React.ReactNode }) => (
  * change needed.
  */
 const COHORT = [
-  { name: 'Avery Park', img: '/avatars/lead-1.svg', ring: 'linear-gradient(140deg,#F2841C,#C94C1E)' },
+  { name: 'Avery Park', img: '/avatars/lead-1.svg', ring: 'linear-gradient(140deg,#F2841C,rgb(var(--ember-500)))' },
   { name: 'Liam Alexander', img: '/avatars/lead-2.svg', ring: 'linear-gradient(140deg,#6455C8,#2F6AE8)' },
   { name: 'Olivia Grace', img: '/avatars/lead-3.svg', ring: 'linear-gradient(140deg,#E9701B,#6455C8)' },
   { name: 'Dylan Thomas', img: '/avatars/lead-4.svg', ring: 'linear-gradient(140deg,#3F7DF5,#6455C8)' },
@@ -553,10 +553,10 @@ export default function HeroClassic() {
               />
               <button
                 type="submit"
-                className="flex flex-shrink-0 items-center gap-1.5 rounded-full px-6 py-3 text-[14px] font-semibold text-white
-                           bg-ember-500
-                           shadow-[0_4px_14px_rgba(201,76,30,0.45)]
-                           hover:bg-ember-400 transition-colors whitespace-nowrap"
+                className="flex flex-shrink-0 items-center gap-1.5 rounded-full px-6 py-3 text-[14px] font-semibold text-pure dark:text-slate-950
+                           bg-slate-950 dark:bg-white
+                           shadow-[0_4px_14px_rgba(13,13,12,0.45)]
+                           hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors whitespace-nowrap"
               >
                 Get demo
                 <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

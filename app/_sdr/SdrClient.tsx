@@ -313,7 +313,7 @@ export default function SdrClient() {
       <section className="relative overflow-hidden border-b border-slate-200 px-6 pb-20 pt-28 dark:border-white/[0.08] lg:pb-28 lg:pt-36">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_0%,rgba(201,76,30,0.12),transparent_70%)] dark:bg-[radial-gradient(55%_60%_at_50%_0%,rgba(201,76,30,0.2),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_0%,rgb(var(--ember-500)/0.12),transparent_70%)] dark:bg-[radial-gradient(55%_60%_at_50%_0%,rgb(var(--ember-500)/0.2),transparent_70%)]"
         />
         <div
           aria-hidden="true"
@@ -337,9 +337,9 @@ export default function SdrClient() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#workspace"
-              className="group inline-flex items-center gap-2 rounded-btn bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white
-                         shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all duration-150
-                         hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.4)]"
+              className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
+                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
+                         hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
             >
               See how Harvin works
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
@@ -380,7 +380,7 @@ export default function SdrClient() {
                     : 'bg-sand-50 p-8 transition-colors duration-200 hover:bg-white dark:bg-[#0A0908] dark:hover:bg-[#0F0E0C]'
                 }
               >
-                {c.highlight && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_80%_at_100%_0%,rgba(201,76,30,0.35),transparent_70%)]" />}
+                {c.highlight && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_80%_at_100%_0%,rgb(var(--ember-500)/0.35),transparent_70%)]" />}
                 <span className={`relative font-mono text-[13px] font-medium ${c.highlight ? 'text-ember-400' : 'text-ember-500'}`}>{c.num}</span>
                 <h3 className={`relative mt-4 font-display font-[300] text-[20px] leading-snug ${c.highlight ? 'text-white' : 'text-slate-950 dark:text-white'}`}>{c.title}</h3>
                 <p className={`relative mt-2.5 text-[15px] leading-relaxed ${c.highlight ? 'text-slate-400' : 'text-slate-600 dark:text-slate-400'}`}>{c.desc}</p>
@@ -402,7 +402,7 @@ export default function SdrClient() {
             <ul className="mt-7 space-y-3.5">
               {MEET.map((item) => (
                 <li key={item.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ember-500 text-white">
+                  <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
                     <Check size={11} strokeWidth={3} aria-hidden="true" />
                   </span>
                   <p className="text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-400">
@@ -451,7 +451,7 @@ export default function SdrClient() {
 
           {/* Connected visual console below the cards */}
           <div className="relative mt-10 overflow-hidden rounded-modal border border-white/[0.08] bg-[#0C0B09] p-6 text-white sm:p-10">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_0%_100%,rgba(201,76,30,0.3),transparent_70%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_0%_100%,rgb(var(--ember-500)/0.3),transparent_70%)]" />
             <div className="relative grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
               <div>
                 <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-ember-400">Execution &amp; Calling Console</span>
@@ -522,7 +522,7 @@ export default function SdrClient() {
                     <span className="flex-1 text-[16px] font-semibold text-slate-900 transition-colors group-hover:text-ember-500 dark:text-white">{faq.q}</span>
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                        isOpen ? 'rotate-45 border-ember-500 bg-ember-500 text-white' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
+                        isOpen ? 'rotate-45 border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
                       }`}
                     >
                       <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
@@ -538,7 +538,7 @@ export default function SdrClient() {
 
       {/* ═══ 7. FINAL CTA ═════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#0C0B09] px-6 py-24 text-white lg:py-32">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_0%,rgba(201,76,30,0.3),transparent_70%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_0%,rgb(var(--ember-500)/0.3),transparent_70%)]" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(60%_70%_at_50%_30%,#000,transparent)]"
@@ -562,8 +562,8 @@ export default function SdrClient() {
             />
             <button
               type="submit"
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white
-                         shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all duration-150 hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.4)]"
+              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
+                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
             >
               Book a demo
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />

@@ -44,7 +44,7 @@ export default function DbHero() {
     <section className="relative isolate overflow-hidden border-b border-slate-200 bg-sand-100 text-slate-900 dark:border-white/[0.06] dark:bg-[#040404] dark:text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.07),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.16),transparent_45%),radial-gradient(circle_at_78%_55%,rgba(201,76,30,0.10),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.07),transparent_45%),radial-gradient(circle_at_78%_55%,rgb(var(--ember-500)/0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.16),transparent_45%),radial-gradient(circle_at_78%_55%,rgb(var(--ember-500)/0.10),transparent_50%)]"
       />
       {/* faint grid behind the funnel */}
       <div
@@ -74,8 +74,8 @@ export default function DbHero() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-full bg-ember-500 px-6 py-3.5 text-[14.5px] font-semibold text-white
-                           shadow-[0_4px_14px_rgba(201,76,30,0.45)] transition-colors hover:bg-ember-400
+                className="group inline-flex items-center gap-2 rounded-full bg-slate-950 dark:bg-white px-6 py-3.5 text-[14.5px] font-semibold text-pure dark:text-slate-950
+                           shadow-[0_4px_14px_rgba(13,13,12,0.45)] transition-colors hover:bg-slate-800 dark:hover:bg-slate-200
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-100 dark:focus-visible:ring-offset-[#040404]"
               >
                 See Harvin on your market

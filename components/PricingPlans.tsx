@@ -148,7 +148,7 @@ export default function PricingPlans() {
                     'group mt-5 flex w-full items-center justify-center gap-2 rounded-btn py-3 text-[14.5px] font-semibold transition-colors duration-150',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface',
                     dark
-                      ? 'bg-ember-500 text-pure hover:bg-ember-400 dark:bg-ember-500 dark:text-pure dark:hover:bg-ember-400'
+                      ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200'
                       : 'border border-slate-300 text-slate-950 hover:border-slate-950 dark:border-rule dark:text-white dark:hover:border-slate-400',
                   ].join(' ')}
                 >

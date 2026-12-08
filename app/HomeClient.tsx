@@ -95,7 +95,7 @@ const TAKE = 'font-display text-[clamp(22px,2.2vw,30px)] font-normal italic lead
 const CARD = 'rounded-card border border-rule bg-surface p-7';
 const RECORD = 'rounded-card bg-paper px-[30px] pb-[26px] pt-[30px] text-slate-950';
 const BTN =
-  'inline-flex min-h-[52px] items-center justify-center rounded-[10px] bg-ember-500 px-7 text-[17px] font-semibold text-pure transition-colors hover:bg-ember-600 ' +
+  'inline-flex min-h-[52px] items-center justify-center rounded-[10px] bg-slate-950 dark:bg-white px-7 text-[17px] font-semibold text-pure dark:text-slate-950 transition-colors hover:bg-slate-800 dark:hover:bg-slate-200 ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950';
 
 type Tone = 'plain' | 'struck' | 'found';

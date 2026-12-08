@@ -127,7 +127,7 @@ function Stepper({ f, value, set }: { f: Field; value: number; set: (n: number) 
                    [&::-moz-range-thumb]:h-[18px] [&::-moz-range-thumb]:w-[18px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-ember-500 [&::-moz-range-thumb]:bg-pure
                    [&::-webkit-slider-thumb]:h-[18px] [&::-webkit-slider-thumb]:w-[18px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
                    [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-ember-500 [&::-webkit-slider-thumb]:bg-pure
-                   [&::-webkit-slider-thumb]:shadow-[0_2px_8px_rgba(201,76,30,0.35)] [&::-webkit-slider-thumb]:transition-transform hover:[&::-webkit-slider-thumb]:scale-110"
+                   [&::-webkit-slider-thumb]:shadow-[0_2px_8px_rgb(var(--ember-500)/0.35)] [&::-webkit-slider-thumb]:transition-transform hover:[&::-webkit-slider-thumb]:scale-110"
       />
       <div className="mt-1.5 flex justify-between text-[11px] tabular-nums text-slate-400 dark:text-slate-500">
         <span>0</span>
@@ -182,9 +182,9 @@ export default function CreditCalculator() {
   const set = (key: FieldKey, n: number) => setValues((v) => ({ ...v, [key]: Math.max(0, Math.floor(n || 0)) }));
 
   const parts = [
-    { label: 'Company Fit scoring', group: 'research', value: scoringCredits(values.companies), color: '#C94C1E' },
-    { label: 'Standard fields', group: 'research', value: values.companies * values.standardFields * CREDIT_COSTS.standardField, color: '#F48E56' },
-    { label: 'Deep-research fields', group: 'research', value: values.companies * values.deepFields * CREDIT_COSTS.deepField, color: '#FBBA93' },
+    { label: 'Company Fit scoring', group: 'research', value: scoringCredits(values.companies), color: 'rgb(var(--ember-500))' },
+    { label: 'Standard fields', group: 'research', value: values.companies * values.standardFields * CREDIT_COSTS.standardField, color: 'rgb(var(--ember-300))' },
+    { label: 'Deep-research fields', group: 'research', value: values.companies * values.deepFields * CREDIT_COSTS.deepField, color: 'rgb(var(--ember-200))' },
     { label: 'Work emails', group: 'contacts', value: values.emails * CREDIT_COSTS.email, color: '#343330' },
     { label: 'Phone numbers', group: 'contacts', value: values.phones * CREDIT_COSTS.phone, color: '#9A978F' },
     { label: 'Exports', group: 'contacts', value: values.exports * CREDIT_COSTS.exportPerson, color: '#C2C0BA' },
@@ -241,7 +241,7 @@ export default function CreditCalculator() {
         className="overflow-hidden rounded-2xl border border-slate-200 bg-pure shadow-[0_24px_60px_rgba(15,23,42,0.10)] dark:border-white/[0.08] dark:bg-[#0E0D0B] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)] lg:sticky lg:top-24"
       >
         <div className="relative border-b border-slate-100 px-6 py-5 dark:border-white/[0.06]">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_100%_0%,rgba(201,76,30,0.10),transparent_70%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_100%_0%,rgb(var(--ember-500)/0.10),transparent_70%)]" />
           <p className="relative text-[11px] font-semibold uppercase tracking-[0.16em] text-ember-500 dark:text-ember-400">Your monthly estimate</p>
           <p className="relative mt-2 flex items-baseline gap-2">
             <span className="font-display text-[52px] font-medium leading-none tracking-[-0.03em] tabular-nums text-slate-900 dark:text-white">{fmt(shownTotal)}</span>
@@ -354,6 +354,6 @@ export default function CreditCalculator() {
 }
 
 const BUTTON =
-  'group flex w-full items-center justify-center gap-2 rounded-full bg-ember-500 px-5 py-3.5 text-[14.5px] font-semibold text-pure transition-all duration-200 ' +
-  'shadow-[0_4px_14px_rgba(201,76,30,0.35)] hover:bg-ember-400 hover:shadow-[0_6px_20px_rgba(201,76,30,0.45)] ' +
+  'group flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 dark:bg-white px-5 py-3.5 text-[14.5px] font-semibold text-pure dark:text-slate-950 transition-all duration-200 ' +
+  'shadow-[0_4px_14px_rgba(13,13,12,0.25)] hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_6px_20px_rgba(13,13,12,0.3)] ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-300';

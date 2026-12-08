@@ -19,6 +19,7 @@ import {
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import HarvinMark from '@/components/HarvinMark';
 
 type DropdownKey = 'product' | 'resources' | null;
 
@@ -384,18 +385,19 @@ const Navbar = ({ darkTop = false }: { darkTop?: boolean } = {}) => {
               ink over the dark hero, cross-faded with the bar. */}
           <span className="relative block h-[30px]">
             <img
-              src="/harvin-logo.png"
+              src="/harvin-wordmark.png"
               alt="Harvin AI"
               loading="eager"
               className={`h-full w-auto transition-opacity duration-500 ${overlay ? 'opacity-0' : 'opacity-100'}`}
             />
             <img
-              src="/harvin-logo-light.png"
+              src="/harvin-wordmark-light.png"
               alt=""
               aria-hidden="true"
               loading="eager"
               className={`absolute inset-0 h-full w-auto transition-opacity duration-500 ${overlay ? 'opacity-100' : 'opacity-0'}`}
             />
+            <HarvinMark className="absolute inset-y-0 left-0 h-full" />
           </span>
         </Link>
 
@@ -439,7 +441,7 @@ const Navbar = ({ darkTop = false }: { darkTop?: boolean } = {}) => {
           {overlay ? (
             <a
               href={PORTAL}
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-neutral-900 transition-all duration-300 hover:bg-ember-500 hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-neutral-900 transition-all duration-300 hover:bg-slate-700 hover:text-white"
             >
               <span className="text-[11px] font-bold uppercase tracking-[0.1em]">
                 Start free
@@ -451,8 +453,8 @@ const Navbar = ({ darkTop = false }: { darkTop?: boolean } = {}) => {
               href={PORTAL}
               className="relative inline-flex items-center justify-center rounded-full p-[1.5px] overflow-hidden group cursor-pointer"
             >
-              <span className="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0%,transparent_30%,#E56B2C_50%,#ffffff_60%,transparent_70%,transparent_100%)]" />
-              <span className="relative flex items-center space-x-2 px-5 py-2.5 bg-neutral-900 text-white rounded-full group-hover:bg-ember-500 transition-all duration-300">
+              <span className="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0%,transparent_30%,rgb(var(--ember-400))_50%,#ffffff_60%,transparent_70%,transparent_100%)]" />
+              <span className="relative flex items-center space-x-2 px-5 py-2.5 bg-neutral-900 text-white rounded-full group-hover:bg-slate-700 transition-all duration-300">
                 <span className="text-[11px] font-bold uppercase tracking-[0.1em]">
                   Start free
                 </span>
@@ -574,7 +576,7 @@ const Navbar = ({ darkTop = false }: { darkTop?: boolean } = {}) => {
                     <a
                       href={PORTAL}
                       onClick={closeMobile}
-                      className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-neutral-900 px-6 py-3 text-white transition-colors hover:bg-ember-500"
+                      className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-neutral-900 px-6 py-3 text-white transition-colors hover:bg-slate-700"
                     >
                       <span className="text-[11px] font-bold uppercase tracking-[0.1em]">
                         Start free
@@ -785,7 +787,7 @@ function DataBuildingVisual() {
         <span className="truncate text-[9.5px] text-neutral-500">
           You sell <span className="font-semibold text-neutral-900">cross-border payments</span>
         </span>
-        <span className="ml-auto flex-shrink-0 rounded-full bg-ember-500 px-1.5 text-[8.5px] font-bold text-white">25 found</span>
+        <span className="ml-auto flex-shrink-0 rounded-full bg-slate-950 dark:bg-white px-1.5 text-[8.5px] font-bold text-pure dark:text-slate-950">25 found</span>
       </span>
       <span className="flex flex-1 flex-col justify-between rounded-lg bg-white px-2 py-1 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
         {rows.map((r) => (

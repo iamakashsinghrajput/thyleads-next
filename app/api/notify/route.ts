@@ -37,7 +37,7 @@ function adminHtml(data: {
 <table width="560" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e4e4e7;">
 
   <!-- Header -->
-  <tr><td style="background:#C94C1E;padding:28px 36px;">
+  <tr><td style="background:#8B2E3A;padding:28px 36px;">
     <p style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.7);">Harvin AI · Admin Notification</p>
     <h1 style="margin:8px 0 0;font-size:22px;font-weight:700;color:#fff;">New ${typeLabel} Request</h1>
   </td></tr>
@@ -46,7 +46,7 @@ function adminHtml(data: {
   <tr><td style="padding:32px 36px;">
     <table width="100%" cellpadding="0" cellspacing="0">
       ${row('Name',      data.name)}
-      ${row('Email',     `<a href="mailto:${data.email}" style="color:#C94C1E;">${data.email}</a>`)}
+      ${row('Email',     `<a href="mailto:${data.email}" style="color:#8B2E3A;">${data.email}</a>`)}
       ${row('Company',   data.company)}
       ${row('Role',      data.role)}
       ${row('Type',      typeLabel)}
@@ -54,10 +54,10 @@ function adminHtml(data: {
       ${row('Submitted', submitted + ' IST')}
     </table>
 
-    <div style="margin-top:28px;padding:16px 20px;background:#fef3ee;border-radius:10px;border:1px solid #fcd9c8;">
+    <div style="margin-top:28px;padding:16px 20px;background:#F2FAEA;border-radius:10px;border:1px solid #fcd9c8;">
       <p style="margin:0;font-size:13px;color:#7c2d12;font-weight:600;">Action required</p>
       <p style="margin:6px 0 0;font-size:13px;color:#9a3412;">
-        Reply to ${data.name} at <a href="mailto:${data.email}" style="color:#C94C1E;">${data.email}</a> within 24 hours.
+        Reply to ${data.name} at <a href="mailto:${data.email}" style="color:#8B2E3A;">${data.email}</a> within 24 hours.
       </p>
     </div>
   </td></tr>
@@ -126,9 +126,9 @@ function userHtml(name: string, isSales: boolean) {
       across funding rounds, store openings, hiring activity, and app launches.
     </p>
     <p style="margin:14px 0 0;">
-      <span style="display:inline-block;margin:0 6px 6px 0;padding:5px 12px;background:#fef3ee;border:1px solid #fcd9c8;border-radius:999px;font-size:12px;font-weight:600;color:#9a3412;">500K+ D2C brands</span>
-      <span style="display:inline-block;margin:0 6px 6px 0;padding:5px 12px;background:#fef3ee;border:1px solid #fcd9c8;border-radius:999px;font-size:12px;font-weight:600;color:#9a3412;">Real-time signals</span>
-      <span style="display:inline-block;margin:0 6px 6px 0;padding:5px 12px;background:#fef3ee;border:1px solid #fcd9c8;border-radius:999px;font-size:12px;font-weight:600;color:#9a3412;">Intent scoring</span>
+      <span style="display:inline-block;margin:0 6px 6px 0;padding:5px 12px;background:#F2FAEA;border:1px solid #fcd9c8;border-radius:999px;font-size:12px;font-weight:600;color:#9a3412;">500K+ D2C brands</span>
+      <span style="display:inline-block;margin:0 6px 6px 0;padding:5px 12px;background:#F2FAEA;border:1px solid #fcd9c8;border-radius:999px;font-size:12px;font-weight:600;color:#9a3412;">Real-time signals</span>
+      <span style="display:inline-block;margin:0 6px 6px 0;padding:5px 12px;background:#F2FAEA;border:1px solid #fcd9c8;border-radius:999px;font-size:12px;font-weight:600;color:#9a3412;">Intent scoring</span>
     </p>
   </td></tr>
 
@@ -145,7 +145,7 @@ function userHtml(name: string, isSales: boolean) {
 
   <!-- Reply note -->
   <tr><td style="padding:0 36px 32px;">
-    <div style="background:#fef3ee;border-radius:12px;padding:18px 22px;border:1px solid #fcd9c8;">
+    <div style="background:#F2FAEA;border-radius:12px;padding:18px 22px;border:1px solid #fcd9c8;">
       <p style="margin:0;font-size:13px;color:#7c2d12;line-height:1.6;">
         <strong>Questions in the meantime?</strong><br/>
         Just reply to this email — we read every single message.
@@ -170,7 +170,7 @@ function step(num: string, title: string, desc: string) {
   <table cellpadding="0" cellspacing="0" style="margin-bottom:14px;width:100%;">
   <tr>
     <td style="width:28px;vertical-align:top;padding-top:1px;">
-      <div style="width:22px;height:22px;background:#C94C1E;border-radius:50%;text-align:center;line-height:22px;font-size:11px;font-weight:700;color:#fff;">${num}</div>
+      <div style="width:22px;height:22px;background:#8B2E3A;border-radius:50%;text-align:center;line-height:22px;font-size:11px;font-weight:700;color:#fff;">${num}</div>
     </td>
     <td style="padding-left:12px;vertical-align:top;">
       <p style="margin:0 0 2px;font-size:14px;font-weight:600;color:#09090b;">${title}</p>

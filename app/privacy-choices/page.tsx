@@ -57,7 +57,7 @@ export default function PrivacyChoices() {
         <div className="flex flex-shrink-0 flex-col gap-4 sm:flex-row sm:items-center">
           <a
             href={REQUEST_MAILTO}
-            className="inline-flex items-center justify-center gap-2 rounded-btn bg-ember-500 px-4 py-2.5 text-[14px] font-semibold text-pure transition-colors hover:bg-ember-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface"
+            className="inline-flex items-center justify-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-4 py-2.5 text-[14px] font-semibold text-pure dark:text-slate-950 transition-colors hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface"
           >
             <Mail size={16} aria-hidden="true" />
             Submit a request

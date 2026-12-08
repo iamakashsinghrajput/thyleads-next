@@ -500,7 +500,7 @@ function RepDay() {
                 <n.icon size={13} strokeWidth={2} className={n.on ? 'text-ember-300' : 'text-white/45'} />
                 <span className="flex-1 truncate">{n.label}</span>
                 {n.badge && (
-                  <span className="rounded-full bg-ember-500 px-1.5 text-[9px] font-bold tabular-nums text-white">{n.badge}</span>
+                  <span className="rounded-full bg-slate-950 dark:bg-white px-1.5 text-[9px] font-bold tabular-nums text-pure dark:text-slate-950">{n.badge}</span>
                 )}
               </p>
             ))}
@@ -815,7 +815,7 @@ function MeetingOutcome() {
                     className={[
                       'absolute overflow-hidden rounded-[6px] border-l-2 px-1.5 py-1',
                       m.on
-                        ? 'border-ember-500 bg-ember-500 text-white shadow-[0_4px_14px_rgba(201,76,30,0.4)]'
+                        ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950 shadow-[0_4px_14px_rgba(13,13,12,0.4)]'
                         : 'border-slate-300 bg-slate-100 text-slate-900 dark:border-white/20 dark:bg-white/[0.06] dark:text-white',
                     ].join(' ')}
                   >
@@ -874,7 +874,7 @@ function MeetingOutcome() {
                       key={o}
                       className={`rounded-[6px] px-2 py-1 text-[10px] font-semibold ${
                         i === 0
-                          ? 'bg-ember-500 text-white'
+                          ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
                           : 'border border-slate-200 text-slate-600 dark:border-white/10 dark:text-slate-300'
                       }`}
                     >

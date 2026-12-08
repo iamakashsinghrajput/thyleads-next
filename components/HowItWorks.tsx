@@ -85,7 +85,7 @@ function DiscoverVisual() {
           <path d="M11 11L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
         <span className="font-sans text-[12px] text-gray-400">Search accounts, company, industry...</span>
-        <span className="w-px h-4 bg-[#C94C1E] animate-pulse ml-auto" />
+        <span className="w-px h-4 bg-[rgb(var(--ember-500))] animate-pulse ml-auto" />
       </div>
 
       {/* Filter pills — animate in/out */}
@@ -93,7 +93,7 @@ function DiscoverVisual() {
         {filterSet.map((f, i) => (
           <span key={`${cycle}-${f}`}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-medium border transition-all duration-500 ${
-              i < 2 ? 'border-[#C94C1E]/30 bg-[#C94C1E]/5 text-[#C94C1E]' : 'border-gray-200 bg-white text-gray-500'
+              i < 2 ? 'border-[rgb(var(--ember-500))]/30 bg-[rgb(var(--ember-500))]/5 text-[rgb(var(--ember-500))]' : 'border-gray-200 bg-white text-gray-500'
             }`}
             style={{ animation: 'slideUpFade 0.4s ease forwards', animationDelay: `${i * 80}ms` }}>
             {f} {i < 2 && <span className="opacity-50">×</span>}
@@ -128,11 +128,11 @@ function DiscoverVisual() {
 
 /* Step 2: Live signal feed — signals slide in from top one by one, loop */
 const ALL_SIGNALS = [
-  { domain: 'wonka.com', label: 'Raised $60M Series C', brand: 'Wonka Industries', type: 'Funding', color: '#C94C1E' },
+  { domain: 'wonka.com', label: 'Raised $60M Series C', brand: 'Wonka Industries', type: 'Funding', color: 'rgb(var(--ember-500))' },
   { domain: 'umbrellahealth.com', label: 'Expanded into 12 new states', brand: 'Umbrella Health', type: 'Scaling', color: '#1A9A82' },
   { domain: 'piedpiper.com', label: 'Acquired an analytics startup', brand: 'Pied Piper', type: 'M&A', color: '#7C3AED' },
   { domain: 'northwind.io', label: 'Hiring 30+ across GTM', brand: 'Northwind Analytics', type: 'Hiring', color: '#2563EB' },
-  { domain: 'soylent.co', label: 'Raised $45M Series D', brand: 'Soylent Foods', type: 'Funding', color: '#C94C1E' },
+  { domain: 'soylent.co', label: 'Raised $45M Series D', brand: 'Soylent Foods', type: 'Funding', color: 'rgb(var(--ember-500))' },
   { domain: 'hooli.com', label: 'Scaling data-center footprint', brand: 'Hooli', type: 'Scaling', color: '#1A9A82' },
   { domain: 'initech.io', label: 'Shipped a new payments product', brand: 'Initech Systems', type: 'Product', color: '#7C3AED' },
   { domain: 'globex.com', label: 'Expanding across Europe', brand: 'Globex Cloud', type: 'Scaling', color: '#2563EB' },
@@ -167,7 +167,7 @@ function SignalsVisual() {
         <div key={`${offset}-${i}`} className="relative"
           style={{ animation: 'slideUpFade 0.4s ease forwards', animationDelay: `${i * 60}ms`, opacity: 0 }}>
           <div className={`flex items-center gap-3 rounded-xl border bg-white p-3 shadow-sm transition-all duration-300 ${
-            i === 0 ? 'border-[#C94C1E]/20 ring-1 ring-[#C94C1E]/10' : 'border-gray-100'
+            i === 0 ? 'border-[rgb(var(--ember-500))]/20 ring-1 ring-[rgb(var(--ember-500))]/10' : 'border-gray-100'
           }`}>
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-100 bg-gray-50 flex-shrink-0">
               <BrandLogo domain={s.domain} size={24} />
@@ -250,14 +250,14 @@ function TimingVisual() {
               <p className="text-[11px] text-gray-400">CPG · Global · Confectionery</p>
             </div>
           </div>
-          <span className="rounded-lg border border-[#C94C1E]/20 bg-[#C94C1E]/10 px-2.5 py-1 font-mono text-[15px] font-bold text-[#C94C1E] tabular-nums transition-all">
+          <span className="rounded-lg border border-[rgb(var(--ember-500))]/20 bg-[rgb(var(--ember-500))]/10 px-2.5 py-1 font-mono text-[15px] font-bold text-[rgb(var(--ember-500))] tabular-nums transition-all">
             {Math.min(score, 92)}
           </span>
         </div>
 
         {/* Score bar */}
         <div className="h-2 overflow-hidden rounded-full bg-gray-100 mb-3">
-          <div className="h-full rounded-full bg-gradient-to-r from-[#e87f58] to-[#C94C1E] transition-all duration-300 ease-out" style={{ width: `${Math.min(score, 92)}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-[#e87f58] to-[rgb(var(--ember-500))] transition-all duration-300 ease-out" style={{ width: `${Math.min(score, 92)}%` }} />
         </div>
 
         {/* Detail pills */}
@@ -290,10 +290,10 @@ function TimingVisual() {
 
       {/* Buying window — slides in after analysis */}
       <div className="flex flex-col items-center gap-1.5" style={{ opacity: showWindow ? 1 : 0, transform: showWindow ? 'translateY(0)' : 'translateY(8px)', transition: 'all 0.5s ease' }}>
-        <div className="h-5 w-px border-l-2 border-dashed border-[#C94C1E]/40" />
-        <div className="flex items-center gap-2 rounded-full border border-[#C94C1E]/20 bg-[#C94C1E]/10 px-4 py-2 shadow-sm">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-[#C94C1E] shadow-[0_0_8px_#C94C1E]" />
-          <span className="text-[12px] font-semibold text-[#C94C1E]">Prime buying window — reach out now</span>
+        <div className="h-5 w-px border-l-2 border-dashed border-[rgb(var(--ember-500))]/40" />
+        <div className="flex items-center gap-2 rounded-full border border-[rgb(var(--ember-500))]/20 bg-[rgb(var(--ember-500))]/10 px-4 py-2 shadow-sm">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-[rgb(var(--ember-500))] shadow-[0_0_8px_rgb(var(--ember-500))]" />
+          <span className="text-[12px] font-semibold text-[rgb(var(--ember-500))]">Prime buying window — reach out now</span>
         </div>
       </div>
     </div>
@@ -365,7 +365,7 @@ function DealVisual() {
                 <circle cx="8" cy="8" r="7" fill="#10B981" />
                 <path d="M5 8l2 2 4-4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <span className="text-[12px] font-bold font-mono text-[#C94C1E]">{a.s}</span>
+              <span className="text-[12px] font-bold font-mono text-[rgb(var(--ember-500))]">{a.s}</span>
             </div>
           </div>
         ))}
@@ -373,7 +373,7 @@ function DealVisual() {
 
       {/* Action buttons — CRM button shows progress */}
       <div className="flex gap-2">
-        <div className="flex-1 relative overflow-hidden flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#C94C1E] text-white shadow-md">
+        <div className="flex-1 relative overflow-hidden flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[rgb(var(--ember-500))] text-white shadow-md">
           {/* Progress bar inside button */}
           {phase === 'syncing' && (
             <div className="absolute inset-y-0 left-0 bg-white/20 transition-all duration-300 ease-out" style={{ width: `${(synced / 12) * 100}%` }} />
@@ -633,7 +633,7 @@ export default function HowItWorks() {
                          dark:border-white/[0.08] dark:bg-[#0F0E0C] dark:shadow-[0_10px_28px_rgba(0,0,0,0.4)]
                          sm:h-[340px] sm:rounded-[24px] sm:p-5 md:h-[420px] md:w-1/2 lg:h-[460px] lg:p-6"
             >
-              <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_75%_30%,rgba(201,76,30,0.07),transparent_45%),linear-gradient(to_bottom,rgba(248,250,252,0.6),rgba(255,255,255,0.2))] dark:bg-[radial-gradient(circle_at_75%_30%,rgba(242,132,28,0.10),transparent_45%)]" />
+              <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_75%_30%,rgb(var(--ember-500)/0.07),transparent_45%),linear-gradient(to_bottom,rgba(248,250,252,0.6),rgba(255,255,255,0.2))] dark:bg-[radial-gradient(circle_at_75%_30%,rgba(242,132,28,0.10),transparent_45%)]" />
               <div key={activeStep} className="relative z-10 flex h-full w-full animate-subtle-fade items-center justify-center">
                 <ActiveVisual />
               </div>

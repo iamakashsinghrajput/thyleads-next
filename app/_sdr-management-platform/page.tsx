@@ -319,7 +319,7 @@ export default function SdrManagementPlatformPage() {
           {/* /platform is hidden — see app/_platform.
           <Link
             href="/platform"
-            className="mt-10 inline-flex items-center gap-2 rounded-btn bg-ember-500 px-5 py-3 text-[14px] font-semibold text-white shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all hover:bg-ember-400"
+            className="mt-10 inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-5 py-3 text-[14px] font-semibold text-pure dark:text-slate-950 shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all hover:bg-slate-800 dark:hover:bg-slate-200"
           >
             See how Harvin does it
             <ArrowRight size={15} strokeWidth={2.4} />

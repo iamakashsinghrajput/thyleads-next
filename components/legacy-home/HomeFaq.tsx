@@ -77,7 +77,7 @@ export default function HomeFaq() {
                     <span
                       className={`grid h-7 w-7 flex-shrink-0 place-items-center rounded-full transition-all duration-300 ${
                         isOpen
-                          ? 'rotate-45 bg-ember-500 text-white'
+                          ? 'rotate-45 bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
                           : 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400'
                       }`}
                     >

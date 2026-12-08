@@ -50,7 +50,7 @@ export default function PricingTeaser() {
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href={PORTAL}
-                className="group inline-flex items-center gap-2 rounded-full bg-ember-500 px-6 py-3 text-[14.5px] font-semibold text-white shadow-[0_8px_24px_rgba(201,76,30,0.35)] transition-colors hover:bg-ember-400"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14.5px] font-semibold text-slate-950 shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors hover:bg-slate-200"
               >
                 Start free
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
@@ -74,7 +74,7 @@ export default function PricingTeaser() {
                 }`}
               >
                 <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                  <span className={`grid h-5 w-5 place-items-center rounded-full text-[10px] ${i === 0 ? 'bg-ember-500 text-white' : 'bg-white/10 text-white/70'}`}>
+                  <span className={`grid h-5 w-5 place-items-center rounded-full text-[10px] ${i === 0 ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-white/10 text-white/70'}`}>
                     {i + 1}
                   </span>
                   {s.step}

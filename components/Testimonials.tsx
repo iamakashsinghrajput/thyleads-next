@@ -219,7 +219,7 @@ export default function Testimonials() {
               >
                 <svg viewBox="0 0 60 40" className="mb-5 h-6 w-auto flex-shrink-0" aria-hidden="true">
                   <path
-                    fill="#E56B2C"
+                    fill="rgb(var(--ember-400))"
                     d="M0 40V22.4C0 10 7.6 2 20 0l2.2 6.1c-6.6 1.8-10.4 5.8-10.4 11.4H21V40H0zm33 0V22.4C33 10 40.6 2 53 0l2.2 6.1c-6.6 1.8-10.4 5.8-10.4 11.4H54V40H33z"
                   />
                 </svg>

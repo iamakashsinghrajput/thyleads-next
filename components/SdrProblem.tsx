@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, BarChart3, Database, Phone, Radar, Send, Sparkles, type LucideIcon } from 'lucide-react';
 import SquigglyText from '@/components/SquigglyText';
+import HarvinLogo from '@/components/HarvinLogo';
 
 /**
  * The problem and solution statement for Harvin.
@@ -122,7 +123,7 @@ export default function SdrProblem() {
           {/* ember glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_80%_at_100%_0%,rgba(201,76,30,0.28)_0%,transparent_70%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_80%_at_100%_0%,rgb(var(--ember-500)/0.28)_0%,transparent_70%)]"
           />
 
           <div className="relative grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -141,9 +142,9 @@ export default function SdrProblem() {
               </p>
               <Link
                 href="/sdr-management-platform"
-                className="group mt-8 inline-flex items-center gap-2 rounded-btn bg-ember-500 px-5 py-3 text-[14px] font-semibold text-white
-                           shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all duration-150
-                           hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.4)]
+                className="group mt-8 inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-5 py-3 text-[14px] font-semibold text-pure dark:text-slate-950
+                           shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
+                           hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C0B09]"
               >
                 Explore the connected SDR operating platform
@@ -174,7 +175,7 @@ export default function SdrProblem() {
                 <defs>
                   <linearGradient id="sdr-converge" x1="0" x2="1" y1="0" y2="0">
                     <stop offset="0%" stopColor="rgba(255,255,255,0.15)" />
-                    <stop offset="100%" stopColor="#E56B2C" />
+                    <stop offset="100%" stopColor="rgb(var(--ember-400))" />
                   </linearGradient>
                 </defs>
                 {STACK.map((_, i) => {
@@ -192,8 +193,8 @@ export default function SdrProblem() {
                 })}
               </svg>
 
-              <div className="flex shrink-0 items-center rounded-xl border border-ember-500/40 bg-white px-4 py-3 shadow-[0_0_40px_rgba(201,76,30,0.25)]">
-                <img src="/harvin-logo.png" alt="" loading="lazy" className="h-[26px] w-auto" />
+              <div className="flex shrink-0 items-center rounded-xl border border-ember-500/40 bg-white px-4 py-3 shadow-[0_0_40px_rgb(var(--ember-500)/0.25)]">
+                <HarvinLogo alt="" className="h-[26px]" />
               </div>
             </div>
           </div>

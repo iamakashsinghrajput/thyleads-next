@@ -370,7 +370,7 @@ export default function AccountDetailPage() {
   const firstName = userName?.split(' ')[0] || 'User';
 
   return (
-    <div className="flex h-screen w-full bg-[#FDFDFD] dark:bg-[#0a0a0a] font-sans text-slate-900 dark:text-white overflow-hidden selection:bg-[#C94C1E]/20">
+    <div className="flex h-screen w-full bg-[#FDFDFD] dark:bg-[#0a0a0a] font-sans text-slate-900 dark:text-white overflow-hidden selection:bg-[rgb(var(--ember-500))]/20">
       {injectStyles()}
 
       {/* ── Nav Sidebar (same as dashboard) ── */}
@@ -485,7 +485,7 @@ export default function AccountDetailPage() {
                   href={`https://${account.normalizedDomain}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[13px] font-medium text-slate-600 dark:text-neutral-300 hover:text-[#C94C1E] dark:hover:text-[#E86335] px-4 py-2 rounded-xl border border-slate-200 dark:border-white/[0.08] hover:border-[#C94C1E]/30 bg-white dark:bg-white/[0.02] shadow-sm transition-all"
+                  className="inline-flex items-center gap-2 text-[13px] font-medium text-slate-600 dark:text-neutral-300 hover:text-[rgb(var(--ember-500))] dark:hover:text-[#E86335] px-4 py-2 rounded-xl border border-slate-200 dark:border-white/[0.08] hover:border-[rgb(var(--ember-500))]/30 bg-white dark:bg-white/[0.02] shadow-sm transition-all"
                 >
                   <ExternalLink size={14} />
                   Visit Website
@@ -507,7 +507,7 @@ export default function AccountDetailPage() {
                 <div className="fade-in-up bg-white dark:bg-[#111111] border border-slate-200/60 dark:border-white/[0.05] rounded-2xl p-6 lg:p-8 mb-6 shadow-sm">
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
                     <div className="flex items-start gap-5 lg:gap-6">
-                      <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-2xl bg-gradient-to-br from-[#C94C1E]/10 to-orange-50 dark:from-[#C94C1E]/20 dark:to-transparent border border-[#C94C1E]/20 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-inner">
+                      <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-2xl bg-gradient-to-br from-[rgb(var(--ember-500))]/10 to-orange-50 dark:from-[rgb(var(--ember-500))]/20 dark:to-transparent border border-[rgb(var(--ember-500))]/20 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-inner">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={`https://www.google.com/s2/favicons?domain=${account.normalizedDomain}&sz=128`}
@@ -516,7 +516,7 @@ export default function AccountDetailPage() {
                           onError={(e) => {
                             const t = e.target as HTMLImageElement;
                             t.style.display = 'none';
-                            t.parentElement!.innerHTML = `<span class="text-[#C94C1E] text-[32px] font-bold">${account.name[0]}</span>`;
+                            t.parentElement!.innerHTML = `<span class="text-[rgb(var(--ember-500))] text-[32px] font-bold">${account.name[0]}</span>`;
                           }}
                         />
                       </div>
@@ -540,7 +540,7 @@ export default function AccountDetailPage() {
                             <Badge icon={<Store size={12} />} text={account.businessModel || 'Pure D2C'} bg="bg-violet-50 dark:bg-violet-500/10" textCol="text-violet-700 dark:text-violet-400" border="border-violet-200 dark:border-violet-500/20" />
                           )}
                           {!techLoading && platform !== 'Custom' && (
-                            <Badge icon={<Code size={12} />} text={platform} bg="bg-orange-50 dark:bg-[#C94C1E]/10" textCol="text-orange-700 dark:text-[#E86335]" border="border-orange-200 dark:border-[#C94C1E]/20" />
+                            <Badge icon={<Code size={12} />} text={platform} bg="bg-orange-50 dark:bg-[rgb(var(--ember-500))]/10" textCol="text-orange-700 dark:text-[#E86335]" border="border-orange-200 dark:border-[rgb(var(--ember-500))]/20" />
                           )}
                         </div>
                         <div className="flex items-center gap-4 text-[13px]">
@@ -548,7 +548,7 @@ export default function AccountDetailPage() {
                             href={`https://${account.normalizedDomain}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-slate-500 dark:text-neutral-400 hover:text-[#C94C1E] dark:hover:text-[#E86335] transition-colors font-medium"
+                            className="inline-flex items-center gap-1.5 text-slate-500 dark:text-neutral-400 hover:text-[rgb(var(--ember-500))] dark:hover:text-[#E86335] transition-colors font-medium"
                           >
                             <Globe size={14} />
                             {account.normalizedDomain}
@@ -583,7 +583,7 @@ export default function AccountDetailPage() {
                     <div className="relative">
                       <button
                         onClick={() => setWlOpen(!wlOpen)}
-                        className="px-5 py-2.5 rounded-xl bg-gradient-to-b from-[#C94C1E] to-[#b5431a] text-white text-[13px] font-semibold hover:from-[#d1582a] hover:to-[#c24b1f] transition-all shadow-sm shadow-[#C94C1E]/20 flex items-center gap-2"
+                        className="px-5 py-2.5 rounded-xl bg-gradient-to-b from-[rgb(var(--ember-500))] to-[#b5431a] text-white text-[13px] font-semibold hover:from-[#d1582a] hover:to-[#c24b1f] transition-all shadow-sm shadow-[rgb(var(--ember-500))]/20 flex items-center gap-2"
                       >
                         <Plus size={16} />
                         Add to Watchlist
@@ -628,7 +628,7 @@ export default function AccountDetailPage() {
                                     value={wlNewName}
                                     onChange={e => setWlNewName(e.target.value)}
                                     onKeyDown={e => { if (e.key === 'Enter') createAndAdd(); if (e.key === 'Escape') setWlCreating(false); }}
-                                    className="flex-1 px-3 py-2 bg-white dark:bg-[#1A1A1A] border border-slate-200 dark:border-white/[0.1] rounded-xl text-[13px] text-slate-800 dark:text-white placeholder-slate-400 outline-none focus:border-[#C94C1E] focus:ring-1 focus:ring-[#C94C1E]/20 transition-all"
+                                    className="flex-1 px-3 py-2 bg-white dark:bg-[#1A1A1A] border border-slate-200 dark:border-white/[0.1] rounded-xl text-[13px] text-slate-800 dark:text-white placeholder-slate-400 outline-none focus:border-[rgb(var(--ember-500))] focus:ring-1 focus:ring-[rgb(var(--ember-500))]/20 transition-all"
                                     autoFocus
                                   />
                                   <button onClick={createAndAdd} className="px-4 py-2 rounded-xl bg-slate-800 text-white dark:bg-white dark:text-black text-[12px] font-bold hover:opacity-90 transition-opacity">
@@ -638,7 +638,7 @@ export default function AccountDetailPage() {
                               ) : (
                                 <button
                                   onClick={() => setWlCreating(true)}
-                                  className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-[#C94C1E] hover:bg-orange-50 dark:hover:bg-[#C94C1E]/10 transition-colors"
+                                  className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-[rgb(var(--ember-500))] hover:bg-orange-50 dark:hover:bg-[rgb(var(--ember-500))]/10 transition-colors"
                                 >
                                   <Plus size={16} />
                                   Create new watchlist
@@ -689,13 +689,13 @@ export default function AccountDetailPage() {
                     <div className="fade-in-up delay-200 bg-white dark:bg-[#111111] border border-slate-200/60 dark:border-white/[0.05] rounded-2xl overflow-hidden shadow-sm">
                       <div className="px-6 py-5 border-b border-slate-100 dark:border-white/[0.05] flex items-center justify-between bg-slate-50/50 dark:bg-white/[0.01]">
                         <h2 className="font-display font-[300] text-[16px] text-slate-800 dark:text-white flex items-center gap-2">
-                          <Cpu className="text-[#C94C1E] dark:text-[#E86335]" size={18} />
+                          <Cpu className="text-[rgb(var(--ember-500))] dark:text-[#E86335]" size={18} />
                           Technology Stack
                           {techCount > 0 && <span className="text-[12px] font-semibold text-slate-500 bg-slate-200 dark:bg-white/10 px-2 py-0.5 rounded-full ml-1">{techCount}</span>}
                         </h2>
                         {techCount > 0 && (
                           <button onClick={() => { window.location.href = portalUrl(); }}
-                            className="text-[13px] font-semibold text-[#C94C1E] dark:text-[#E86335] hover:opacity-80 transition-opacity flex items-center gap-1">
+                            className="text-[13px] font-semibold text-[rgb(var(--ember-500))] dark:text-[#E86335] hover:opacity-80 transition-opacity flex items-center gap-1">
                             Full scan <ChevronRight size={14} />
                           </button>
                         )}
@@ -705,10 +705,10 @@ export default function AccountDetailPage() {
                           <div className="flex flex-col gap-4 py-6 max-w-md mx-auto">
                             <div className="flex items-center justify-between text-[13px] font-semibold text-slate-700 dark:text-neutral-300">
                                 <span>{scanProgress < 30 ? 'Connecting to site...' : scanProgress < 60 ? 'Analyzing source code...' : scanProgress < 90 ? 'Detecting frameworks...' : 'Finalizing...'}</span>
-                                <span className="text-[#C94C1E]">{Math.round(scanProgress)}%</span>
+                                <span className="text-[rgb(var(--ember-500))]">{Math.round(scanProgress)}%</span>
                             </div>
                             <div className="h-2 rounded-full bg-slate-100 dark:bg-white/[0.05] overflow-hidden">
-                              <div className="h-full rounded-full bg-gradient-to-r from-[#C94C1E] to-[#E86335] transition-all duration-300 ease-out relative" style={{ width: `${scanProgress}%` }}>
+                              <div className="h-full rounded-full bg-gradient-to-r from-[rgb(var(--ember-500))] to-[#E86335] transition-all duration-300 ease-out relative" style={{ width: `${scanProgress}%` }}>
                                 <div className="absolute inset-0 bg-white/20 w-full animate-[shimmer_2s_infinite]" style={{ backgroundImage: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)' }} />
                               </div>
                             </div>
@@ -819,7 +819,7 @@ export default function AccountDetailPage() {
                         </div>
                         <div className="flex items-center justify-between mt-2">
                             {account.updatedAt && <p className="text-[11px] font-medium text-slate-400 dark:text-neutral-500">Last verified {formatDate(account.updatedAt)}</p>}
-                            <button className="text-[11px] font-bold text-slate-500 hover:text-[#C94C1E] transition-colors">Report Issue</button>
+                            <button className="text-[11px] font-bold text-slate-500 hover:text-[rgb(var(--ember-500))] transition-colors">Report Issue</button>
                         </div>
                       </div>
                     </div>
@@ -832,11 +832,11 @@ export default function AccountDetailPage() {
                       <div className="flex flex-col p-2">
                         <a href={`https://${account.normalizedDomain}`} target="_blank" rel="noopener noreferrer"
                           className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors group">
-                          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.05] flex items-center justify-center text-slate-500 group-hover:text-[#C94C1E] group-hover:bg-orange-50 dark:group-hover:bg-[#C94C1E]/10 transition-colors">
+                          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.05] flex items-center justify-center text-slate-500 group-hover:text-[rgb(var(--ember-500))] group-hover:bg-orange-50 dark:group-hover:bg-[rgb(var(--ember-500))]/10 transition-colors">
                               <Globe size={16} />
                           </div>
                           <span className="text-[13px] font-semibold text-slate-700 dark:text-neutral-200 flex-1">Company Website</span>
-                          <ExternalLink size={14} className="text-slate-300 dark:text-neutral-600 group-hover:text-[#C94C1E] transition-colors" />
+                          <ExternalLink size={14} className="text-slate-300 dark:text-neutral-600 group-hover:text-[rgb(var(--ember-500))] transition-colors" />
                         </a>
                         {account.iosAppUrl && !['deep-link-detected','badge-detected','text-detected','section-detected'].includes(account.iosAppUrl) && (
                           <a href={account.iosAppUrl} target="_blank" rel="noopener noreferrer"
@@ -871,7 +871,7 @@ export default function AccountDetailPage() {
                         <Layers className="text-blue-500" size={18} /> Similar Accounts
                     </h2>
                     {account.similar.length > 0 && (
-                      <button onClick={() => { window.location.href = portalTab('lookalike'); }} className="text-[13px] font-semibold text-[#C94C1E] dark:text-[#E86335] hover:opacity-80 transition-opacity flex items-center gap-1">
+                      <button onClick={() => { window.location.href = portalTab('lookalike'); }} className="text-[13px] font-semibold text-[rgb(var(--ember-500))] dark:text-[#E86335] hover:opacity-80 transition-opacity flex items-center gap-1">
                         Explore all <ChevronRight size={14} />
                       </button>
                     )}
@@ -881,9 +881,9 @@ export default function AccountDetailPage() {
                       {account.similar.slice(0, 3).map(s => (
                         <button key={s.normalizedDomain} onClick={() => router.push(`/account/${s.normalizedDomain}`)}
                           className="w-full flex items-center gap-4 px-6 py-5 hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition-colors group text-left">
-                          <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.1] flex items-center justify-center text-[16px] font-bold text-slate-500 dark:text-neutral-400 flex-shrink-0 group-hover:bg-orange-50 group-hover:text-[#C94C1E] dark:group-hover:bg-[#C94C1E]/10 transition-colors shadow-sm">{s.name[0]}</div>
+                          <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.1] flex items-center justify-center text-[16px] font-bold text-slate-500 dark:text-neutral-400 flex-shrink-0 group-hover:bg-orange-50 group-hover:text-[rgb(var(--ember-500))] dark:group-hover:bg-[rgb(var(--ember-500))]/10 transition-colors shadow-sm">{s.name[0]}</div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-[15px] font-bold text-slate-800 dark:text-neutral-100 truncate group-hover:text-[#C94C1E] dark:group-hover:text-[#E86335] transition-colors mb-0.5">{s.name}</p>
+                            <p className="text-[15px] font-bold text-slate-800 dark:text-neutral-100 truncate group-hover:text-[rgb(var(--ember-500))] dark:group-hover:text-[#E86335] transition-colors mb-0.5">{s.name}</p>
                             <p className="text-[12px] font-medium text-slate-500 dark:text-neutral-400 truncate">{s.category}{s.subCategory && s.subCategory !== s.category ? ` · ${s.subCategory}` : ''}</p>
                           </div>
                         </button>
@@ -924,7 +924,7 @@ function SignalCard({ active, blocked, loading, icon, text, date, color = "emera
     if (active) {
         if (color === "emerald") { bgCol = "bg-emerald-50/50 dark:bg-emerald-500/10 border-emerald-100 dark:border-emerald-500/20"; dotCol = "bg-emerald-500"; }
         if (color === "blue") { bgCol = "bg-blue-50/50 dark:bg-blue-500/10 border-blue-100 dark:border-blue-500/20"; dotCol = "bg-blue-500"; }
-        if (color === "orange") { bgCol = "bg-orange-50/50 dark:bg-[#C94C1E]/10 border-orange-100 dark:border-[#C94C1E]/20"; dotCol = "bg-[#C94C1E]"; }
+        if (color === "orange") { bgCol = "bg-orange-50/50 dark:bg-[rgb(var(--ember-500))]/10 border-orange-100 dark:border-[rgb(var(--ember-500))]/20"; dotCol = "bg-[rgb(var(--ember-500))]"; }
         if (color === "violet") { bgCol = "bg-violet-50/50 dark:bg-violet-500/10 border-violet-100 dark:border-violet-500/20"; dotCol = "bg-violet-500"; }
     } else if (blocked) {
         bgCol = "bg-amber-50/50 dark:bg-amber-500/10 border-amber-100 dark:border-amber-500/20";
@@ -966,7 +966,7 @@ function NavBtn({ icon, label, active, locked, onClick }: {
       onClick={onClick}
       className={`w-full flex items-center gap-2.5 rounded-lg transition-all px-3 py-2 ${
         active
-          ? 'bg-orange-50 dark:bg-[#C94C1E]/10 text-[#C94C1E]'
+          ? 'bg-orange-50 dark:bg-[rgb(var(--ember-500))]/10 text-[rgb(var(--ember-500))]'
           : 'text-slate-500 dark:text-neutral-400 hover:bg-slate-50 dark:hover:bg-white/[0.04]'
       }`}
     >
@@ -1181,8 +1181,8 @@ function SimilarAccountsModal({ domain, brandName, open, onClose }: {
                 onClick={() => toggleBasis(b.key)}
                 className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-semibold transition-all flex-shrink-0 border ${
                   isActive
-                    ? 'bg-[#C94C1E] text-white border-transparent shadow-sm'
-                    : 'bg-white dark:bg-[#1A1A1A] text-slate-600 dark:text-neutral-300 border-slate-200 dark:border-white/[0.1] hover:border-[#C94C1E]/30 hover:text-[#C94C1E]'
+                    ? 'bg-[rgb(var(--ember-500))] text-white border-transparent shadow-sm'
+                    : 'bg-white dark:bg-[#1A1A1A] text-slate-600 dark:text-neutral-300 border-slate-200 dark:border-white/[0.1] hover:border-[rgb(var(--ember-500))]/30 hover:text-[rgb(var(--ember-500))]'
                 }`}
               >
                 {isActive && <Check size={12} className="stroke-[3]" />}
@@ -1198,7 +1198,7 @@ function SimilarAccountsModal({ domain, brandName, open, onClose }: {
           {/* Left: select/deselect */}
           <button onClick={selectAll} className="flex items-center gap-2.5 text-[12px] font-semibold text-slate-600 dark:text-neutral-300 hover:text-slate-800 dark:hover:text-white transition-colors">
             <div className={`w-[18px] h-[18px] rounded border-2 flex items-center justify-center transition-all ${
-              selected.size > 0 && selected.size === accounts.length ? 'bg-[#C94C1E] border-[#C94C1E]' : 'border-slate-300 dark:border-white/[0.15]'
+              selected.size > 0 && selected.size === accounts.length ? 'bg-[rgb(var(--ember-500))] border-[rgb(var(--ember-500))]' : 'border-slate-300 dark:border-white/[0.15]'
             }`}>
               {selected.size > 0 && selected.size === accounts.length && <Check size={11} className="text-white stroke-[3]" />}
             </div>
@@ -1207,11 +1207,11 @@ function SimilarAccountsModal({ domain, brandName, open, onClose }: {
 
           {/* Right: count + add to watchlist + close */}
           <div className="flex items-center gap-3">
-            {selected.size > 0 && <span className="text-[13px] font-bold text-[#C94C1E]">{selected.size} selected</span>}
+            {selected.size > 0 && <span className="text-[13px] font-bold text-[rgb(var(--ember-500))]">{selected.size} selected</span>}
             {selected.size > 0 && (
               <div className="relative">
                 <button onClick={() => setWlDropdown(!wlDropdown)}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C94C1E] text-white text-[13px] font-semibold hover:bg-[#b5431a] transition-all shadow-sm">
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[rgb(var(--ember-500))] text-white text-[13px] font-semibold hover:bg-[#b5431a] transition-all shadow-sm">
                   <Plus size={14} /> Add to Watchlist
                 </button>
                 {wlDropdown && (
@@ -1234,9 +1234,9 @@ function SimilarAccountsModal({ domain, brandName, open, onClose }: {
                       <div className="flex gap-2">
                         <input type="text" placeholder="New watchlist name..." value={wlNewName} onChange={e => setWlNewName(e.target.value)}
                           onKeyDown={e => { if (e.key === 'Enter' && wlNewName.trim()) { addToWatchlist('new:' + wlNewName.trim()); setWlNewName(''); } }}
-                          className="flex-1 px-3 py-2 bg-white dark:bg-[#1A1A1A] border border-slate-200 dark:border-white/[0.1] rounded-lg text-[12px] text-slate-800 dark:text-white placeholder-slate-400 outline-none focus:border-[#C94C1E] transition-colors" />
+                          className="flex-1 px-3 py-2 bg-white dark:bg-[#1A1A1A] border border-slate-200 dark:border-white/[0.1] rounded-lg text-[12px] text-slate-800 dark:text-white placeholder-slate-400 outline-none focus:border-[rgb(var(--ember-500))] transition-colors" />
                         <button onClick={() => { if (wlNewName.trim()) { addToWatchlist('new:' + wlNewName.trim()); setWlNewName(''); } }}
-                          className="px-4 py-2 rounded-lg bg-[#C94C1E]/80 hover:bg-[#C94C1E] text-white text-[12px] font-bold transition-colors">Create</button>
+                          className="px-4 py-2 rounded-lg bg-[rgb(var(--ember-500))]/80 hover:bg-[rgb(var(--ember-500))] text-white text-[12px] font-bold transition-colors">Create</button>
                       </div>
                     </div>
                   </div>
@@ -1253,7 +1253,7 @@ function SimilarAccountsModal({ domain, brandName, open, onClose }: {
         <div className="flex-1 overflow-y-auto custom-scrollbar bg-slate-50/30 dark:bg-transparent">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20 gap-4">
-              <Loader2 size={28} className="animate-spin text-[#C94C1E]" />
+              <Loader2 size={28} className="animate-spin text-[rgb(var(--ember-500))]" />
               <p className="text-[14px] font-medium text-slate-500">Finding matches...</p>
             </div>
           ) : accounts.length === 0 ? (
@@ -1270,12 +1270,12 @@ function SimilarAccountsModal({ domain, brandName, open, onClose }: {
               {accounts.map(a => (
                 <div key={a.normalizedDomain}
                   className={`flex items-center gap-3 px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors group ${
-                    selected.has(a.normalizedDomain) ? 'bg-orange-50/50 dark:bg-[#C94C1E]/5' : 'bg-white dark:bg-transparent'
+                    selected.has(a.normalizedDomain) ? 'bg-orange-50/50 dark:bg-[rgb(var(--ember-500))]/5' : 'bg-white dark:bg-transparent'
                   }`}>
                   {/* Checkbox */}
                   <button onClick={() => toggleSelect(a.normalizedDomain)}
                     className={`w-[18px] h-[18px] rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${
-                      selected.has(a.normalizedDomain) ? 'bg-[#C94C1E] border-[#C94C1E]' : 'border-slate-300 dark:border-white/[0.15] group-hover:border-[#C94C1E]/50'
+                      selected.has(a.normalizedDomain) ? 'bg-[rgb(var(--ember-500))] border-[rgb(var(--ember-500))]' : 'border-slate-300 dark:border-white/[0.15] group-hover:border-[rgb(var(--ember-500))]/50'
                     }`}>
                     {selected.has(a.normalizedDomain) && <Check size={11} className="text-white stroke-[3]" />}
                   </button>
@@ -1288,7 +1288,7 @@ function SimilarAccountsModal({ domain, brandName, open, onClose }: {
                   <button onClick={() => { onClose(); router.push(`/account/${a.normalizedDomain}`); }}
                     className="flex-1 min-w-0 text-left">
                     <div className="flex items-center gap-2 mb-0.5">
-                      <span className="text-[14px] font-bold text-slate-800 dark:text-white group-hover:text-[#C94C1E] transition-colors truncate">{a.name}</span>
+                      <span className="text-[14px] font-bold text-slate-800 dark:text-white group-hover:text-[rgb(var(--ember-500))] transition-colors truncate">{a.name}</span>
                       {a.topTech && a.topTech.length > 0 && (
                         <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/15 px-1.5 py-0.5 rounded-full flex-shrink-0">{a.topTech.length} tech</span>
                       )}
@@ -1303,22 +1303,22 @@ function SimilarAccountsModal({ domain, brandName, open, onClose }: {
                   {/* Badges — all active filters */}
                   <div className="hidden sm:flex items-center gap-1.5 flex-shrink-0">
                     {activeBases.has('category') && (
-                      <span className="text-[10px] font-bold text-[#C94C1E] bg-[#C94C1E]/10 ring-1 ring-[#C94C1E]/30 px-2 py-0.5 rounded">{a.category}</span>
+                      <span className="text-[10px] font-bold text-[rgb(var(--ember-500))] bg-[rgb(var(--ember-500))]/10 ring-1 ring-[rgb(var(--ember-500))]/30 px-2 py-0.5 rounded">{a.category}</span>
                     )}
                     {activeBases.has('appPresence') && (
-                      <span className="text-[10px] font-bold text-[#C94C1E] bg-[#C94C1E]/10 ring-1 ring-[#C94C1E]/30 px-2 py-0.5 rounded">{a.appPresence === 'Both iOS & Android' ? 'iOS+Android' : a.appPresence}</span>
+                      <span className="text-[10px] font-bold text-[rgb(var(--ember-500))] bg-[rgb(var(--ember-500))]/10 ring-1 ring-[rgb(var(--ember-500))]/30 px-2 py-0.5 rounded">{a.appPresence === 'Both iOS & Android' ? 'iOS+Android' : a.appPresence}</span>
                     )}
                     {activeBases.has('offlineStores') && (
-                      <span className="text-[10px] font-bold text-[#C94C1E] bg-[#C94C1E]/10 ring-1 ring-[#C94C1E]/30 px-2 py-0.5 rounded">{a.offlineStores} stores</span>
+                      <span className="text-[10px] font-bold text-[rgb(var(--ember-500))] bg-[rgb(var(--ember-500))]/10 ring-1 ring-[rgb(var(--ember-500))]/30 px-2 py-0.5 rounded">{a.offlineStores} stores</span>
                     )}
                     {activeBases.has('businessModel') && (
-                      <span className="text-[10px] font-bold text-[#C94C1E] bg-[#C94C1E]/10 ring-1 ring-[#C94C1E]/30 px-2 py-0.5 rounded">{a.businessModel || 'Pure D2C'}</span>
+                      <span className="text-[10px] font-bold text-[rgb(var(--ember-500))] bg-[rgb(var(--ember-500))]/10 ring-1 ring-[rgb(var(--ember-500))]/30 px-2 py-0.5 rounded">{a.businessModel || 'Pure D2C'}</span>
                     )}
                     {activeBases.has('tech') && a.topTech && a.topTech.length > 0 && (
-                      <span className="text-[10px] font-bold text-[#C94C1E] bg-[#C94C1E]/10 ring-1 ring-[#C94C1E]/30 px-2 py-0.5 rounded">{a.topTech.join(', ')}</span>
+                      <span className="text-[10px] font-bold text-[rgb(var(--ember-500))] bg-[rgb(var(--ember-500))]/10 ring-1 ring-[rgb(var(--ember-500))]/30 px-2 py-0.5 rounded">{a.topTech.join(', ')}</span>
                     )}
                     {activeBases.has('region') && (
-                      <span className="text-[10px] font-bold text-[#C94C1E] bg-[#C94C1E]/10 ring-1 ring-[#C94C1E]/30 px-2 py-0.5 rounded">{a.region}</span>
+                      <span className="text-[10px] font-bold text-[rgb(var(--ember-500))] bg-[rgb(var(--ember-500))]/10 ring-1 ring-[rgb(var(--ember-500))]/30 px-2 py-0.5 rounded">{a.region}</span>
                     )}
                   </div>
                 </div>

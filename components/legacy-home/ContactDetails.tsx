@@ -366,7 +366,7 @@ function Demo({ clock, reduced }: { clock: number; reduced: boolean }) {
           return (
             <span
               key={`${i}-${k}`}
-              className="absolute whitespace-nowrap rounded-full bg-ember-500 px-2 py-0.5 text-[11px] font-semibold text-white"
+              className="absolute whitespace-nowrap rounded-full bg-slate-950 dark:bg-white px-2 py-0.5 text-[11px] font-semibold text-pure dark:text-slate-950"
               style={{
                 left: x0 + (x1 - x0) * m,
                 top: y0 + (y1 - y0) * m - Math.sin(m * Math.PI) * 22,
@@ -429,8 +429,8 @@ function Cell({ kind, value, i, clock }: { kind: Kind; value: string | null; i: 
       <span
         className="flex h-8 w-full items-center gap-1.5 rounded-md px-1.5"
         style={{
-          boxShadow: glow > 0 ? `0 0 0 ${3 * glow}px rgb(201 76 30 / ${0.25 * glow})` : 'none',
-          background: glow > 0 ? `rgb(201 76 30 / ${0.06 * glow})` : 'transparent',
+          boxShadow: glow > 0 ? `0 0 0 ${3 * glow}px rgb(var(--ember-500) / ${0.25 * glow})` : 'none',
+          background: glow > 0 ? `rgb(var(--ember-500) / ${0.06 * glow})` : 'transparent',
         }}
       >
         {resolved ? (

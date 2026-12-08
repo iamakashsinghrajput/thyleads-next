@@ -79,7 +79,7 @@ export default function HomeFaq() {
                   </span>
                   <span
                     className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-slate-300 dark:border-white/20 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 bg-ember-500 border-ember-500 text-white' : 'text-slate-500 dark:text-slate-400'
+                      isOpen ? 'rotate-180 bg-slate-950 dark:bg-white border-slate-950 dark:border-white text-pure dark:text-slate-950' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     <ChevronDown size={14} strokeWidth={2.5} />

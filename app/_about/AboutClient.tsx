@@ -21,6 +21,8 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useModal } from '@/components/ModalContext';
+import HarvinLogo from '@/components/HarvinLogo';
+import HarvinMark from '@/components/HarvinMark';
 
 /* ── Content ──────────────────────────────────────────────────────────────── */
 
@@ -91,7 +93,7 @@ export default function AboutClient() {
       <section className="relative overflow-hidden border-b border-slate-200 px-6 pb-20 pt-28 dark:border-white/[0.08] lg:pb-28 lg:pt-36">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_0%,rgba(201,76,30,0.12),transparent_70%)] dark:bg-[radial-gradient(55%_60%_at_50%_0%,rgba(201,76,30,0.2),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_0%,rgb(var(--ember-500)/0.12),transparent_70%)] dark:bg-[radial-gradient(55%_60%_at_50%_0%,rgb(var(--ember-500)/0.2),transparent_70%)]"
         />
         <div
           aria-hidden="true"
@@ -116,9 +118,9 @@ export default function AboutClient() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/sdr-management-platform"
-              className="group inline-flex items-center gap-2 rounded-btn bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white
-                         shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all duration-150
-                         hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.4)]
+              className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
+                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
+                         hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
             >
               See Harvin
@@ -181,7 +183,7 @@ export default function AboutClient() {
               ))}
 
               <li className="relative">
-                <span className="absolute -left-[49px] top-1 flex h-8 w-8 items-center justify-center rounded-full bg-ember-500 font-mono text-[11px] font-semibold text-white shadow-[0_0_0_6px_rgba(201,76,30,0.15)] sm:-left-[57px]">
+                <span className="absolute -left-[49px] top-1 flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 dark:bg-white font-mono text-[11px] font-semibold text-pure dark:text-slate-950 shadow-[0_0_0_6px_rgba(13,13,12,0.15)] sm:-left-[57px]">
                   03
                 </span>
                 <p className="text-[21px] font-semibold leading-snug text-slate-900 dark:text-white">
@@ -195,7 +197,7 @@ export default function AboutClient() {
 
             {/* The question */}
             <div className="relative mt-12 overflow-hidden rounded-modal border border-white/[0.08] bg-[#0C0B09] p-8 shadow-[0_4px_40px_rgba(0,0,0,0.35)] sm:p-10">
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_100%_0%,rgba(201,76,30,0.3),transparent_70%)]" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_100%_0%,rgb(var(--ember-500)/0.3),transparent_70%)]" />
               <Quote aria-hidden="true" size={64} className="absolute -right-2 -top-2 rotate-180 text-white/[0.05]" />
               <p className="relative text-[12px] font-semibold uppercase tracking-[0.14em] text-ember-400">
                 A product built around one question
@@ -210,7 +212,7 @@ export default function AboutClient() {
 
       {/* ── 3. WHY WE BUILT HARVIN ───────────────────────────────────────── */}
       <section className="relative overflow-hidden border-b border-white/[0.06] bg-[#0C0B09] px-6 py-20 text-white lg:py-28">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_70%_at_0%_100%,rgba(201,76,30,0.22),transparent_70%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_70%_at_0%_100%,rgb(var(--ember-500)/0.22),transparent_70%)]" />
         <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <Eyebrow dark>Our purpose</Eyebrow>
@@ -262,10 +264,10 @@ export default function AboutClient() {
                 <span className="h-px flex-1 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.18)_0_6px,transparent_6px_12px)]" />
               </div>
 
-              <div className="relative overflow-hidden rounded-card border border-ember-500/40 bg-ember-500/[0.08] p-5 shadow-[0_0_40px_rgba(201,76,30,0.2)]">
+              <div className="relative overflow-hidden rounded-card border border-ember-500/40 bg-ember-500/[0.08] p-5 shadow-[0_0_40px_rgb(var(--ember-500)/0.2)]">
                 <div className="flex items-center gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white">
-                    <img src="/harvin-mark.png" alt="" className="h-6 w-auto" />
+                    <HarvinMark className="h-6" />
                   </span>
                   <div>
                     <p className="text-[15px] font-semibold text-white">The layer connecting the work</p>
@@ -291,9 +293,9 @@ export default function AboutClient() {
           <div className="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-[1fr_300px_1fr] lg:gap-6">
             {/* Hub — sits in the middle column on desktop */}
             <div className="relative order-first flex flex-col items-center justify-center overflow-hidden rounded-modal border border-white/[0.08] bg-[#0C0B09] p-8 text-center md:col-span-2 lg:order-none lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_100%,rgba(201,76,30,0.35),transparent_70%)]" />
-              <span className="relative rounded-xl bg-white px-4 py-3 shadow-[0_0_40px_rgba(201,76,30,0.3)]">
-                <img src="/harvin-logo.png" alt="Harvin" className="h-[24px] w-auto" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_100%,rgb(var(--ember-500)/0.35),transparent_70%)]" />
+              <span className="relative rounded-xl bg-white px-4 py-3 shadow-[0_0_40px_rgb(var(--ember-500)/0.3)]">
+                <HarvinLogo alt="Harvin" loading="eager" className="h-[24px]" />
               </span>
               <span className="relative mt-6 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ember-400">
                 <Workflow size={14} aria-hidden="true" />
@@ -442,7 +444,7 @@ export default function AboutClient() {
 
       {/* ── 7. CLOSING CTA ───────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-[#0C0B09] px-6 py-24 text-white lg:py-32">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_0%,rgba(201,76,30,0.3),transparent_70%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_0%,rgb(var(--ember-500)/0.3),transparent_70%)]" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(60%_70%_at_50%_30%,#000,transparent)]"
@@ -459,9 +461,9 @@ export default function AboutClient() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/sdr-management-platform"
-              className="group inline-flex items-center gap-2 rounded-btn bg-ember-500 px-6 py-3.5 text-[15px] font-semibold text-white
-                         shadow-[0_1px_4px_rgba(201,76,30,0.3)] transition-all duration-150
-                         hover:bg-ember-400 hover:shadow-[0_4px_14px_rgba(201,76,30,0.4)]
+              className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
+                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
+                         hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C0B09]"
             >
               Explore Harvin

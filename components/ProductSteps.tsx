@@ -136,7 +136,7 @@ function DiscoverPanel() {
                       <span key={o.name} className="flex items-center gap-2">
                         <span
                           className={`grid h-[14px] w-[14px] flex-shrink-0 place-items-center rounded-[4px] ${
-                            o.on ? 'bg-ember-500 text-white' : 'ring-1 ring-slate-300 dark:ring-white/20'
+                            o.on ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'ring-1 ring-slate-300 dark:ring-white/20'
                           }`}
                         >
                           {o.on && <Check size={9} strokeWidth={3.5} />}
@@ -240,7 +240,7 @@ function SignalAlert() {
                   <span key={t.name} className="flex items-center gap-2">
                     <span
                       className={`grid h-[14px] w-[14px] flex-shrink-0 place-items-center rounded-[4px] ${
-                        t.on ? 'bg-ember-500 text-white' : 'ring-1 ring-slate-300 dark:ring-white/20'
+                        t.on ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'ring-1 ring-slate-300 dark:ring-white/20'
                       }`}
                     >
                       {t.on && <Check size={9} strokeWidth={3.5} />}
@@ -573,7 +573,7 @@ function CampaignComposer() {
 
       {/* ── Send ───────────────────────────────────────────────────────── */}
       <div className="flex items-center gap-3 border-t border-slate-200/70 px-4 py-3 dark:border-white/[0.06]">
-        <span className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ember-500 py-2.5 text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(201,76,30,0.3)]">
+        <span className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-950 dark:bg-white py-2.5 text-[14px] font-semibold text-pure dark:text-slate-950 shadow-[0_6px_16px_rgba(13,13,12,0.3)]">
           <Send size={15} strokeWidth={2.2} />
           Launch campaign
         </span>

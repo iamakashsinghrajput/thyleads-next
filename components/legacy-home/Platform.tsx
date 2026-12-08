@@ -291,7 +291,7 @@ export const WATCHLISTS = [
   },
   {
     name: 'MarTech',
-    tint: '#C94C1E',
+    tint: 'rgb(var(--ember-500))',
     total: 38,
     fresh: 5,
     members: [
@@ -615,7 +615,7 @@ function LookalikeVisual() {
                     <span
                       className={`grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-[5px] ${
                         m.picked
-                          ? 'bg-ember-500 text-white'
+                          ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
                           : 'ring-1 ring-slate-300 dark:ring-white/20'
                       }`}
                     >
@@ -637,7 +637,7 @@ function LookalikeVisual() {
 
               {/* Step 3 — the action the whole module exists for */}
               <div className="border-t border-slate-200/70 px-4 py-3 dark:border-white/[0.06]">
-                <span className="flex items-center justify-center gap-2 rounded-xl bg-ember-500 py-2.5 text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(201,76,30,0.3)]">
+                <span className="flex items-center justify-center gap-2 rounded-xl bg-slate-950 dark:bg-white py-2.5 text-[14px] font-semibold text-pure dark:text-slate-950 shadow-[0_6px_16px_rgba(13,13,12,0.3)]">
                   <Send size={15} strokeWidth={2.2} />
                   Launch campaign to {PICKED_COUNT}
                 </span>
@@ -668,16 +668,16 @@ function LookalikeVisual() {
                   <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-[150px] w-full" aria-hidden="true">
                     <defs>
                       <linearGradient id="lookalikeFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#C94C1E" stopOpacity="0.16" />
-                        <stop offset="100%" stopColor="#C94C1E" stopOpacity="0" />
+                        <stop offset="0%" stopColor="rgb(var(--ember-500))" stopOpacity="0.16" />
+                        <stop offset="100%" stopColor="rgb(var(--ember-500))" stopOpacity="0" />
                       </linearGradient>
                     </defs>
                     {[0.25, 0.5, 0.75].map((f) => (
                       <line key={f} x1="0" y1={H * f} x2={W} y2={H * f} className="stroke-slate-200 dark:stroke-white/10" strokeWidth="0.6" />
                     ))}
                     <path d={`${match} L ${W} ${H} L 0 ${H} Z`} fill="url(#lookalikeFill)" />
-                    <path d={baseline} fill="none" stroke="#E56B2C" strokeWidth="2" strokeDasharray="4 3.5" vectorEffect="non-scaling-stroke" />
-                    <path d={match} fill="none" stroke="#C94C1E" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+                    <path d={baseline} fill="none" stroke="rgb(var(--ember-400))" strokeWidth="2" strokeDasharray="4 3.5" vectorEffect="non-scaling-stroke" />
+                    <path d={match} fill="none" stroke="rgb(var(--ember-500))" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
                   </svg>
                 </div>
               </div>
@@ -702,7 +702,7 @@ function LookalikeVisual() {
 
       {/* Assistant exchange, floating over the console's lower-left corner */}
       <div className="absolute bottom-5 left-3 flex flex-col items-start gap-2.5 sm:left-5">
-        <span className="rounded-xl bg-ember-500 px-4 py-2.5 text-[14px] font-medium text-white shadow-[0_10px_24px_rgba(201,76,30,0.35)]">
+        <span className="rounded-xl bg-slate-950 dark:bg-white px-4 py-2.5 text-[14px] font-medium text-pure dark:text-slate-950 shadow-[0_10px_24px_rgba(13,13,12,0.35)]">
           Find accounts like Snowflake
         </span>
         <span className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-[0_10px_24px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-[#1a1714]">
@@ -877,7 +877,7 @@ function CampaignsVisual() {
               <div className="flex items-center gap-3 py-[9px]">
                 <span
                   className={`grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-full ${
-                    s.done ? 'bg-ember-500 text-white' : 'ring-1 ring-slate-300 dark:ring-white/20'
+                    s.done ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'ring-1 ring-slate-300 dark:ring-white/20'
                   }`}
                 >
                   {s.done && <Check size={11} strokeWidth={3.4} />}
@@ -1015,7 +1015,7 @@ function DialerVisual() {
               </div>
 
               <div className="mt-2 flex items-center gap-2.5">
-                <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-ember-500 text-white">
+                <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
                   <Play size={11} strokeWidth={3} className="ml-[1px]" />
                 </span>
                 <span className="flex h-[26px] min-w-0 flex-1 items-center gap-[2px]">
@@ -1040,7 +1040,7 @@ function DialerVisual() {
                   key={d}
                   className={`rounded-lg px-2.5 py-1.5 text-[12px] font-semibold ${
                     n === 0
-                      ? 'bg-ember-500 text-white'
+                      ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
                       : 'border border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300'
                   }`}
                 >
@@ -1095,7 +1095,7 @@ function MeetingsVisual() {
                       key={o}
                       className={`rounded-lg px-2.5 py-1.5 text-[12px] font-semibold ${
                         n === 0
-                          ? 'bg-ember-500 text-white'
+                          ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
                           : 'border border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300'
                       }`}
                     >

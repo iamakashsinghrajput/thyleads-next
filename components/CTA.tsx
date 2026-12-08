@@ -182,9 +182,9 @@ export default function CTA() {
               />
               <button
                 type="submit"
-                className="m-1 flex flex-shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-ember-500 px-5 py-3
-                           text-[14px] font-semibold text-white shadow-[0_2px_8px_rgba(201,76,30,0.3)] transition-all duration-200
-                           hover:bg-ember-400 hover:shadow-[0_4px_16px_rgba(201,76,30,0.45)]
+                className="m-1 flex flex-shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-950 dark:bg-white px-5 py-3
+                           text-[14px] font-semibold text-pure dark:text-slate-950 shadow-[0_2px_8px_rgba(13,13,12,0.3)] transition-all duration-200
+                           hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_16px_rgba(13,13,12,0.45)]
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
               >
                 Book a demo
@@ -213,7 +213,7 @@ export default function CTA() {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(201,76,30,0.10),transparent_55%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgb(var(--ember-500)/0.10),transparent_55%)]"
             />
             {/* Layered: a dimmed card behind for depth, the live feed, then the
                 buying-window callout overlapping its lower-left. */}

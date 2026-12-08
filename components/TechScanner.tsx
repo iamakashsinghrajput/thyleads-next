@@ -79,7 +79,7 @@ export default function TechScanner() {
         <div className="flex justify-center">
           <a
             href={portalUrl()}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-[14px] font-semibold text-white bg-[#C94C1E] hover:bg-[#b5431a] transition-all"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-[14px] font-semibold text-white bg-[rgb(var(--ember-500))] hover:bg-[#b5431a] transition-all"
           >
             Sign in
           </a>
@@ -98,12 +98,12 @@ export default function TechScanner() {
                    border-2 border-slate-200 dark:border-slate-700
                    shadow-[0_4px_20px_rgba(0,0,0,0.08)]
                    dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)]
-                   hover:border-[#C94C1E]/40
-                   focus-within:border-[#C94C1E] focus-within:shadow-[0_4px_24px_rgba(201,76,30,0.15)]
+                   hover:border-[rgb(var(--ember-500))]/40
+                   focus-within:border-[rgb(var(--ember-500))] focus-within:shadow-[0_4px_24px_rgb(var(--ember-500)/0.15)]
                    transition-all duration-200"
       >
         <div className="pl-3 flex-shrink-0">
-          <svg className="w-5 h-5 text-[#C94C1E]" viewBox="0 0 20 20" fill="none">
+          <svg className="w-5 h-5 text-[rgb(var(--ember-500))]" viewBox="0 0 20 20" fill="none">
             <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.5" />
             <path d="M10 2c-2 2-3 5-3 8s1 6 3 8M10 2c2 2 3 5 3 8s-1 6-3 8M2 10h16" stroke="currentColor" strokeWidth="1.5" />
           </svg>
@@ -124,10 +124,10 @@ export default function TechScanner() {
           disabled={!inputUrl.trim()}
           className="flex-shrink-0 inline-flex items-center gap-1.5 px-6 py-3 rounded-xl
                      text-[15px] font-bold text-white
-                     bg-[#C94C1E]
+                     bg-[rgb(var(--ember-500))]
                      hover:bg-[#b5431a]
-                     shadow-[0_2px_8px_rgba(201,76,30,0.35)]
-                     hover:shadow-[0_4px_16px_rgba(201,76,30,0.45)]
+                     shadow-[0_2px_8px_rgb(var(--ember-500)/0.35)]
+                     hover:shadow-[0_4px_16px_rgb(var(--ember-500)/0.45)]
                      disabled:opacity-40 disabled:cursor-not-allowed
                      transition-all duration-150"
         >
@@ -151,8 +151,8 @@ export default function TechScanner() {
                        bg-white dark:bg-white/[0.05]
                        border border-slate-200 dark:border-white/[0.08]
                        shadow-sm
-                       hover:border-[#C94C1E]/40 hover:text-[#C94C1E]
-                       hover:shadow-[0_2px_8px_rgba(201,76,30,0.1)]
+                       hover:border-[rgb(var(--ember-500))]/40 hover:text-[rgb(var(--ember-500))]
+                       hover:shadow-[0_2px_8px_rgb(var(--ember-500)/0.1)]
                        active:scale-95
                        transition-all duration-150"
           >

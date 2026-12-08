@@ -73,7 +73,7 @@ const pageStyles = `
   .animate-count     { animation: countReveal 0.5s cubic-bezier(0.16,1,0.3,1) both; }
 
   .shimmer-border {
-    background: linear-gradient(90deg, transparent 0%, rgba(201,76,30,0.3) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgb(var(--ember-500)/0.3) 50%, transparent 100%);
     background-size: 200% 100%;
     animation: shimmer 3s ease-in-out infinite;
   }
@@ -331,7 +331,7 @@ export default function ProductPage() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.07),transparent_45%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.14),transparent_45%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.07),transparent_45%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.14),transparent_45%)]"
           />
 
           <div className="relative z-10 mx-auto grid max-w-[1340px] items-center gap-8 px-6 pb-[110px] pt-24 lg:grid-cols-[1.18fr_1fr] lg:gap-10 lg:pb-[140px] lg:pt-28">
@@ -381,9 +381,9 @@ export default function ProductPage() {
                 />
                 <button
                   type="submit"
-                  className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-ember-500
-                             px-6 py-3 text-[14px] font-semibold text-white shadow-[0_4px_14px_rgba(201,76,30,0.45)]
-                             transition-colors hover:bg-ember-400"
+                  className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-950 dark:bg-white
+                             px-6 py-3 text-[14px] font-semibold text-pure dark:text-slate-950 shadow-[0_4px_14px_rgba(13,13,12,0.45)]
+                             transition-colors hover:bg-slate-800 dark:hover:bg-slate-200"
                 >
                   Get demo
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

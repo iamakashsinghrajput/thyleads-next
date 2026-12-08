@@ -91,7 +91,7 @@ export default function TheData() {
       style={{ height: '300vh' }}
     >
       <div className="sticky top-[64px] flex h-[calc(100vh-64px)] flex-col justify-center overflow-hidden px-4 py-8 sm:px-6 md:px-10 lg:px-16">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.07),transparent_45%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgba(201,76,30,0.14),transparent_45%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.07),transparent_45%)] dark:bg-[radial-gradient(circle_at_18%_24%,rgb(var(--ember-500)/0.14),transparent_45%)]" />
 
         <div className="relative mx-auto w-full max-w-[1240px]">
           {/* ── Header ──────────────────────────────────────────────────── */}
@@ -130,7 +130,7 @@ export default function TheData() {
                       className={[
                         'relative z-10 mb-4 hidden h-[23px] w-[23px] place-items-center rounded-full border-2 transition-colors duration-300 sm:grid',
                         done || isCurrent
-                          ? 'border-ember-500 bg-ember-500 text-white'
+                          ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
                           : 'border-slate-300 bg-sand-100 text-transparent dark:border-white/20 dark:bg-[#040404]',
                       ].join(' ')}
                     >

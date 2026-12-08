@@ -272,8 +272,8 @@ export function Account360Mock() {
         </div>
         <div className="flex items-center gap-6">
           <ScoreRing value={92} label="ICP fit" color="#232220" />
-          <ScoreRing value={intent} label="Intent score" color="#C94C1E" />
-          <span className="flex items-center gap-1.5 rounded-btn bg-ember-500 px-3 py-2 text-[10.5px] font-semibold text-pure">
+          <ScoreRing value={intent} label="Intent score" color="rgb(var(--ember-500))" />
+          <span className="flex items-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white px-3 py-2 text-[10.5px] font-semibold text-pure dark:text-slate-950">
             <Plus size={12} strokeWidth={3} /> Add to sequence
           </span>
         </div>

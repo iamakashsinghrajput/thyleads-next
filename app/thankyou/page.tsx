@@ -6,6 +6,7 @@ import { signOut } from 'next-auth/react';
 import { Check } from 'lucide-react';
 
 import ThemeToggle from '@/components/ThemeToggle';
+import HarvinLogo from '@/components/HarvinLogo';
 
 export default function ThankYouPage() {
   const [name, setName] = useState('');
@@ -33,8 +34,8 @@ export default function ThankYouPage() {
         <div className="bg-white dark:bg-surface border border-slate-200 dark:border-rule rounded-panel p-8 sm:p-10">
           {/* Logo */}
           <div className="mb-10">
-            <img src="/harvin-logo.png" alt="Harvin" loading="eager" className="block dark:hidden h-[30px] w-auto" />
-            <img src="/harvin-logo-light.png" alt="Harvin" loading="eager" className="hidden dark:block h-[30px] w-auto" />
+            <HarvinLogo alt="Harvin" loading="eager" className="h-[30px] dark:hidden" />
+            <HarvinLogo tone="light" alt="Harvin" loading="eager" className="hidden h-[30px] dark:inline-block" />
           </div>
 
           {/* Checkmark */}
@@ -76,7 +77,7 @@ export default function ThankYouPage() {
 
           <div className="flex flex-wrap items-center gap-6">
             <a href="/"
-              className="inline-flex items-center px-6 py-3 rounded-btn bg-ember-500 text-pure text-[15px] font-semibold hover:bg-ember-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface">
+              className="inline-flex items-center px-6 py-3 rounded-btn bg-slate-950 dark:bg-white text-pure dark:text-slate-950 text-[15px] font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface">
               Back to Homepage
             </a>
             <button onClick={handleLogout}

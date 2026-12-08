@@ -248,7 +248,7 @@ function Film({ clock }: { clock: number }) {
           </span>
           <span
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold"
-            style={{ background: done ? 'rgb(201 76 30)' : 'rgb(var(--ink)/0.07)', color: done ? '#fff' : 'rgb(var(--ink)/0.65)', transition: 'all 300ms' }}
+            style={{ background: done ? 'rgb(13 13 12)' : 'rgb(var(--ink)/0.07)', color: done ? '#fff' : 'rgb(var(--ink)/0.65)', transition: 'all 300ms' }}
           >
             {checking ? <Loader2 size={11} className="animate-spin" /> : <Sparkles size={11} />}
             {done ? `${CHANGES} to review` : 'Weekly check'}
@@ -323,8 +323,8 @@ function Film({ clock }: { clock: number }) {
             style={{
               top: scanY,
               opacity: clamp((clock - (T_ROW0 - 300)) / 250) * (1 - clamp((clock - (T_SCAN_END - 250)) / 250)),
-              background: 'linear-gradient(90deg, transparent, rgb(201 76 30 / 0.75), transparent)',
-              boxShadow: '0 0 12px rgb(201 76 30 / 0.35)',
+              background: 'linear-gradient(90deg, transparent, rgb(var(--ember-500) / 0.75), transparent)',
+              boxShadow: '0 0 12px rgb(var(--ember-500) / 0.35)',
             }}
             aria-hidden="true"
           />
@@ -340,7 +340,7 @@ function Film({ clock }: { clock: number }) {
               <span key={tl.label} className="flex flex-col items-center" style={{ borderLeft: k ? '1px solid rgb(var(--ink)/0.07)' : 'none' }}>
                 <span
                   className="text-[17px] font-semibold leading-none tabular-nums"
-                  style={{ color: k === 0 ? 'rgb(201 76 30)' : 'rgb(var(--ink))', opacity: 0.2 + 0.8 * tallies }}
+                  style={{ color: k === 0 ? 'rgb(var(--ember-500))' : 'rgb(var(--ink))', opacity: 0.2 + 0.8 * tallies }}
                 >
                   {tallies > 0.01 ? `${tl.prefix}${Math.round(tl.value * tallies)}` : '—'}
                 </span>
@@ -392,7 +392,7 @@ function ListRow({
         height,
         opacity,
         borderColor: 'rgb(var(--ink)/0.06)',
-        background: highlight ? 'rgb(201 76 30 / 0.05)' : flash > 0 ? `rgb(201 76 30 / ${0.06 * flash})` : 'transparent',
+        background: highlight ? 'rgb(var(--ember-500) / 0.05)' : flash > 0 ? `rgb(var(--ember-500) / ${0.06 * flash})` : 'transparent',
       }}
     >
       <div className="relative" style={{ height: ROW_H }}>
@@ -414,7 +414,7 @@ function ListRow({
             style={{
               background: struck ? 'rgb(var(--ink)/0.05)' : fit >= 80 ? 'rgb(var(--ink))' : 'rgb(var(--ink)/0.08)',
               color: struck ? 'rgb(var(--ink)/0.4)' : fit >= 80 ? 'var(--panel)' : 'rgb(var(--ink))',
-              boxShadow: fitUp ? '0 0 0 2px rgb(201 76 30 / 0.5)' : 'none',
+              boxShadow: fitUp ? '0 0 0 2px rgb(var(--ember-500) / 0.5)' : 'none',
               transition: 'background 300ms, color 300ms',
             }}
           >
@@ -454,7 +454,7 @@ function Pill({ kind, at, clock, label }: { kind: EvKind | 'new'; at: number; cl
   const Icon = PILL_ICON[kind];
   const style =
     kind === 'new'
-      ? { background: 'rgb(201 76 30)', color: '#fff', borderColor: 'rgb(201 76 30)' }
+      ? { background: 'rgb(13 13 12)', color: '#fff', borderColor: 'rgb(13 13 12)' }
       : kind === 'removed'
         ? { background: 'transparent', color: 'rgb(var(--ink)/0.5)', borderColor: 'rgb(var(--ink)/0.15)' }
         : kind === 'fit'
