@@ -51,8 +51,9 @@ import {
   Phone,
   Plus,
   RefreshCw,
+  Globe,
   Search,
-
+  Sparkles,
   Store,
   Upload,
 } from 'lucide-react';
@@ -133,6 +134,7 @@ const STAGE_H = 372;
 const LOGO_FILE: Record<string, string> = {
   Etsy: 'etsy.svg', eBay: 'ebay.svg', DoorDash: 'doordash.svg', Instacart: 'instacart.svg', Mailchimp: 'mailchimp.svg',
   Starbucks: 'starbucks.svg', Nike: 'nike.svg', "Macy's": 'macys.svg', 'Under Armour': 'underarmour.svg', 'New Balance': 'newbalance.svg',
+  Snowflake: 'snowflake.svg', Databricks: 'databricks.svg', ClickHouse: 'clickhouse.svg', MongoDB: 'mongodb.svg', Elastic: 'elastic.svg', Datadog: 'datadog.svg',
 };
 
 function Logo({ name, size = 24 }: { name: string; size?: number }) {
@@ -1074,6 +1076,150 @@ function ScenePickCompanies() {
   );
 }
 
+/* ══ FLOW C · FIND LOOK-ALIKES ════════════════════════════════════════════ */
+
+/* C1 — paste a company's website; Harvin reads what it does */
+const SEED_TRAITS = [
+  { k: 'What it does', v: 'Cloud data platform' },
+  { k: 'Who it sells to', v: 'Data and engineering teams' },
+  { k: 'Business model', v: 'B2B SaaS, usage-based' },
+];
+
+function SceneSeed() {
+  const T_TYPE = 0.7;
+  const T_GO = 2.0;
+  const T_READ = 2.5;
+  const T_CARD = 3.4;
+  return (
+    <>
+      <div className="absolute left-4 right-4 top-4">
+        <p className={`text-[14px] font-semibold ${T1}`}>Find look-alikes</p>
+        <p className={`text-[11.5px] ${T3}`}>Start from a company you already want more of</p>
+      </div>
+
+      <p className={`absolute left-4 top-[66px] text-[11px] font-semibold ${EMBER_T}`}>Company website</p>
+      <Field x={16} y={84} w={410} h={36} className="text-[13px]">
+        <Focus from={T_TYPE - 0.15} to={T_GO + 0.2} />
+        <Globe size={14} className={T3} aria-hidden="true" />
+        <span style={a('hwOut', T_TYPE, 0.1)}>Paste a company URL, e.g. acme.com</span>
+        <span className={`absolute left-[34px] font-medium ${T1}`}><Typed text="snowflake.com" start={T_TYPE} cps={14} /></span>
+      </Field>
+      <Action at={T_GO} className="right-4 top-[84px] h-9 w-[150px] text-[12px]" style={{ animation: `hwGlow 1.2s ease-in-out ${T_GO - 1}s 1` }}>
+        <Sparkles size={13} aria-hidden="true" /> Find look-alikes
+      </Action>
+
+      {/* Harvin reads the site */}
+      <p className={`absolute left-4 top-[136px] flex items-center gap-1.5 text-[11.5px] ${T2} opacity-0`} style={{ animation: `hwShow .2s ${T_READ}s both, hwOut .2s ${T_CARD}s forwards` }}>
+        <Loader2 size={13} className="animate-spin text-ember-500" aria-hidden="true" /> Reading snowflake.com…
+      </p>
+
+      <div className={`absolute left-4 right-4 top-[134px] rounded-[12px] border ${LINE} ${PANEL} p-3.5 opacity-0 ${SH_CARD}`} style={a('hwRise', T_CARD, 0.5)}>
+        <div className="flex items-center gap-2.5">
+          <Logo name="Snowflake" size={30} />
+          <div className="min-w-0 flex-1">
+            <p className={`text-[13.5px] font-semibold ${T1}`}>Snowflake</p>
+            <p className={`text-[11px] ${T3}`}>snowflake.com · 5K–10K employees</p>
+          </div>
+          <Badge at={T_CARD + 0.4}><Check size={11} strokeWidth={3} aria-hidden="true" /> Seed company</Badge>
+        </div>
+        <div className={`mt-3 grid grid-cols-3 gap-2 border-t ${LINE} pt-3`}>
+          {SEED_TRAITS.map((t, i) => (
+            <div key={t.k} className="opacity-0" style={a('hwIn', T_CARD + 0.35 + i * 0.15)}>
+              <Lbl>{t.k}</Lbl>
+              <p className={`mt-1 text-[11.5px] font-medium ${T1}`}>{t.v}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <Cursor pts={[[0, 470, 330], [0.5, 140, 102, true], [T_TYPE + 1, 140, 102], [T_GO, 520, 102, true], [T_GO + 0.3, 520, 102], [T_CARD + 1.2, 480, 300], [6.4, 480, 300]]} />
+    </>
+  );
+}
+
+/* C2 — similar companies, ranked; preview free, 5 credits per 1,000 to build */
+const LOOKALIKES = [
+  { name: 'Databricks', desc: 'Data and AI platform', sim: 96, why: 'Data platform · sells to data teams' },
+  { name: 'ClickHouse', desc: 'Analytics database', sim: 92, why: 'Analytics database · usage-based' },
+  { name: 'MongoDB', desc: 'Developer data platform', sim: 89, why: 'Database · sells to engineers' },
+  { name: 'Elastic', desc: 'Search and analytics', sim: 85, why: 'Data search · B2B SaaS' },
+  { name: 'Datadog', desc: 'Observability platform', sim: 81, why: 'Sells to engineering teams' },
+];
+const LOOKALIKE_TOTAL = 840;
+const LOOKALIKE_GRID = 'grid grid-cols-[150px_1fr_118px] items-center gap-3';
+
+function SceneLookalikes() {
+  const T_RES = 0.9;
+  const T_GO = 4.4;
+  return (
+    <>
+      <div className="absolute left-4 right-4 top-4 flex items-start justify-between">
+        <div>
+          <p className={`flex items-center gap-1.5 text-[13.5px] font-semibold ${T1}`}>
+            Look-alikes of <Logo name="Snowflake" size={18} /> Snowflake
+          </p>
+          <p className={`text-[11px] ${T3}`}>
+            <span className={`font-semibold ${T2}`}><Count to={LOOKALIKE_TOTAL} at={0.1} dur={1.2} /></span> companies found · ranked by similarity
+          </p>
+        </div>
+        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-[3px] text-[10.5px] font-semibold ${OK}`}>Preview free</span>
+      </div>
+
+      <div className={`${LOOKALIKE_GRID} absolute inset-x-4 top-[60px] h-7 border-b ${LINE} px-2 text-[10px] font-semibold uppercase tracking-[0.12em] ${T3}`}>
+        <span>Company</span><span>Why it's similar</span><span>Similarity</span>
+      </div>
+
+      <div style={a('hwOut', T_RES, 0.2)}>
+        {LOOKALIKES.map((r, i) => (
+          <div key={r.name} className="absolute inset-x-6 flex h-9 items-center gap-3" style={{ top: 92 + i * 38 }}>
+            <span className="hw-skel h-6 w-6 rounded-md" />
+            <span className="hw-skel h-3 w-24 rounded" />
+            <span className="hw-skel ml-10 h-3 w-40 rounded" />
+            <span className="hw-skel ml-auto h-2 w-20 rounded" />
+          </div>
+        ))}
+      </div>
+      {LOOKALIKES.map((r, i) => (
+        <div key={r.name} className={`${LOOKALIKE_GRID} absolute inset-x-4 h-[38px] border-b ${LINE} px-2 text-[12px] opacity-0`} style={{ top: 92 + i * 38, ...a('hwIn', T_RES + 0.05 + i * 0.1) }}>
+          <span className="flex min-w-0 items-center gap-2">
+            <Logo name={r.name} size={22} />
+            <span className="min-w-0">
+              <span className={`block truncate font-semibold ${T1}`}>{r.name}</span>
+              <span className={`block truncate text-[10px] ${T3}`}>{r.desc}</span>
+            </span>
+          </span>
+          <span className={`truncate text-[11px] ${T2}`}>{r.why}</span>
+          <span className="flex items-center gap-2">
+            <span className="relative block h-1.5 flex-1 overflow-hidden rounded-full bg-[rgb(var(--ink)/0.08)]">
+              <span className="absolute inset-y-0 left-0 origin-left rounded-full bg-ember-500" style={{ width: `${r.sim}%`, ...a('hwBar', T_RES + 0.2 + i * 0.1, 0.7) }} />
+            </span>
+            <span className={`w-8 text-right text-[11.5px] font-semibold tabular-nums ${T1}`}>{r.sim}%</span>
+          </span>
+        </div>
+      ))}
+
+      <div className={`absolute inset-x-4 bottom-4 flex h-11 items-center justify-between rounded-[10px] border ${LINE} ${FILL} pl-3 pr-1.5 opacity-0`} style={a('hwRise', T_RES + 0.9)}>
+        <p className={`text-[11.5px] ${T2}`}>
+          Build the list: <span className={`font-semibold ${T1}`}>5 credits per 1,000 companies</span>
+          <span className={T3}> · {LOOKALIKE_TOTAL.toLocaleString('en-US')} companies</span>
+        </p>
+        <span className="relative inline-flex h-8 items-center gap-1.5 rounded-btn bg-ember-600 px-3 text-[11.5px] font-semibold text-pure shadow-[0_4px_14px_rgba(13,13,12,0.3)]" style={{ animation: `hwGlow 1.2s ease-in-out ${T_GO - 1.2}s 1` }}>
+          Build list · 5 credits
+          <span className="absolute inset-0 rounded-btn bg-white/30 opacity-0" style={pressFx(T_GO)} />
+        </span>
+      </div>
+
+      <Cursor pts={[[0, 300, 330], [T_RES + 1.2, 420, 200], [T_GO - 0.9, 420, 200], [T_GO, 530, 340, true], [6.2, 530, 340]]} />
+    </>
+  );
+}
+
+const LIST_C: ListAcc[] = [
+  { name: 'Databricks', fit: 94, leads: [{ role: 'VP Data Engineering', phone: true }, { role: 'Head of Data Platform', phone: false }] },
+  { name: 'ClickHouse', fit: 90, leads: [{ role: 'VP Engineering', phone: true }, { role: 'Director of Data', phone: true }] },
+  { name: 'MongoDB', fit: 87, leads: [], more: 3 },
+];
+
 /* ── Flows ─────────────────────────────────────────────────────────────── */
 
 type Step = { label: string; ms: number; title: string; desc: string; render: () => React.ReactNode };
@@ -1100,6 +1246,16 @@ const FLOWS: { key: string; label: string; steps: Step[] }[] = [
       { label: 'Pick accounts', ms: 5600, title: 'Pick a fit tier in your list', desc: 'Choose Strong, Mid or Low-fit accounts to find leads for.', render: () => <ScenePickAccounts /> },
       { label: 'Find leads', ms: 6800, title: 'Prioritise roles, find up to 10 leads', desc: 'Set the order Harvin searches roles in and how many leads per account.', render: () => <SceneLeads forWhat="for 186 Strong-fit accounts" total={412} /> },
       { label: 'List', ms: 6000, title: 'Accounts and leads in one list', desc: 'Every account with its leads, ready to export or sync.', render: () => <SceneList listName="accounts_q4" accounts={186} leads={412} rows={LIST_A} /> },
+    ],
+  },
+  {
+    key: 'lookalike',
+    label: 'Find look-alikes',
+    steps: [
+      { label: 'Company URL', ms: 6600, title: 'Paste a company you want more of', desc: 'Harvin reads the website to learn what the company does and who it sells to.', render: () => <SceneSeed /> },
+      { label: 'Look-alikes', ms: 6400, title: 'Similar companies, ranked', desc: 'Each one shows why it matches. Previews are free; lists cost 5 credits per 1,000 companies.', render: () => <SceneLookalikes /> },
+      { label: 'Find leads', ms: 6800, title: 'Prioritise roles, find up to 10 leads', desc: 'The right decision-makers inside every look-alike.', render: () => <SceneLeads forWhat={`for ${LOOKALIKE_TOTAL.toLocaleString('en-US')} look-alike companies`} total={960} /> },
+      { label: 'List', ms: 6000, title: 'Your look-alike list, ready to work', desc: 'Accounts and their leads together in one place.', render: () => <SceneList listName="Look-alikes of Snowflake" accounts={LOOKALIKE_TOTAL} leads={960} rows={LIST_C} /> },
     ],
   },
 ];
@@ -1207,11 +1363,11 @@ function WorkflowConsole({ flowReq, onFlow }: { flowReq: { f: number; n: number 
             <Mark size={20} />
             <span className={`font-bricolage text-[15px] font-bold ${T1}`}>Harvin</span>
           </div>
-          <div className={`relative grid grid-cols-2 rounded-full border ${LINE} ${FILL} p-0.5`} role="tablist" aria-label="Ways to build a list">
+          <div className={`relative grid grid-cols-3 rounded-full border ${LINE} ${FILL} p-0.5`} role="tablist" aria-label="Ways to build a list">
             {/* sliding pill */}
             <span
               aria-hidden="true"
-              className="absolute bottom-0.5 left-0.5 top-0.5 w-[calc(50%-2px)] rounded-full bg-ember-600 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="absolute bottom-0.5 left-0.5 top-0.5 w-[calc((100%-4px)/3)] rounded-full bg-ember-600 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ transform: `translateX(${pos.f * 100}%)` }}
             />
             {FLOWS.map((f, i) => (
@@ -1281,7 +1437,7 @@ function WorkflowConsole({ flowReq, onFlow }: { flowReq: { f: number; n: number 
           <div key={`${pos.f}-${pos.s}`} className="min-w-0" style={a('hwIn', 0.05)} aria-live="polite">
             <p className={`text-[13px] font-semibold ${T1}`}>
               <span className={`mr-2 font-mono text-[11px] ${EMBER_T}`}>
-                {pos.f === 0 ? 'A' : 'B'}
+                {'ABC'[pos.f]}
                 {pos.s + 1}
               </span>
               {step.title}
@@ -1300,6 +1456,7 @@ function WorkflowConsole({ flowReq, onFlow }: { flowReq: { f: number; n: number 
 const WAYS = [
   { title: 'Build from scratch', desc: 'Describe the companies you want. Harvin finds and scores them.', Icon: Search },
   { title: 'Upload a list', desc: 'Harvin fills the gaps, ranks every account and finds the leads.', Icon: Upload },
+  { title: 'Find look-alikes', desc: 'Paste a company’s website. Harvin finds companies like it.', Icon: Sparkles },
 ];
 
 export default function Hero() {
@@ -1374,9 +1531,9 @@ export default function Hero() {
             </form>
 
             {/* Two ways in — each card plays its flow in the console. */}
-            <div className="mt-10 w-full max-w-[520px]" style={{ animation: `hwFadeUp 0.8s ${EASE} 0.28s both` }}>
-              <p className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-white/40">Two ways to build a list</p>
-              <div className="grid gap-2.5 sm:grid-cols-2">
+            <div className="mt-10 w-full max-w-[600px]" style={{ animation: `hwFadeUp 0.8s ${EASE} 0.28s both` }}>
+              <p className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-white/40">Three ways to build a list</p>
+              <div className="grid gap-2.5 sm:grid-cols-3">
                 {WAYS.map(({ title, desc, Icon }, i) => {
                   const on = flow === i;
                   return (
