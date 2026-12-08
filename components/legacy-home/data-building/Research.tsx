@@ -348,7 +348,7 @@ function ResearchFilm() {
                                 key={it}
                                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-all duration-500
                                             ${on
-                                              ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900'
+                                              ? 'border-ember-600 bg-ember-600 text-pure'
                                               : 'border-slate-200 text-slate-400 dark:border-white/[0.1] dark:text-white/35'}`}
                               >
                                 {on && <Check size={11} strokeWidth={3} />}
@@ -526,7 +526,7 @@ function EnrichDemo({ t }: { t: number }) {
               <span
                 ref={addRef}
                 className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-1 normal-case tracking-normal text-[12px] font-semibold transition-colors duration-150
-                            ${t >= C_ADD - 250 ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900' : 'border-dashed border-slate-300 text-slate-500 dark:border-white/[0.18] dark:text-slate-400'}`}
+                            ${t >= C_ADD - 250 ? 'border-ember-600 bg-ember-600 text-pure' : 'border-dashed border-slate-300 text-slate-500 dark:border-white/[0.18] dark:text-slate-400'}`}
                 style={{ transform: `scale(${1 - 0.06 * Math.sin(Math.PI * clamp((t - C_ADD) / 200))})` }}
               >
                 <Plus size={12} /> Add column <ChevronDown size={12} />
@@ -606,7 +606,7 @@ function EnrichDemo({ t }: { t: number }) {
         <div className="mt-2.5 flex justify-end">
           <span
             ref={runRef}
-            className={`rounded-md px-3 py-1 text-[12px] font-semibold transition-colors duration-150 ${t >= C_RUN - 250 ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'}`}
+            className={`rounded-md px-3 py-1 text-[12px] font-semibold transition-colors duration-150 ${t >= C_RUN - 250 ? 'bg-emerald-600 text-white' : 'bg-ember-600 text-pure'}`}
             style={{ transform: `scale(${1 - 0.06 * Math.sin(Math.PI * clamp((t - C_RUN) / 200))})` }}
           >
             Run
@@ -616,7 +616,7 @@ function EnrichDemo({ t }: { t: number }) {
 
       {/* Toast */}
       <div
-        className="absolute -bottom-4 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-slate-900 px-3.5 py-1.5 text-[12px] font-medium text-white shadow-lg dark:bg-white dark:text-slate-900"
+        className="absolute -bottom-4 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-ember-600 px-3.5 py-1.5 text-[12px] font-medium text-pure shadow-lg"
         style={{ opacity: toast, transform: `translate(-50%, ${(1 - toast) * 8}px)` }}
         aria-hidden="true"
       >

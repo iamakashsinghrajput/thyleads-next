@@ -373,7 +373,7 @@ function LookalikeCard() {
             <img src="/logos/snowflake.svg" alt="" aria-hidden="true" className="h-3.5 w-3.5 flex-shrink-0 object-contain" />
             <span className="min-w-0 truncate text-[11.5px] font-semibold text-slate-900 dark:text-white">snowflake.com</span>
           </span>
-          <span className="flex flex-shrink-0 items-center gap-1.5 rounded-lg bg-slate-950 dark:bg-white px-2.5 py-1.5 text-[11px] font-bold text-pure dark:text-slate-950 shadow-[0_4px_12px_rgba(13,13,12,0.28)]">
+          <span className="flex flex-shrink-0 items-center gap-1.5 rounded-lg bg-ember-600 px-2.5 py-1.5 text-[11px] font-bold text-pure shadow-[0_4px_12px_rgba(13,13,12,0.28)]">
             <Copy size={11} strokeWidth={2.5} />
             Find similar
           </span>
@@ -533,7 +533,7 @@ function TemplateCard() {
         </div>
 
         <div className="mt-3 flex items-center gap-2">
-          <span className="rounded-lg bg-slate-950 dark:bg-white px-3 py-1.5 text-[11.5px] font-bold text-pure dark:text-slate-950">Save template</span>
+          <span className="rounded-lg bg-ember-600 px-3 py-1.5 text-[11.5px] font-bold text-pure">Save template</span>
           <span className="rounded-lg border border-slate-200 px-3 py-1.5 text-[11.5px] font-semibold text-slate-600 dark:border-white/10 dark:text-slate-300">
             Send test
           </span>

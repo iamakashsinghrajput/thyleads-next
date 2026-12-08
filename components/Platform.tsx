@@ -616,7 +616,7 @@ function LookalikeVisual() {
                     <span
                       className={`grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-[5px] ${
                         m.picked
-                          ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
+                          ? 'bg-ember-600 text-pure'
                           : 'ring-1 ring-slate-300 dark:ring-white/20'
                       }`}
                     >
@@ -638,7 +638,7 @@ function LookalikeVisual() {
 
               {/* Step 3 — the action the whole module exists for */}
               <div className="border-t border-slate-200/70 px-4 py-3 dark:border-white/[0.06]">
-                <span className="flex items-center justify-center gap-2 rounded-xl bg-slate-950 dark:bg-white py-2.5 text-[14px] font-semibold text-pure dark:text-slate-950 shadow-[0_6px_16px_rgba(13,13,12,0.3)]">
+                <span className="flex items-center justify-center gap-2 rounded-xl bg-ember-600 py-2.5 text-[14px] font-semibold text-pure shadow-[0_6px_16px_rgba(13,13,12,0.3)]">
                   <Send size={15} strokeWidth={2.2} />
                   Launch campaign to {PICKED_COUNT}
                 </span>
@@ -703,7 +703,7 @@ function LookalikeVisual() {
 
       {/* Assistant exchange, floating over the console's lower-left corner */}
       <div className="absolute bottom-5 left-3 flex flex-col items-start gap-2.5 sm:left-5">
-        <span className="rounded-xl bg-slate-950 dark:bg-white px-4 py-2.5 text-[14px] font-medium text-pure dark:text-slate-950 shadow-[0_10px_24px_rgba(13,13,12,0.35)]">
+        <span className="rounded-xl bg-ember-600 px-4 py-2.5 text-[14px] font-medium text-pure shadow-[0_10px_24px_rgba(13,13,12,0.35)]">
           Find accounts like Snowflake
         </span>
         <span className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-[0_10px_24px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-[#1a1714]">
@@ -878,7 +878,7 @@ function CampaignsVisual() {
               <div className="flex items-center gap-3 py-[9px]">
                 <span
                   className={`grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-full ${
-                    s.done ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'ring-1 ring-slate-300 dark:ring-white/20'
+                    s.done ? 'bg-ember-600 text-pure' : 'ring-1 ring-slate-300 dark:ring-white/20'
                   }`}
                 >
                   {s.done && <Check size={11} strokeWidth={3.4} />}
@@ -1016,7 +1016,7 @@ function DialerVisual() {
               </div>
 
               <div className="mt-2 flex items-center gap-2.5">
-                <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
+                <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-ember-600 text-pure">
                   <Play size={11} strokeWidth={3} className="ml-[1px]" />
                 </span>
                 <span className="flex h-[26px] min-w-0 flex-1 items-center gap-[2px]">
@@ -1041,7 +1041,7 @@ function DialerVisual() {
                   key={d}
                   className={`rounded-lg px-2.5 py-1.5 text-[12px] font-semibold ${
                     n === 0
-                      ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
+                      ? 'bg-ember-600 text-pure'
                       : 'border border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300'
                   }`}
                 >
@@ -1096,7 +1096,7 @@ function MeetingsVisual() {
                       key={o}
                       className={`rounded-lg px-2.5 py-1.5 text-[12px] font-semibold ${
                         n === 0
-                          ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
+                          ? 'bg-ember-600 text-pure'
                           : 'border border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300'
                       }`}
                     >

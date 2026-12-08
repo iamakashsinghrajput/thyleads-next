@@ -341,9 +341,9 @@ export default function SdrHeadClient() {
             <button
               type="button"
               onClick={() => openModal('talk-to-sales')}
-              className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
-                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
-                         hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]
+              className="group inline-flex items-center gap-2 rounded-btn bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure
+                         shadow-[0_1px_4px_rgb(var(--ember-700)/0.3)] transition-all duration-150
+                         hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)]
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
             >
               Book a demo
@@ -408,7 +408,7 @@ export default function SdrHeadClient() {
             <ul className="mt-7 space-y-3.5">
               {HELPS.map((item) => (
                 <li key={item.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
+                  <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ember-600 text-pure">
                     <Check size={11} strokeWidth={3} aria-hidden="true" />
                   </span>
                   <p className="text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-400">
@@ -516,7 +516,7 @@ export default function SdrHeadClient() {
                     <span className="flex-1 text-[16px] font-semibold text-slate-900 transition-colors group-hover:text-ember-500 dark:text-white">{faq.q}</span>
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                        isOpen ? 'rotate-45 border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
+                        isOpen ? 'rotate-45 border-ember-600 bg-ember-600 text-pure' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
                       }`}
                     >
                       <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
@@ -556,8 +556,8 @@ export default function SdrHeadClient() {
             />
             <button
               type="submit"
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
-                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
+              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure
+                         shadow-[0_1px_4px_rgb(var(--ember-700)/0.3)] transition-all duration-150 hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)]"
             >
               Book a demo
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />

@@ -197,7 +197,7 @@ function CalendarMock() {
                       m
                         ? m.sdr
                           ? active
-                            ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950 ring-2 ring-ember-300 ring-offset-1'
+                            ? 'bg-ember-600 text-pure ring-2 ring-ember-300 ring-offset-1'
                             : 'bg-ember-50 text-ember-600 shadow-[inset_3px_0_0_rgb(var(--ember-400))]'
                           : 'bg-slate-100 text-slate-500'
                         : 'bg-sand-50'
@@ -296,7 +296,7 @@ function DialerNotesMock() {
           ))}
         </div>
         <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3">
-          <span className="flex items-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white px-2.5 py-1.5 text-[10px] font-semibold text-pure dark:text-slate-950">
+          <span className="flex items-center gap-1.5 rounded-btn bg-ember-600 px-2.5 py-1.5 text-[10px] font-semibold text-pure">
             <CalendarCheck size={11} /> Create task
           </span>
           <span className="flex items-center gap-1.5 rounded-btn border border-slate-200 px-2.5 py-1.5 text-[10px] font-semibold text-slate-700">
@@ -518,9 +518,9 @@ export function AeClient() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
-                           shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
-                           hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
+                className="group inline-flex items-center gap-2 rounded-btn bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure
+                           shadow-[0_1px_4px_rgb(var(--ember-700)/0.3)] transition-all duration-150
+                           hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)]"
               >
                 Book a demo
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
@@ -670,7 +670,7 @@ export function AeClient() {
                         : 'border-white/[0.08] text-slate-400 hover:border-white/20 hover:text-white'
                     }`}
                   >
-                    <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${activeConsoleTab === id ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-white/[0.06]'}`}>
+                    <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${activeConsoleTab === id ? 'bg-ember-600 text-pure' : 'bg-white/[0.06]'}`}>
                       <Icon size={15} aria-hidden="true" />
                     </span>
                     {label}
@@ -741,7 +741,7 @@ export function AeClient() {
                     <span className="flex-1 text-[16px] font-semibold text-slate-900 transition-colors group-hover:text-ember-500 dark:text-white">{faq.q}</span>
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                        isOpen ? 'rotate-45 border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
+                        isOpen ? 'rotate-45 border-ember-600 bg-ember-600 text-pure' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
                       }`}
                     >
                       <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
@@ -781,8 +781,8 @@ export function AeClient() {
             />
             <button
               type="submit"
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
-                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
+              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure
+                         shadow-[0_1px_4px_rgb(var(--ember-700)/0.3)] transition-all duration-150 hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)]"
             >
               Book a demo
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />

@@ -393,7 +393,7 @@ export default function BrandNameExtractorView({
           onClick={onExtract}
           disabled={running || parsedDomains.length === 0 || !adminToken}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[13px] font-semibold
-                     text-pure dark:text-slate-950 bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed
+                     text-pure bg-ember-600 hover:bg-ember-700 disabled:opacity-40 disabled:cursor-not-allowed
                      transition-colors shadow-sm"
         >
           {running ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}

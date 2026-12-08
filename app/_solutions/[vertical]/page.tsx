@@ -402,7 +402,7 @@ export default async function VerticalPage(
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
                 href="#how-we-help"
-                className="inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-5 py-3 text-[14px] font-semibold text-pure dark:text-slate-950 shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
+                className="inline-flex items-center gap-2 rounded-btn bg-ember-600 px-5 py-3 text-[14px] font-semibold text-pure shadow-[0_1px_4px_rgb(var(--ember-700)/0.3)] transition-all hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)]"
               >
                 See how it works
                 <ArrowRight size={15} strokeWidth={2.4} />

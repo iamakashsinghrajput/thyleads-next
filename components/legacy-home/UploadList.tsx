@@ -185,7 +185,7 @@ export default function UploadList() {
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a
               href={PORTAL}
-              className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full bg-ember-600 px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-ember-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-white"
             >
               Upload your list
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
@@ -271,8 +271,8 @@ function Demo({ clock, reduced }: { clock: number; reduced: boolean }) {
           <span
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[12px] font-semibold"
             style={{
-              background: done ? 'rgb(var(--ink)/0.07)' : 'rgb(var(--ink))',
-              color: done ? 'rgb(var(--ink))' : 'var(--panel)',
+              background: done ? 'rgb(var(--ink)/0.07)' : 'rgb(var(--ember-600))',
+              color: done ? 'rgb(var(--ink))' : '#fff',
               opacity: uploaded ? 1 : 0.35,
               transform: `scale(${clock >= T_ENRICH && clock < T_ENRICH + 160 ? 0.95 : 1})`,
               transition: 'background 250ms, color 250ms, transform 120ms, opacity 250ms',
@@ -293,9 +293,9 @@ function Demo({ clock, reduced }: { clock: number; reduced: boolean }) {
                 key={p}
                 className="flex flex-1 items-center justify-center gap-1 rounded-full border py-1 text-[11px] font-semibold"
                 style={{
-                  background: on ? 'rgb(var(--ink))' : ok ? 'rgb(var(--ink)/0.06)' : 'transparent',
-                  color: on ? 'var(--panel)' : ok ? 'rgb(var(--ink))' : 'rgb(var(--ink)/0.45)',
-                  borderColor: `rgb(var(--ink) / ${on ? 1 : 0.1})`,
+                  background: on ? 'rgb(var(--ember-600))' : ok ? 'rgb(var(--ink)/0.06)' : 'transparent',
+                  color: on ? '#fff' : ok ? 'rgb(var(--ink))' : 'rgb(var(--ink)/0.45)',
+                  borderColor: on ? 'rgb(var(--ember-600))' : 'rgb(var(--ink) / 0.1)',
                   transition: 'all 250ms',
                 }}
               >
@@ -475,7 +475,7 @@ function TableRow({ r, i, clock }: { r: Row; i: number; clock: number }) {
         >
           {cleaned ? r.name : r.messy}
         </span>
-        {r.isNew && <span className="flex-shrink-0 rounded-full bg-slate-950 dark:bg-white px-1.5 py-px text-[9.5px] font-bold text-pure dark:text-slate-950">New</span>}
+        {r.isNew && <span className="flex-shrink-0 rounded-full bg-ember-600 px-1.5 py-px text-[9.5px] font-bold text-pure">New</span>}
       </span>
       {/* Revenue */}
       <Fill x={COL.revenue} w={COL.fit - COL.revenue - 8} on={filled(1)} glow={flash(1)}>
@@ -485,7 +485,7 @@ function TableRow({ r, i, clock }: { r: Row; i: number; clock: number }) {
       <Fill x={COL.fit} w={COL.dm - COL.fit - 8} on={filled(2)} glow={flash(2)}>
         <span
           className="rounded-md px-1.5 py-0.5 text-[11.5px] font-bold tabular-nums"
-          style={{ background: r.fit >= 80 ? 'rgb(var(--ink))' : 'rgb(var(--ink)/0.08)', color: r.fit >= 80 ? 'var(--panel)' : 'rgb(var(--ink))' }}
+          style={{ background: r.fit >= 80 ? 'rgb(var(--ember-600))' : 'rgb(var(--ink)/0.08)', color: r.fit >= 80 ? '#fff' : 'rgb(var(--ink))' }}
         >
           {r.fit}
         </span>

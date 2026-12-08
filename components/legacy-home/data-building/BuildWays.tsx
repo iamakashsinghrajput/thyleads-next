@@ -381,7 +381,7 @@ export default function BuildWays() {
                   >
                     <span
                       className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg transition-colors duration-500
-                                  ${active ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.05] dark:text-slate-400'}`}
+                                  ${active ? 'bg-ember-600 text-pure' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.05] dark:text-slate-400'}`}
                     >
                       <Icon size={16} strokeWidth={2} />
                     </span>
@@ -400,7 +400,7 @@ export default function BuildWays() {
                                   key={s}
                                   className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-all duration-500
                                               ${on
-                                                ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900'
+                                                ? 'border-ember-600 bg-ember-600 text-pure'
                                                 : 'border-slate-200 text-slate-400 dark:border-white/[0.1] dark:text-white/35'}`}
                                 >
                                   {on && <Check size={11} strokeWidth={3} />}

@@ -156,7 +156,7 @@ function ChannelScreen({ active, title, sub, right, chips, children }: {
             key={c.label}
             className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold shadow-[0_10px_28px_rgba(15,23,42,0.16)] ${
               c.solid
-                ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
+                ? 'bg-ember-600 text-pure'
                 : 'border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-[#16130F] dark:text-slate-200'
             }`}
           >
@@ -207,7 +207,7 @@ function EmailBody() {
               }`}
             >
               <p className="flex min-w-0 items-center gap-1.5 text-[12.5px] font-bold text-slate-900 dark:text-white">
-                <span className="grid h-4 w-4 flex-shrink-0 place-items-center rounded-full bg-slate-950 dark:bg-white text-[9px] text-pure dark:text-slate-950">{s.n}</span>
+                <span className="grid h-4 w-4 flex-shrink-0 place-items-center rounded-full bg-ember-600 text-[9px] text-pure">{s.n}</span>
                 <span className="truncate">{s.t}</span>
               </p>
               <p className="mt-1 truncate text-[11px] text-slate-500 dark:text-slate-400">
@@ -369,7 +369,7 @@ function TasksBody() {
           <div key={k.t} className={`${CARD} flex items-center gap-3 px-3.5 py-3`}>
             <span
               className={`grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-[5px] ${
-                k.done ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'ring-1 ring-slate-300 dark:ring-white/20'
+                k.done ? 'bg-ember-600 text-pure' : 'ring-1 ring-slate-300 dark:ring-white/20'
               }`}
             >
               {k.done && <Check size={12} strokeWidth={3.2} />}

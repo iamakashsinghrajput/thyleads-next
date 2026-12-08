@@ -145,7 +145,7 @@ function EngagementMock() {
               <div key={t} className={`relative flex items-center gap-3 py-2 transition-all duration-500 ${on ? 'opacity-100' : 'translate-y-1 opacity-0'}`}>
                 <span
                   className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${
-                    tone === 'ember' ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : tone === 'emerald' ? 'border-emerald-200 bg-emerald-50 text-emerald-600' : tone === 'amber' ? 'border-amber-200 bg-amber-50 text-amber-600' : 'border-slate-200 bg-white text-slate-500'
+                    tone === 'ember' ? 'border-ember-600 bg-ember-600 text-pure' : tone === 'emerald' ? 'border-emerald-200 bg-emerald-50 text-emerald-600' : tone === 'amber' ? 'border-amber-200 bg-amber-50 text-amber-600' : 'border-slate-200 bg-white text-slate-500'
                   }`}
                 >
                   <Icon size={13} />
@@ -240,7 +240,7 @@ function CampaignMock() {
             {SEQUENCE.map(({ day, icon: Icon, ch, name, tpl, stat }, i) => (
               <div key={day} className={`flex items-center gap-3 rounded-btn border px-3 py-2 transition-colors duration-500 ${i === active ? 'border-ember-300 bg-ember-50' : 'border-slate-100'}`}>
                 <span className="w-10 text-[9.5px] font-semibold text-slate-400">{day}</span>
-                <span className={`flex h-6 w-6 items-center justify-center rounded-md ${i === active ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-sand-100 text-slate-500'}`}>
+                <span className={`flex h-6 w-6 items-center justify-center rounded-md ${i === active ? 'bg-ember-600 text-pure' : 'bg-sand-100 text-slate-500'}`}>
                   <Icon size={12} />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -376,7 +376,7 @@ function DialerConsoleMock() {
               <span
                 key={o}
                 className={`rounded-btn border py-2 text-center text-[10.5px] font-medium transition-colors duration-500 ${
-                  o === 'Meeting' && logged ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'border-slate-200 text-slate-600'
+                  o === 'Meeting' && logged ? 'border-ember-600 bg-ember-600 text-pure' : 'border-slate-200 text-slate-600'
                 }`}
               >
                 {o}
@@ -425,7 +425,7 @@ function InboxMock() {
         <div className={`overflow-hidden ${CARD}`}>
           <div className="flex gap-1 border-b border-slate-100 px-3 py-2">
             {['All', 'Campaign', 'Personal'].map((f, i) => (
-              <span key={f} className={`rounded-full px-2 py-0.5 text-[9.5px] font-semibold ${i === 0 ? 'bg-slate-900 text-white' : 'text-slate-500'}`}>
+              <span key={f} className={`rounded-full px-2 py-0.5 text-[9.5px] font-semibold ${i === 0 ? 'bg-ember-600 text-pure' : 'text-slate-500'}`}>
                 {f}
               </span>
             ))}
@@ -464,7 +464,7 @@ function InboxMock() {
             </div>
           </div>
           <div className="flex items-center gap-2 border-t border-slate-100 px-4 py-3">
-            <span className="flex items-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white px-3 py-1.5 text-[10px] font-semibold text-pure dark:text-slate-950">
+            <span className="flex items-center gap-1.5 rounded-btn bg-ember-600 px-3 py-1.5 text-[10px] font-semibold text-pure">
               <CalendarCheck size={11} /> Book meeting
             </span>
             <span className="flex items-center gap-1.5 rounded-btn border border-slate-200 px-3 py-1.5 text-[10px] font-semibold text-slate-700">
@@ -500,7 +500,7 @@ function FeatureList({ items, dark }: { items: { title: string; desc: string }[]
     <ul className="mt-7 space-y-3.5">
       {items.map((f) => (
         <li key={f.title} className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
+          <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ember-600 text-pure">
             <Check size={11} strokeWidth={3} aria-hidden="true" />
           </span>
           <p className={`text-[14.5px] leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600 dark:text-slate-400'}`}>
@@ -559,9 +559,9 @@ export default function OutreachClient() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
-                           shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
-                           hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
+                className="group inline-flex items-center gap-2 rounded-btn bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure
+                           shadow-[0_1px_4px_rgb(var(--ember-700)/0.3)] transition-all duration-150
+                           hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)]"
               >
                 Book a demo
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
@@ -795,7 +795,7 @@ export default function OutreachClient() {
                     <span className="flex-1 text-[16px] font-semibold text-slate-900 transition-colors group-hover:text-ember-500 dark:text-white">{faq.q}</span>
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                        isOpen ? 'rotate-45 border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
+                        isOpen ? 'rotate-45 border-ember-600 bg-ember-600 text-pure' : 'border-slate-300 text-slate-500 dark:border-white/15 dark:text-slate-400'
                       }`}
                     >
                       <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
@@ -835,8 +835,8 @@ export default function OutreachClient() {
             />
             <button
               type="submit"
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
-                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]"
+              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-btn bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure
+                         shadow-[0_1px_4px_rgb(var(--ember-700)/0.3)] transition-all duration-150 hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)]"
             >
               Book a demo
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />

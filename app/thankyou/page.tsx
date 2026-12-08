@@ -77,7 +77,7 @@ export default function ThankYouPage() {
 
           <div className="flex flex-wrap items-center gap-6">
             <a href="/"
-              className="inline-flex items-center px-6 py-3 rounded-btn bg-slate-950 dark:bg-white text-pure dark:text-slate-950 text-[15px] font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface">
+              className="inline-flex items-center px-6 py-3 rounded-btn bg-ember-600 text-pure text-[15px] font-semibold hover:bg-ember-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface">
               Back to Homepage
             </a>
             <button onClick={handleLogout}

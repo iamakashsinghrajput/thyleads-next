@@ -374,7 +374,7 @@ export default function PricingPage() {
                         }`}
                       >
                         {best ? (
-                          <span className="absolute -top-2.5 right-4 rounded-full bg-slate-950 dark:bg-white px-2 py-0.5 text-[11px] font-semibold text-pure dark:text-slate-950">Best value</span>
+                          <span className="absolute -top-2.5 right-4 rounded-full bg-ember-600 px-2 py-0.5 text-[11px] font-semibold text-pure">Best value</span>
                         ) : null}
                         <div className="min-w-0">
                           <p className="text-[16px] font-semibold tabular-nums text-slate-950 dark:text-white">{p.credits.toLocaleString('en-US')} credits</p>
@@ -518,7 +518,7 @@ export default function PricingPage() {
               </p>
               <Link
                 href={BOOK_DEMO_HREF}
-                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 dark:bg-white px-6 py-3.5 text-[14.5px] font-semibold text-pure dark:text-slate-950 shadow-[0_4px_14px_rgba(13,13,12,0.4)] transition-all duration-200 hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
+                className="group mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-ember-600 px-6 py-3.5 text-[14.5px] font-semibold text-pure shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)] transition-all duration-200 hover:bg-ember-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
               >
                 Talk to sales
                 <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />

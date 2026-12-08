@@ -1,8 +1,8 @@
 /**
  * Renders the blog cover images (public/blogs/covers/<slug>.webp) in the
- * Harvin AI brand look: warm black ground, warm-paper Newsreader headline,
- * one ember accent, and a small "label vs business" card. Grey means missed
- * or wrong; ember means found or right. No photos, icons or third-party logos.
+ * Harvin AI brand look: warm beige ground, black Hanken Grotesk headline,
+ * one oxblood accent, and a small "label vs business" card. Grey means missed
+ * or wrong; oxblood means found or right. No photos, icons or third-party logos.
  *
  *   node scripts/blog-covers.js            (fonts load from public/fonts/brand)
  *   node scripts/blog-covers.js <slug>     (one cover)
@@ -18,9 +18,9 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public/blogs/covers');
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const FONT = (f) => 'file://' + path.join(ROOT, 'public/fonts/brand', f);
-const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'public/harvin-logo-light.png')).toString('base64');
+const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'public/harvin-logo.png')).toString('base64');
 
-/** [slug, eyebrow, headline (<em> = ember), card title, missed (grey) rows, found (ember) rows] */
+/** [slug, eyebrow, headline (<em> = oxblood), card title, missed (grey) rows, found (ember) rows] */
 const COVERS = [
   ['good-fit-companies-missing-from-database-search', 'Finding companies', 'Your best customer is filed under <em>another industry</em>',
     'Three coffee chains, three labels', ['Filter: Restaurants', '0 of 3 chains found'], ['Searched by what they do', '3 of 3 chains found']],
@@ -45,30 +45,29 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function html([, eyebrow, headline, card, missed, found]) {
   return `<!doctype html><html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:'Newsreader';src:url(${FONT('newsreader-latin-500-normal.woff')});font-weight:500}
-@font-face{font-family:'Instrument Sans';src:url(${FONT('instrument-sans-latin-400-normal.woff')});font-weight:400}
-@font-face{font-family:'Instrument Sans';src:url(${FONT('instrument-sans-latin-600-normal.woff')});font-weight:600}
+@font-face{font-family:'Hanken Grotesk';src:url(${FONT('hanken-grotesk-latin-400-normal.woff')});font-weight:400}
+@font-face{font-family:'Hanken Grotesk';src:url(${FONT('hanken-grotesk-latin-600-normal.woff')});font-weight:600}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1600px;height:900px;overflow:hidden;background:#0D0D0C;font-family:'Instrument Sans',system-ui,sans-serif;color:#F7F3EB}
+body{width:1600px;height:900px;overflow:hidden;background:#F7F3EB;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#0D0D0C}
 .cover{position:relative;width:1600px;height:900px;padding:96px 104px;display:grid;grid-template-columns:1fr 560px;gap:80px;align-items:center}
-.glow{position:absolute;right:-180px;top:-220px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(201,76,30,.22),transparent 65%)}
+.glow{position:absolute;right:-200px;top:-240px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(139,46,58,.13),transparent 65%)}
 .left{position:relative;display:flex;flex-direction:column;height:100%}
 .logo{height:40px;width:auto;align-self:flex-start}
-.eyebrow{margin-top:auto;font-size:22px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C94C1E}
-h1{margin-top:22px;font-family:'Newsreader',serif;font-weight:500;font-size:84px;line-height:1.04;letter-spacing:-.02em;color:#F7F3EB}
-h1 em{font-style:normal;color:#E56B2C}
-.url{margin-top:auto;font-size:22px;color:#A8A294}
-.card{position:relative;border:1px solid #2E2B27;border-radius:24px;background:#171614;padding:34px}
-.card h2{font-size:26px;font-weight:600;color:#F7F3EB}
+.eyebrow{margin-top:auto;font-size:22px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8B2E3A}
+h1{margin-top:22px;font-weight:600;font-size:80px;line-height:1.05;letter-spacing:-.012em;color:#0D0D0C}
+h1 em{font-style:normal;color:#8B2E3A}
+.url{margin-top:auto;font-size:22px;color:#6E6B63}
+.card{position:relative;border:1px solid #E0D7C5;border-radius:24px;background:#FDFBF6;padding:34px;box-shadow:0 18px 50px rgba(61,21,26,.10)}
+.card h2{font-size:26px;font-weight:600;color:#0D0D0C}
 .row{margin-top:18px;border-radius:14px;padding:20px 22px;font-size:24px;line-height:1.35}
-.miss{border:1px solid #2E2B27;color:#6F6A60}
-.miss span{display:block;text-decoration:line-through;text-decoration-color:#6F6A60}
-.hit{border:1.5px solid #C94C1E;background:rgba(201,76,30,.10);color:#F7F3EB}
+.miss{border:1px solid #E0D7C5;color:#9A978F}
+.miss span{display:block;text-decoration:line-through;text-decoration-color:#C2C0BA}
+.hit{border:1.5px solid #8B2E3A;background:rgba(139,46,58,.07);color:#0D0D0C}
 .hit span:first-child{font-weight:600}
 .hit span{display:block}
 .tag{display:inline-block;margin-bottom:8px;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.miss .tag{color:#6F6A60;text-decoration:none}
-.hit .tag{color:#E56B2C}
+.miss .tag{color:#9A978F;text-decoration:none}
+.hit .tag{color:#8B2E3A}
 </style></head><body><div class="cover"><div class="glow"></div>
 <div class="left"><img class="logo" src="${LOGO}"><p class="eyebrow">${esc(eyebrow)}</p><h1>${headline}</h1><p class="url">harvin.ai/blog</p></div>
 <div class="card"><h2>${esc(card)}</h2>

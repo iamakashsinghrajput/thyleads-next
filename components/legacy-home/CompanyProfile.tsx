@@ -459,7 +459,7 @@ export default function CompanyProfile() {
                     className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[13px] font-semibold transition-colors duration-200 ${
                       saved
                         ? 'bg-slate-100 text-slate-900 dark:bg-white/[0.08] dark:text-white'
-                        : 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                        : 'bg-ember-600 text-pure'
                     }`}
                   >
                     {saved && <Check size={13} strokeWidth={3} />}
@@ -524,7 +524,7 @@ function Option({ on, children, ref }: { on: boolean; children: React.ReactNode;
       ref={ref}
       className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
         on
-          ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900'
+          ? 'border-ember-600 bg-ember-600 text-pure'
           : 'border-slate-200 bg-white text-slate-600 dark:border-white/[0.1] dark:bg-white/[0.02] dark:text-slate-300'
       }`}
     >
@@ -543,7 +543,7 @@ function Toggle({ on, kind, ref }: { on: boolean; kind: 'yes' | 'no'; ref?: Reac
         className={`grid h-7 w-7 place-items-center rounded-full border transition-colors duration-200 ${
           on
             ? kind === 'yes'
-              ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900'
+              ? 'border-ember-600 bg-ember-600 text-pure'
               : 'border-slate-300 bg-slate-200 text-slate-600 dark:border-white/20 dark:bg-white/[0.12] dark:text-slate-200'
             : 'border-slate-200 text-slate-300 dark:border-white/[0.1] dark:text-slate-600'
         }`}

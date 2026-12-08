@@ -225,7 +225,7 @@ export default function PeopleSearch() {
                   <span
                     className={`grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg transition-colors duration-300 ${
                       lit
-                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                        ? 'bg-ember-600 text-pure'
                         : 'bg-white text-slate-500 ring-1 ring-slate-200 dark:bg-white/[0.04] dark:text-slate-400 dark:ring-white/10'
                     }`}
                   >
@@ -347,7 +347,7 @@ function Film({ clock }: { clock: number }) {
           />
           <span
             className="absolute -top-2.5 left-0 rounded-full px-2 py-px text-[10px] font-semibold"
-            style={{ background: 'rgb(var(--ink))', color: 'var(--panel)' }}
+            style={{ background: 'rgb(var(--ember-600))', color: '#fff' }}
           >
             Head and above
           </span>
@@ -388,8 +388,8 @@ function Film({ clock }: { clock: number }) {
             left: 240 - 102,
             top: 252 + PILL.h / 2 + 8,
             width: 204,
-            background: 'rgb(var(--ink))',
-            color: 'var(--panel)',
+            background: 'rgb(var(--ember-600))',
+            color: '#fff',
             opacity: ease((clock - T_MEANING) / 300) * (1 - ease((clock - (T_SHORT - 300)) / 300)),
             transform: `translateY(${(1 - ease((clock - T_MEANING) / 300)) * -6}px)`,
             boxShadow: '0 10px 24px rgb(0 0 0 / calc(var(--sh) * 1.2))',
@@ -482,7 +482,7 @@ function TopBar({ clock, harvin }: { clock: number; harvin: boolean }) {
         >
           <span
             className="mr-1 inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold"
-            style={{ background: 'rgb(var(--ink))', color: 'var(--panel)' }}
+            style={{ background: 'rgb(var(--ember-600))', color: '#fff' }}
           >
             <Sparkles size={11} />
             Harvin
@@ -558,8 +558,8 @@ function Person({
         height: PILL.h,
         opacity: appear * (dim ? 0.38 : 1) * (1 - leave) * (1 - lift),
         transform: `scale(${(0.9 + 0.1 * appear) * (matched ? 1.04 : 1)})`,
-        background: matched ? 'rgb(var(--ink))' : 'var(--panel)',
-        borderColor: `rgb(var(--ink) / ${matched ? 1 : 0.12})`,
+        background: matched ? 'rgb(var(--ember-600))' : 'var(--panel)',
+        borderColor: matched ? 'rgb(var(--ember-600))' : 'rgb(var(--ink) / 0.12)',
         boxShadow: matched ? '0 12px 28px rgb(0 0 0 / calc(var(--sh) * 1.4))' : '0 4px 14px rgb(0 0 0 / calc(var(--sh) * 0.45))',
         filter: dim ? 'grayscale(1)' : 'none',
         transition: 'background 300ms, border-color 300ms, box-shadow 300ms, transform 300ms',
@@ -568,8 +568,8 @@ function Person({
       <span
         className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full"
         style={{
-          background: matched ? 'var(--panel)' : 'rgb(var(--ink)/0.07)',
-          color: matched ? 'rgb(var(--ink))' : 'rgb(var(--ink)/0.6)',
+          background: matched ? '#fff' : 'rgb(var(--ink)/0.07)',
+          color: matched ? 'rgb(var(--ember-600))' : 'rgb(var(--ink)/0.6)',
         }}
       >
         <UserRound size={14} />
@@ -577,21 +577,21 @@ function Person({
       <span className="min-w-0 flex-1">
         <span
           className={`line-clamp-2 block text-[11px] font-semibold leading-[1.15] ${struck && clock < T_MORPH ? 'line-through' : ''}`}
-          style={{ color: matched ? 'var(--panel)' : 'rgb(var(--ink))' }}
+          style={{ color: matched ? '#fff' : 'rgb(var(--ink))' }}
         >
           {n.title}
         </span>
-        <span className="mt-px block truncate text-[9.5px]" style={matched ? { color: 'var(--panel)', opacity: 0.7 } : { color: 'rgb(var(--ink)/0.5)' }}>
+        <span className="mt-px block truncate text-[9.5px]" style={matched ? { color: '#fff', opacity: 0.75 } : { color: 'rgb(var(--ink)/0.5)' }}>
           {verdictOn && n.hit ? n.hit.verdict : n.sub}
         </span>
       </span>
       {matched && n.rank && (
-        <span className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-slate-950 dark:bg-white text-[10.5px] font-bold text-pure dark:text-slate-950 shadow">
+        <span className="absolute -left-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-ember-600 text-[10.5px] font-bold text-pure shadow">
           {n.rank}
         </span>
       )}
       {n.hit?.buyer && verdictOn && (
-        <span className="absolute -right-1.5 -top-1.5 grid h-4 w-4 place-items-center rounded-full bg-[rgb(var(--ink))] text-[var(--panel)]">
+        <span className="absolute -right-1.5 -top-1.5 grid h-4 w-4 place-items-center rounded-full bg-ember-600 text-pure">
           <Check size={9} strokeWidth={3.5} />
         </span>
       )}
@@ -630,12 +630,12 @@ function Shortlist({ clock, appear }: { clock: number; appear: number }) {
               className="flex items-center gap-3 border-b px-4 py-3 last:border-b-0"
               style={{ borderColor: 'rgb(var(--ink)/0.06)', opacity: e, transform: `translateX(${(1 - e) * -16}px)` }}
             >
-              <span className="grid h-6 w-6 flex-shrink-0 place-items-center rounded-full bg-slate-950 dark:bg-white text-[11px] font-bold text-pure dark:text-slate-950">
+              <span className="grid h-6 w-6 flex-shrink-0 place-items-center rounded-full bg-ember-600 text-[11px] font-bold text-pure">
                 {i + 1}
               </span>
               <span
                 className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full"
-                style={{ background: 'rgb(var(--ink))', color: 'var(--panel)' }}
+                style={{ background: 'rgb(var(--ember-600))', color: '#fff' }}
               >
                 <UserRound size={16} />
               </span>

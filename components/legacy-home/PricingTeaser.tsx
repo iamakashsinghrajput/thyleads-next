@@ -74,7 +74,7 @@ export default function PricingTeaser() {
                 }`}
               >
                 <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                  <span className={`grid h-5 w-5 place-items-center rounded-full text-[10px] ${i === 0 ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-white/10 text-white/70'}`}>
+                  <span className={`grid h-5 w-5 place-items-center rounded-full text-[10px] ${i === 0 ? 'bg-ember-600 text-pure' : 'bg-white/10 text-white/70'}`}>
                     {i + 1}
                   </span>
                   {s.step}

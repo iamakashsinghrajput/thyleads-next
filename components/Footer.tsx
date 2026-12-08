@@ -151,7 +151,7 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={portalUrl()}
-                className="inline-flex h-10 items-center rounded-lg bg-slate-950 dark:bg-white px-4 text-[14px] font-medium text-pure dark:text-slate-950 transition-colors hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="inline-flex h-10 items-center rounded-lg bg-ember-600 px-4 text-[14px] font-medium text-pure transition-colors hover:bg-ember-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               >
                 Sign up for free
               </a>

@@ -221,7 +221,7 @@ function RelatedCard({ post }: { post: BlogPost }) {
       href={`/blog/${post.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-pure shadow-[0_18px_44px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_54px_rgba(15,23,42,0.10)] dark:border-white/[0.08] dark:bg-[#0E0D0B] dark:shadow-none"
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-slate-950">
+      <div className="relative aspect-[16/9] overflow-hidden bg-sand-100">
         <img
           src={post.cardImage || post.image}
           alt=""
@@ -310,7 +310,7 @@ export default async function BlogPostPage(
               </div>
 
               {!post.hideHeroImage && post.image && (
-                <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-[0_24px_60px_rgba(15,23,42,0.14)] animate-fade-up [animation-delay:200ms] [animation-fill-mode:both] dark:border-white/[0.08]">
+                <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-sand-100 dark:border-white/[0.08] shadow-[0_24px_60px_rgba(15,23,42,0.14)] animate-fade-up [animation-delay:200ms] [animation-fill-mode:both] dark:border-white/[0.08]">
                   <img src={post.image} alt="" loading="eager" className="h-auto w-full object-cover" />
                 </figure>
               )}

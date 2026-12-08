@@ -151,7 +151,7 @@ export default function CookieConsent() {
               <button
                 type="button"
                 onClick={() => choose('accepted')}
-                className="rounded-btn bg-slate-950 px-5 py-2 text-[13.5px] font-semibold text-white transition-colors duration-150 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-300"
+                className="rounded-btn bg-ember-600 px-5 py-2 text-[13.5px] font-semibold text-white transition-colors duration-150 hover:bg-ember-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-300"
               >
                 Accept
               </button>

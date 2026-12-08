@@ -134,7 +134,7 @@ export default function DbPromptFunnel({ className = '' }: { className?: string 
           <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg border border-slate-200 text-slate-400 dark:border-white/10 dark:text-white/40">
             <Mic size={14} strokeWidth={2} />
           </span>
-          <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
+          <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-ember-600 text-pure">
             <ArrowUp size={15} strokeWidth={2.6} />
           </span>
         </div>

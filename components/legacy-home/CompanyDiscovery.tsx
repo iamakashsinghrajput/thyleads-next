@@ -151,7 +151,7 @@ export default function CompanyDiscovery() {
                   <span
                     className={`grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg transition-colors duration-300 ${
                       lit
-                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                        ? 'bg-ember-600 text-pure'
                         : used
                           ? 'bg-white text-slate-900 ring-1 ring-slate-300 dark:bg-white/[0.06] dark:text-white dark:ring-white/20'
                           : 'bg-white text-slate-500 ring-1 ring-slate-200 dark:bg-white/[0.04] dark:text-slate-400 dark:ring-white/10'
@@ -263,7 +263,7 @@ function FaceOff({ clock, fade }: { clock: number; fade: number }) {
         <div className="px-4 pb-4 pt-4 sm:px-5" style={{ opacity: 0.35 + 0.65 * harvinOn }}>
           <LaneHead label="Harvin search" score={clock >= T_HARVIN_SCORE ? `${harvinCount} likely buyers` : null} />
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2 py-0.5 text-[11.5px] font-semibold text-white dark:bg-white dark:text-slate-900">
+            <span className="inline-flex items-center gap-1 rounded-md bg-ember-600 px-2 py-0.5 text-[11.5px] font-semibold text-pure">
               <Sparkles size={11} />
               Company Profile
             </span>
@@ -372,7 +372,7 @@ function FitPill({ value, on }: { value: number; on: boolean }) {
   return (
     <span
       className={`w-9 rounded-md py-0.5 text-center text-[12px] font-bold tabular-nums ${
-        on ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 text-transparent dark:bg-white/[0.06]'
+        on ? 'bg-ember-600 text-pure' : 'bg-slate-100 text-transparent dark:bg-white/[0.06]'
       }`}
     >
       {on ? value : '00'}

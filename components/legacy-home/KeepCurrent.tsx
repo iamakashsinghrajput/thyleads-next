@@ -160,7 +160,7 @@ export default function KeepCurrent() {
                   <span
                     className={`grid h-7 w-7 flex-shrink-0 place-items-center rounded-lg transition-colors duration-300 ${
                       lit
-                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                        ? 'bg-ember-600 text-pure'
                         : 'bg-white text-slate-500 ring-1 ring-slate-200 dark:bg-white/[0.04] dark:text-slate-400 dark:ring-white/10'
                     }`}
                   >
@@ -236,7 +236,7 @@ function Film({ clock }: { clock: number }) {
         <div className="flex items-center gap-3 border-b px-4" style={{ height: HEAD_H, borderColor: 'rgb(var(--ink)/0.08)' }}>
           <span
             className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg"
-            style={{ background: checking ? 'rgb(var(--ink))' : 'rgb(var(--ink)/0.06)', color: checking ? 'var(--panel)' : 'rgb(var(--ink)/0.7)', transition: 'all 250ms' }}
+            style={{ background: checking ? 'rgb(var(--ember-600))' : 'rgb(var(--ink)/0.06)', color: checking ? '#fff' : 'rgb(var(--ink)/0.7)', transition: 'all 250ms' }}
           >
             <RefreshCw size={16} style={{ transform: `rotate(${checking ? (clock - T_CHECK) * 0.36 : 0}deg)` }} />
           </span>
@@ -248,7 +248,7 @@ function Film({ clock }: { clock: number }) {
           </span>
           <span
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold"
-            style={{ background: done ? 'rgb(13 13 12)' : 'rgb(var(--ink)/0.07)', color: done ? '#fff' : 'rgb(var(--ink)/0.65)', transition: 'all 300ms' }}
+            style={{ background: done ? 'rgb(var(--ember-600))' : 'rgb(var(--ink)/0.07)', color: done ? '#fff' : 'rgb(var(--ink)/0.65)', transition: 'all 300ms' }}
           >
             {checking ? <Loader2 size={11} className="animate-spin" /> : <Sparkles size={11} />}
             {done ? `${CHANGES} to review` : 'Weekly check'}
@@ -412,8 +412,8 @@ function ListRow({
           <span
             className="rounded-md px-1.5 py-0.5 text-[11.5px] font-bold tabular-nums"
             style={{
-              background: struck ? 'rgb(var(--ink)/0.05)' : fit >= 80 ? 'rgb(var(--ink))' : 'rgb(var(--ink)/0.08)',
-              color: struck ? 'rgb(var(--ink)/0.4)' : fit >= 80 ? 'var(--panel)' : 'rgb(var(--ink))',
+              background: struck ? 'rgb(var(--ink)/0.05)' : fit >= 80 ? 'rgb(var(--ember-600))' : 'rgb(var(--ink)/0.08)',
+              color: struck ? 'rgb(var(--ink)/0.4)' : fit >= 80 ? '#fff' : 'rgb(var(--ink))',
               boxShadow: fitUp ? '0 0 0 2px rgb(var(--ember-500) / 0.5)' : 'none',
               transition: 'background 300ms, color 300ms',
             }}
@@ -454,11 +454,11 @@ function Pill({ kind, at, clock, label }: { kind: EvKind | 'new'; at: number; cl
   const Icon = PILL_ICON[kind];
   const style =
     kind === 'new'
-      ? { background: 'rgb(13 13 12)', color: '#fff', borderColor: 'rgb(13 13 12)' }
+      ? { background: 'rgb(var(--ember-600))', color: '#fff', borderColor: 'rgb(var(--ember-600))' }
       : kind === 'removed'
         ? { background: 'transparent', color: 'rgb(var(--ink)/0.5)', borderColor: 'rgb(var(--ink)/0.15)' }
         : kind === 'fit'
-          ? { background: 'rgb(var(--ink))', color: 'var(--panel)', borderColor: 'rgb(var(--ink))' }
+          ? { background: 'rgb(var(--ember-600))', color: '#fff', borderColor: 'rgb(var(--ember-600))' }
           : { background: 'var(--panel)', color: 'rgb(var(--ink))', borderColor: 'rgb(var(--ink)/0.2)' };
   return (
     <span

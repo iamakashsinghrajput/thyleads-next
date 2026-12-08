@@ -172,7 +172,7 @@ export default function ContactDetails() {
                 >
                   <span
                     className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg transition-colors duration-300 ${
-                      lit ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300'
+                      lit ? 'bg-ember-600 text-pure' : 'bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300'
                     }`}
                   >
                     <Icon size={16} strokeWidth={2} />
@@ -275,8 +275,8 @@ function Demo({ clock, reduced }: { clock: number; reduced: boolean }) {
           <span
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[12px] font-semibold"
             style={{
-              background: done ? 'rgb(var(--ink)/0.07)' : 'rgb(var(--ink))',
-              color: done ? 'rgb(var(--ink))' : 'var(--panel)',
+              background: done ? 'rgb(var(--ink)/0.07)' : 'rgb(var(--ember-600))',
+              color: done ? 'rgb(var(--ink))' : '#fff',
               transform: `scale(${clock >= T_FIND && clock < T_FIND + 160 ? 0.95 : 1})`,
               transition: 'background 250ms, color 250ms, transform 120ms',
             }}
@@ -320,7 +320,7 @@ function Demo({ clock, reduced }: { clock: number; reduced: boolean }) {
             >
               <Checkbox x={COL.check} on={selected(i)} />
               <span className="absolute flex items-center gap-2" style={{ left: COL.role, top: 0, height: ROW_H, width: COL.email - COL.role - 8 }}>
-                <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full" style={{ background: 'rgb(var(--ink))', color: 'var(--panel)' }}>
+                <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full" style={{ background: 'rgb(var(--ember-600))', color: '#fff' }}>
                   <UserRound size={13} />
                 </span>
                 <span className="min-w-0 text-[12.5px] font-semibold leading-[1.2] text-[rgb(var(--ink))]">{r.role}</span>
@@ -366,7 +366,7 @@ function Demo({ clock, reduced }: { clock: number; reduced: boolean }) {
           return (
             <span
               key={`${i}-${k}`}
-              className="absolute whitespace-nowrap rounded-full bg-slate-950 dark:bg-white px-2 py-0.5 text-[11px] font-semibold text-pure dark:text-slate-950"
+              className="absolute whitespace-nowrap rounded-full bg-ember-600 px-2 py-0.5 text-[11px] font-semibold text-pure"
               style={{
                 left: x0 + (x1 - x0) * m,
                 top: y0 + (y1 - y0) * m - Math.sin(m * Math.PI) * 22,
@@ -404,9 +404,9 @@ function Checkbox({ x, on }: { x: number; on: boolean }) {
       className="absolute top-1/2 grid h-4 w-4 -translate-x-1/2 -translate-y-1/2 place-items-center rounded border"
       style={{
         left: x,
-        background: on ? 'rgb(var(--ink))' : 'var(--panel)',
-        borderColor: `rgb(var(--ink) / ${on ? 1 : 0.25})`,
-        color: 'var(--panel)',
+        background: on ? 'rgb(var(--ember-600))' : 'var(--panel)',
+        borderColor: on ? 'rgb(var(--ember-600))' : 'rgb(var(--ink) / 0.25)',
+        color: '#fff',
         transition: 'background 180ms, border-color 180ms',
       }}
     >
@@ -473,8 +473,8 @@ function Hint({ at, until, clock, x, y, children }: { at: number; until: number;
         left: x,
         top: y,
         zIndex: 6,
-        background: 'rgb(var(--ink))',
-        color: 'var(--panel)',
+        background: 'rgb(var(--ember-600))',
+        color: '#fff',
         opacity: o,
         transform: `translateY(${(1 - o) * 6}px)`,
         boxShadow: '0 10px 24px rgb(0 0 0 / calc(var(--sh) * 1.2))',

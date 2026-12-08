@@ -330,8 +330,8 @@ function Film({ clock }: { clock: number }) {
             <span
               className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg"
               style={{
-                background: active ? 'rgb(var(--ink))' : 'rgb(var(--ink) / 0.06)',
-                color: active ? 'var(--panel)' : 'rgb(var(--ink) / 0.7)',
+                background: active ? 'rgb(var(--ember-600))' : 'rgb(var(--ink) / 0.06)',
+                color: active ? '#fff' : 'rgb(var(--ink) / 0.7)',
                 transition: 'background 300ms, color 300ms',
               }}
             >
@@ -541,7 +541,7 @@ function RecordCard({ clock, status, doneCount, verdict }: { clock: number; stat
               )}
             </span>
             {proven ? (
-              <span className="grid h-4 w-4 flex-shrink-0 place-items-center rounded-full bg-[rgb(var(--ink))] text-[var(--panel)]">
+              <span className="grid h-4 w-4 flex-shrink-0 place-items-center rounded-full bg-ember-600 text-pure">
                 <Check size={9} strokeWidth={3.5} />
               </span>
             ) : (
@@ -560,8 +560,8 @@ function RecordCard({ clock, status, doneCount, verdict }: { clock: number; stat
       <div
         className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-lg px-3 py-2"
         style={{
-          background: 'rgb(var(--ink))',
-          color: 'var(--panel)',
+          background: 'rgb(var(--ember-600))',
+          color: '#fff',
           opacity: verdict,
           transform: `translateY(${(1 - verdict) * 8}px)`,
         }}

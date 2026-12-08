@@ -109,7 +109,7 @@ export default function BlogIndex() {
                   aria-pressed={on}
                   className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 ${
                     on
-                      ? 'border border-slate-950 bg-slate-950 text-white dark:border-white dark:bg-white dark:text-slate-950'
+                      ? 'border border-ember-600 bg-ember-600 text-pure'
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-rule dark:bg-transparent dark:text-slate-300 dark:hover:border-white/[0.16] dark:hover:text-white'
                   }`}
                 >
@@ -130,7 +130,7 @@ export default function BlogIndex() {
               className="group grid overflow-hidden rounded-card border border-slate-200 bg-pure transition-colors hover:border-slate-300 dark:border-rule dark:bg-surface dark:hover:border-white/[0.16] lg:grid-cols-[1.05fr_1fr]"
             >
               {/* Covers carry their own headline, so show the whole image, never cropped. */}
-              <div className="relative grid place-items-center overflow-hidden bg-[#0D0D0C]">
+              <div className="relative grid place-items-center overflow-hidden bg-sand-100">
                 <img
                   src={featured.cardImage || featured.image || FALLBACK_IMG}
                   alt={featured.title}

@@ -688,7 +688,7 @@ function MeetingOutcome() {
                   <p key={f.l} className="flex items-center gap-2">
                     <span
                       className={`grid h-[15px] w-[15px] flex-shrink-0 place-items-center rounded-[4px] ${
-                        f.on ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'ring-1 ring-slate-300 dark:ring-white/20'
+                        f.on ? 'bg-ember-600 text-pure' : 'ring-1 ring-slate-300 dark:ring-white/20'
                       }`}
                     >
                       {f.on && <Check size={10} strokeWidth={3.4} />}
@@ -731,7 +731,7 @@ function MeetingOutcome() {
                       key={o}
                       className={`rounded-lg px-2.5 py-1.5 text-[12px] font-semibold ${
                         i === 0
-                          ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
+                          ? 'bg-ember-600 text-pure'
                           : 'border border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300'
                       }`}
                     >

@@ -71,14 +71,14 @@ function EmailMock() {
           <div className="flex items-center gap-1.5 text-[9.5px] text-slate-400">
             {[Mail, Linkedin, Phone, Mail].map((Icon, i) => (
               <span key={i} className="flex items-center gap-1.5">
-                <span className={`flex h-5 w-5 items-center justify-center rounded-full ${i < 2 ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-slate-100 text-slate-400'}`}>
+                <span className={`flex h-5 w-5 items-center justify-center rounded-full ${i < 2 ? 'bg-ember-600 text-pure' : 'bg-slate-100 text-slate-400'}`}>
                   <Icon size={10} />
                 </span>
                 {i < 3 && <span className="h-px w-3 bg-slate-200" />}
               </span>
             ))}
           </div>
-          <span className="flex items-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white px-3 py-1.5 text-[10.5px] font-semibold text-pure dark:text-slate-950">
+          <span className="flex items-center gap-1.5 rounded-btn bg-ember-600 px-3 py-1.5 text-[10.5px] font-semibold text-pure">
             <Send size={11} /> Send
           </span>
         </div>
@@ -163,7 +163,7 @@ function DialerMock() {
               const done = i < Math.floor(t / 3);
               return (
                 <div key={line} className={`flex items-center gap-2 rounded-btn px-2.5 py-1.5 text-[10.5px] transition-colors ${active ? 'bg-ember-50 font-semibold text-ember-600' : 'text-slate-600'}`}>
-                  <span className={`flex h-4 w-4 items-center justify-center rounded-full ${done ? 'bg-slate-700 text-pure dark:text-slate-950' : active ? 'bg-slate-950 dark:bg-white text-white' : 'bg-slate-100 text-slate-400'}`}>
+                  <span className={`flex h-4 w-4 items-center justify-center rounded-full ${done ? 'bg-slate-700 text-pure' : active ? 'bg-ember-600 text-white' : 'bg-slate-100 text-slate-400'}`}>
                     {done ? <Check size={9} strokeWidth={3} /> : <span className="text-[8px]">{i + 1}</span>}
                   </span>
                   {line}
@@ -179,7 +179,7 @@ function DialerMock() {
               <span
                 key={d}
                 className={`rounded-btn border px-2.5 py-1.5 text-center text-[10px] font-medium ${
-                  d === 'Meeting booked' && t > 8 ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'border-slate-200 text-slate-600'
+                  d === 'Meeting booked' && t > 8 ? 'border-ember-600 bg-ember-600 text-pure' : 'border-slate-200 text-slate-600'
                 }`}
               >
                 {d}
@@ -219,7 +219,7 @@ function TasksMock() {
               ['Follow-ups', 5],
               ['Tasks', 4],
             ].map(([l, n], i) => (
-              <span key={l} className={`rounded-full px-2.5 py-1 text-[9.5px] font-semibold ${i === 0 ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-500'}`}>
+              <span key={l} className={`rounded-full px-2.5 py-1 text-[9.5px] font-semibold ${i === 0 ? 'bg-ember-600 text-pure' : 'bg-slate-100 text-slate-500'}`}>
                 {l} {n}
               </span>
             ))}
@@ -262,7 +262,7 @@ function TasksMock() {
             <Inbox size={12} className="text-ember-500" /> Latest reply
           </p>
           <p className="mt-2 text-[10.5px] leading-relaxed text-slate-600">“Timing is good — can we talk Thursday? Loop in Rohan from RevOps.”</p>
-          <span className="mt-3 inline-flex items-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white px-2.5 py-1.5 text-[10px] font-semibold text-pure dark:text-slate-950">
+          <span className="mt-3 inline-flex items-center gap-1.5 rounded-btn bg-ember-600 px-2.5 py-1.5 text-[10px] font-semibold text-pure">
             <CalendarCheck size={11} /> Book meeting
           </span>
         </div>
@@ -286,7 +286,7 @@ function HandoffMock() {
     <div className="flex h-full flex-col gap-4 p-6">
       <div className={`flex items-center justify-between px-5 py-4 ${CARD}`}>
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 flex-col items-center justify-center rounded-btn bg-slate-950 dark:bg-white text-pure dark:text-slate-950">
+          <span className="flex h-11 w-11 flex-col items-center justify-center rounded-btn bg-ember-600 text-pure">
             <span className="text-[8px] font-semibold">Thu</span>
             <span className="text-[15px] font-semibold leading-none">14</span>
           </span>
@@ -383,7 +383,7 @@ function OpportunityMock() {
         <p className="text-[10px] text-slate-400">Discovery · Initech · Thu 11:00</p>
         <div className="mt-3 grid grid-cols-3 gap-1">
           {['Held', 'No-show', 'Moved'].map((o) => (
-            <span key={o} className={`rounded-btn border py-1.5 text-center text-[10px] font-medium ${o === 'Held' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 text-slate-500'}`}>
+            <span key={o} className={`rounded-btn border py-1.5 text-center text-[10px] font-medium ${o === 'Held' ? 'border-ember-600 bg-ember-600 text-pure' : 'border-slate-200 text-slate-500'}`}>
               {o}
             </span>
           ))}
@@ -420,7 +420,7 @@ function OpportunityMock() {
         </div>
         <div
           className={`mt-3 flex items-center gap-2 rounded-card px-4 py-3 text-[11px] font-semibold transition-all duration-500 ${
-            created ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-400'
+            created ? 'bg-ember-600 text-pure' : 'bg-slate-100 text-slate-400'
           }`}
         >
           <CheckCircle2 size={14} />
@@ -718,7 +718,7 @@ function OutreachVisual() {
             aria-selected={channel === id}
             onClick={() => setChannel(id)}
             className={`inline-flex items-center gap-2 rounded-btn px-3.5 py-2 text-[13px] font-semibold transition-colors ${
-              channel === id ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              channel === id ? 'bg-ember-600 text-white dark:bg-white dark:text-slate-950' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             <Icon size={15} aria-hidden="true" /> {label}
@@ -800,7 +800,7 @@ export default function ProductTourClient() {
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <a
               href="#how-harvin-works"
-              className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950 transition-colors duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+              className="group inline-flex items-center gap-2 rounded-btn bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure transition-colors duration-150 hover:bg-ember-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
             >
               Take the tour
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
@@ -1000,7 +1000,7 @@ export default function ProductTourClient() {
             <button
               type="button"
               onClick={() => openModal('talk-to-sales')}
-              className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-7 py-4 text-[16px] font-semibold text-pure dark:text-slate-950 transition-colors duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+              className="group inline-flex items-center gap-2 rounded-btn bg-ember-600 px-7 py-4 text-[16px] font-semibold text-pure transition-colors duration-150 hover:bg-ember-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
             >
               Book a Demo
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />

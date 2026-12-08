@@ -239,7 +239,7 @@ function Box({ at }: { at?: number }) {
   return (
     <span className={`relative grid h-4 w-4 flex-shrink-0 place-items-center rounded-[4px] border ${LINE2} ${PANEL}`}>
       {at !== undefined && (
-        <span className="absolute inset-[-1px] grid place-items-center rounded-[4px] bg-slate-950 dark:bg-white text-pure dark:text-slate-950 opacity-0" style={a('hwPop', at, 0.3)}>
+        <span className="absolute inset-[-1px] grid place-items-center rounded-[4px] bg-ember-600 text-pure opacity-0" style={a('hwPop', at, 0.3)}>
           <Check size={11} strokeWidth={3.2} aria-hidden="true" />
         </span>
       )}
@@ -288,7 +288,7 @@ function AppTabs({ active }: { active: 'Discover' | 'Lists' | 'Leads' }) {
 function Action({ children, at, className, style }: { children: React.ReactNode; at?: number; className: string; style?: React.CSSProperties }) {
   return (
     <span
-      className={`absolute flex items-center justify-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white font-semibold text-pure dark:text-slate-950 shadow-[0_4px_14px_rgba(13,13,12,0.3)] ${className}`}
+      className={`absolute flex items-center justify-center gap-1.5 rounded-btn bg-ember-600 font-semibold text-pure shadow-[0_4px_14px_rgba(13,13,12,0.3)] ${className}`}
       style={style}
     >
       {children}
@@ -787,7 +787,7 @@ function SceneList({ listName, accounts, leads, rows }: { listName: string; acco
         <span className={`inline-flex h-8 items-center gap-1.5 rounded-btn border ${LINE2} ${PANEL} px-3 text-[11.5px] font-semibold ${T2}`}>
           <Download size={12} aria-hidden="true" /> Export CSV
         </span>
-        <span className="inline-flex h-8 items-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white px-3 text-[11.5px] font-semibold text-pure dark:text-slate-950" style={{ animation: `hwGlow 1.6s ease-in-out 2.2s infinite` }}>
+        <span className="inline-flex h-8 items-center gap-1.5 rounded-btn bg-ember-600 px-3 text-[11.5px] font-semibold text-pure" style={{ animation: `hwGlow 1.6s ease-in-out 2.2s infinite` }}>
           <RefreshCw size={12} aria-hidden="true" /> Sync to CRM
         </span>
       </div>
@@ -1122,7 +1122,7 @@ function StepDot({ n, active, done, ms, paused, reduced }: { n: number; active: 
       <span
         className={[
           'grid h-[16px] w-[16px] place-items-center rounded-full text-[9.5px] font-semibold',
-          active ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : done ? `bg-[rgb(var(--ink)/0.1)] ${T2}` : `border ${LINE2} ${T3}`,
+          active ? 'bg-ember-600 text-pure' : done ? `bg-[rgb(var(--ink)/0.1)] ${T2}` : `border ${LINE2} ${T3}`,
         ].join(' ')}
       >
         {done ? <Check size={9} strokeWidth={3.2} aria-hidden="true" /> : n}
@@ -1211,7 +1211,7 @@ function WorkflowConsole({ flowReq, onFlow }: { flowReq: { f: number; n: number 
             {/* sliding pill */}
             <span
               aria-hidden="true"
-              className="absolute bottom-0.5 left-0.5 top-0.5 w-[calc(50%-2px)] rounded-full bg-[rgb(var(--ink))] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="absolute bottom-0.5 left-0.5 top-0.5 w-[calc(50%-2px)] rounded-full bg-ember-600 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ transform: `translateX(${pos.f * 100}%)` }}
             />
             {FLOWS.map((f, i) => (
@@ -1223,7 +1223,7 @@ function WorkflowConsole({ flowReq, onFlow }: { flowReq: { f: number; n: number 
                 onClick={() => i !== pos.f && go(i, 0)}
                 className={[
                   'relative whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-semibold outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ember-400',
-                  i === pos.f ? 'text-[var(--panel)]' : `${T3} hover:text-[rgb(var(--ink)/0.8)]`,
+                  i === pos.f ? 'text-pure' : `${T3} hover:text-[rgb(var(--ink)/0.8)]`,
                 ].join(' ')}
               >
                 {f.label}
@@ -1365,8 +1365,8 @@ export default function Hero() {
               />
               <button
                 type="submit"
-                className="group flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-950 dark:bg-white px-5 py-2.5 text-[14px] font-semibold text-pure dark:text-slate-950
-                           shadow-[0_4px_14px_rgba(13,13,12,0.35)] transition-all duration-150 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.45)]"
+                className="group flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-ember-600 px-5 py-2.5 text-[14px] font-semibold text-pure
+                           shadow-[0_4px_14px_rgb(var(--ember-700)/0.35)] transition-all duration-150 hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.45)]"
               >
                 Get demo
                 <ArrowRight size={14} strokeWidth={2.4} className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -1397,7 +1397,7 @@ export default function Hero() {
                         <span
                           className={[
                             'grid h-7 w-7 place-items-center rounded-lg transition-colors duration-300',
-                            on ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-white/55',
+                            on ? 'bg-ember-600 text-pure' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-white/55',
                           ].join(' ')}
                         >
                           <Icon size={14} aria-hidden="true" />

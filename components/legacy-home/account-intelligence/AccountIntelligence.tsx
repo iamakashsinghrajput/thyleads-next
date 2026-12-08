@@ -207,7 +207,7 @@ function Watchlist({ t }: { t: number }) {
               <FitRing value={a.fit} run={drop > 0.5} size={34} numberClass="text-[10.5px]" />
               <span className="w-[92px] text-right">
                 {a.work ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-950 dark:bg-white px-2.5 py-1 text-[11px] font-semibold text-pure dark:text-slate-950" style={{ opacity: e }}>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-ember-600 px-2.5 py-1 text-[11px] font-semibold text-pure" style={{ opacity: e }}>
                     <Zap size={11} /> Work now
                   </span>
                 ) : a.fit >= 60 ? (
@@ -266,7 +266,7 @@ function Hero() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-full bg-slate-950 dark:bg-white px-6 py-3.5 text-[14.5px] font-semibold text-pure dark:text-slate-950 shadow-[0_4px_14px_rgba(13,13,12,0.45)] transition-colors hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2"
+                className="group inline-flex items-center gap-2 rounded-full bg-ember-600 px-6 py-3.5 text-[14.5px] font-semibold text-pure shadow-[0_4px_14px_rgb(var(--ember-700)/0.45)] transition-colors hover:bg-ember-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2"
               >
                 See Harvin on your accounts
                 <ArrowRight size={16} strokeWidth={2.4} className="transition-transform group-hover:translate-x-0.5" />
@@ -393,7 +393,7 @@ function FitBoard({ t }: { t: number }) {
                 {t < FS_SIG + 200 ? (
                   <span className="text-[11px] text-slate-300 dark:text-white/20">…</span>
                 ) : r.pr === 0 ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-950 dark:bg-white px-2 py-0.5 text-[11px] font-semibold text-pure dark:text-slate-950">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-ember-600 px-2 py-0.5 text-[11px] font-semibold text-pure">
                     <Zap size={10} /> Work now
                   </span>
                 ) : r.pr === 1 ? (
@@ -755,7 +755,7 @@ function RolesDemo({ t }: { t: number }) {
           <div className="flex items-center justify-between">
             <MicroLabel>Roles, in your priority order</MicroLabel>
             <span
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${t >= D_MATCHED ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : started ? 'bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300' : 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'}`}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${t >= D_MATCHED ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : started ? 'bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300' : 'bg-ember-600 text-pure'}`}
               style={{ transform: `scale(${1 - 0.06 * Math.sin(Math.PI * clamp((t - D_CLICK) / 200))})` }}
             >
               {t >= D_MATCHED ? <ShieldCheck size={12} /> : started ? <Loader2 size={12} className="animate-spin" /> : <Search size={12} />}
@@ -958,7 +958,7 @@ function Outcomes() {
                     <span aria-hidden="true" className="absolute left-0 right-0 top-1/2 h-px origin-left bg-slate-500 dark:bg-slate-400" style={{ transform: `scaleX(${strike})` }} />
                   </span>
                   <span className="flex items-center gap-2 text-[14px] font-semibold text-slate-900 dark:text-white" style={{ opacity: land, transform: `translateX(${(1 - land) * 10}px)` }}>
-                    <span className="grid h-5 w-5 flex-shrink-0 place-items-center rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+                    <span className="grid h-5 w-5 flex-shrink-0 place-items-center rounded-full bg-ember-600 text-pure">
                       <Check size={11} strokeWidth={3} />
                     </span>
                     {r.after}
@@ -1026,7 +1026,7 @@ function Faq() {
                   >
                     <span className={`w-6 flex-shrink-0 font-mono text-[12px] font-semibold tabular-nums ${isOpen ? 'text-ember-500' : 'text-slate-400 dark:text-slate-500'}`}>{String(i + 1).padStart(2, '0')}</span>
                     <span className="flex-1 text-[15px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-white">{item.q}</span>
-                    <span className={`grid h-7 w-7 flex-shrink-0 place-items-center rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400'}`}>
+                    <span className={`grid h-7 w-7 flex-shrink-0 place-items-center rounded-full transition-all duration-300 ${isOpen ? 'rotate-45 bg-ember-600 text-pure' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400'}`}>
                       <Plus size={14} strokeWidth={2.5} />
                     </span>
                   </button>
@@ -1111,7 +1111,7 @@ function Cta() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-xl bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950 shadow-[0_2px_8px_rgba(13,13,12,0.3)] transition-all duration-200 hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_16px_rgba(13,13,12,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
+                className="group inline-flex items-center gap-2 rounded-xl bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure shadow-[0_2px_8px_rgb(var(--ember-700)/0.3)] transition-all duration-200 hover:bg-ember-700 hover:shadow-[0_4px_16px_rgb(var(--ember-700)/0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
               >
                 See Harvin on your accounts
                 <ArrowRight size={16} strokeWidth={2.4} className="transition-transform group-hover:translate-x-0.5" />

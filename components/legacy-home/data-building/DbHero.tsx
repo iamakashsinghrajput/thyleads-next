@@ -74,8 +74,8 @@ export default function DbHero() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-full bg-slate-950 dark:bg-white px-6 py-3.5 text-[14.5px] font-semibold text-pure dark:text-slate-950
-                           shadow-[0_4px_14px_rgba(13,13,12,0.45)] transition-colors hover:bg-slate-800 dark:hover:bg-slate-200
+                className="group inline-flex items-center gap-2 rounded-full bg-ember-600 px-6 py-3.5 text-[14.5px] font-semibold text-pure
+                           shadow-[0_4px_14px_rgb(var(--ember-700)/0.45)] transition-colors hover:bg-ember-700
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-100 dark:focus-visible:ring-offset-[#040404]"
               >
                 See Harvin on your market

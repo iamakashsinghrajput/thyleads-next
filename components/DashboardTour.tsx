@@ -173,7 +173,7 @@ export default function DashboardTour({ onComplete }: { onComplete?: () => void 
             <div className="flex gap-2.5">
               <button
                 onClick={() => goToStep(0)}
-                className="flex-1 py-2.5 rounded-lg text-[14px] font-semibold text-white bg-slate-900 dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all active:scale-[0.98]"
+                className="flex-1 py-2.5 rounded-lg text-[14px] font-semibold text-white bg-ember-600 dark:bg-white dark:text-slate-900 hover:bg-ember-700 dark:hover:bg-slate-100 transition-all active:scale-[0.98]"
               >
                 Start tour
               </button>
@@ -278,7 +278,7 @@ export default function DashboardTour({ onComplete }: { onComplete?: () => void 
               )}
               <button
                 onClick={next}
-                className="h-7 px-3 rounded-md text-[12px] font-semibold text-white bg-slate-900 dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all active:scale-[0.97] flex items-center gap-1"
+                className="h-7 px-3 rounded-md text-[12px] font-semibold text-white bg-ember-600 dark:bg-white dark:text-slate-900 hover:bg-ember-700 dark:hover:bg-slate-100 transition-all active:scale-[0.97] flex items-center gap-1"
               >
                 {step === STEPS.length - 1 ? 'Done' : 'Next'}
                 {step < STEPS.length - 1 && (

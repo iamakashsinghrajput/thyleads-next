@@ -774,7 +774,7 @@ function Chapters({ scene, p, go }: { scene: number; p: number; go: (i: number) 
                           <span key={it} className="flex items-center gap-2 text-[13px]">
                             <span
                               className={`grid h-4 w-4 flex-shrink-0 place-items-center rounded-full border transition-all duration-500
-                                          ${on ? 'border-transparent bg-slate-900 text-white dark:bg-white dark:text-[#0A0908]' : 'border-slate-300 text-transparent dark:border-white/15'}`}
+                                          ${on ? 'border-transparent bg-ember-600 text-pure' : 'border-slate-300 text-transparent dark:border-white/15'}`}
                             >
                               <Check size={10} strokeWidth={3.4} />
                             </span>

@@ -164,7 +164,7 @@ export default function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-x-[22px] gap-y-3.5">
             <a
               href={startFreeHref()}
-              className="inline-flex min-h-[52px] items-center justify-center rounded-[10px] bg-slate-950 dark:bg-white px-7 text-[17px] font-semibold text-pure dark:text-slate-950 transition-colors hover:bg-slate-800 dark:hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              className="inline-flex min-h-[52px] items-center justify-center rounded-[10px] bg-ember-600 px-7 text-[17px] font-semibold text-pure transition-colors hover:bg-ember-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
             >
               Start free
             </a>

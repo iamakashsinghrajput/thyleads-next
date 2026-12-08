@@ -366,7 +366,7 @@ export default function Problem() {
                                   const on = active && clock >= A_MISS_FROM + k * A_MISS_STEP;
                                   return (
                                     <span key={m} className="flex items-center gap-2.5 text-[13.5px]">
-                                      <span className={`grid h-4 w-4 flex-shrink-0 place-items-center rounded-full border transition-all duration-500 ${on ? 'border-transparent bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-slate-300 text-transparent dark:border-white/15'}`}>
+                                      <span className={`grid h-4 w-4 flex-shrink-0 place-items-center rounded-full border transition-all duration-500 ${on ? 'border-transparent bg-ember-600 text-pure' : 'border-slate-300 text-transparent dark:border-white/15'}`}>
                                         <X size={9} strokeWidth={3.4} />
                                       </span>
                                       <span className={`transition-colors duration-500 ${on ? 'text-slate-800 dark:text-white/85' : 'text-slate-400 dark:text-white/35'}`}>{m}</span>

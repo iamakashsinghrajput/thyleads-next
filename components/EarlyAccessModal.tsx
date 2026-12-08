@@ -141,7 +141,7 @@ export default function EarlyAccessModal({ open, type, onClose }: Props) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="mt-1 w-full h-11 rounded-btn bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 text-pure dark:text-slate-950 text-[15px] font-semibold flex items-center justify-center gap-2 transition-colors duration-200 disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface"
+                  className="mt-1 w-full h-11 rounded-btn bg-ember-600 hover:bg-ember-700 text-pure text-[15px] font-semibold flex items-center justify-center gap-2 transition-colors duration-200 disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-surface"
                 >
                   {loading ? (
                     <span>Sending…</span>

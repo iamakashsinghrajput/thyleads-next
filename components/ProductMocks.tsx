@@ -188,7 +188,7 @@ export function PriorityMock() {
                 </span>
               </span>
               <span>
-                <span className={`inline-flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold ${a.fit === 'A' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                <span className={`inline-flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold ${a.fit === 'A' ? 'bg-ember-600 text-pure' : 'bg-slate-100 text-slate-600'}`}>
                   {a.fit}
                 </span>
               </span>
@@ -273,7 +273,7 @@ export function Account360Mock() {
         <div className="flex items-center gap-6">
           <ScoreRing value={92} label="ICP fit" color="#232220" />
           <ScoreRing value={intent} label="Intent score" color="rgb(var(--ember-500))" />
-          <span className="flex items-center gap-1.5 rounded-btn bg-slate-950 dark:bg-white px-3 py-2 text-[10.5px] font-semibold text-pure dark:text-slate-950">
+          <span className="flex items-center gap-1.5 rounded-btn bg-ember-600 px-3 py-2 text-[10.5px] font-semibold text-pure">
             <Plus size={12} strokeWidth={3} /> Add to sequence
           </span>
         </div>

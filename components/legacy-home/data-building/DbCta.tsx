@@ -107,9 +107,9 @@ export default function DbCta() {
               <button
                 type="button"
                 onClick={() => openModal('talk-to-sales')}
-                className="group inline-flex items-center gap-2 rounded-xl bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
-                           shadow-[0_2px_8px_rgba(13,13,12,0.3)] transition-all duration-200
-                           hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_16px_rgba(13,13,12,0.45)]
+                className="group inline-flex items-center gap-2 rounded-xl bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure
+                           shadow-[0_2px_8px_rgb(var(--ember-700)/0.3)] transition-all duration-200
+                           hover:bg-ember-700 hover:shadow-[0_4px_16px_rgb(var(--ember-700)/0.45)]
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
               >
                 See Harvin on your market

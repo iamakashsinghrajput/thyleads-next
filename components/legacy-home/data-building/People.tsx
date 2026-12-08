@@ -436,7 +436,7 @@ function WaterfallDemo({ t }: { t: number }) {
           <span
             ref={btnRef}
             className={`inline-flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[12px] font-semibold transition-colors duration-200
-                        ${found ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : started ? 'bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300' : 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'}`}
+                        ${found ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : started ? 'bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300' : 'bg-ember-600 text-pure'}`}
             style={{ transform: `scale(${1 - 0.06 * Math.sin(Math.PI * dClamp((t - W_CLICK) / 200))})` }}
           >
             {found ? <ShieldCheck size={13} /> : started ? <Loader2 size={13} className="animate-spin" /> : <Search size={13} />}

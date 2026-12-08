@@ -54,7 +54,7 @@ function Device({ title, toolbar, chips, children }: {
               key={c.label}
               className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold shadow-[0_10px_28px_rgba(15,23,42,0.16)] ${
                 c.solid
-                  ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
+                  ? 'bg-ember-600 text-pure'
                   : 'border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-[#16130F] dark:text-slate-200'
               }`}
             >
@@ -290,7 +290,7 @@ function ExecuteScreen() {
             >
               <span
                 className={`grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-full ${
-                  s.done ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950' : 'ring-1 ring-slate-300 dark:ring-white/20'
+                  s.done ? 'bg-ember-600 text-pure' : 'ring-1 ring-slate-300 dark:ring-white/20'
                 }`}
               >
                 {s.done && <Check size={11} strokeWidth={3.4} />}
@@ -384,7 +384,7 @@ function ConvertScreen() {
                     key={o}
                     className={`rounded-lg px-2.5 py-1.5 text-[12px] font-semibold ${
                       n === 0
-                        ? 'bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
+                        ? 'bg-ember-600 text-pure'
                         : 'border border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300'
                     }`}
                   >

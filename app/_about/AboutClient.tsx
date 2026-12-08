@@ -118,9 +118,9 @@ export default function AboutClient() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/sdr-management-platform"
-              className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
-                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
-                         hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]
+              className="group inline-flex items-center gap-2 rounded-btn bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure
+                         shadow-[0_1px_4px_rgb(var(--ember-700)/0.3)] transition-all duration-150
+                         hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)]
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2"
             >
               See Harvin
@@ -183,7 +183,7 @@ export default function AboutClient() {
               ))}
 
               <li className="relative">
-                <span className="absolute -left-[49px] top-1 flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 dark:bg-white font-mono text-[11px] font-semibold text-pure dark:text-slate-950 shadow-[0_0_0_6px_rgba(13,13,12,0.15)] sm:-left-[57px]">
+                <span className="absolute -left-[49px] top-1 flex h-8 w-8 items-center justify-center rounded-full bg-ember-600 font-mono text-[11px] font-semibold text-pure shadow-[0_0_0_6px_rgba(13,13,12,0.15)] sm:-left-[57px]">
                   03
                 </span>
                 <p className="text-[21px] font-semibold leading-snug text-slate-900 dark:text-white">
@@ -461,9 +461,9 @@ export default function AboutClient() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/sdr-management-platform"
-              className="group inline-flex items-center gap-2 rounded-btn bg-slate-950 dark:bg-white px-6 py-3.5 text-[15px] font-semibold text-pure dark:text-slate-950
-                         shadow-[0_1px_4px_rgba(13,13,12,0.3)] transition-all duration-150
-                         hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_4px_14px_rgba(13,13,12,0.4)]
+              className="group inline-flex items-center gap-2 rounded-btn bg-ember-600 px-6 py-3.5 text-[15px] font-semibold text-pure
+                         shadow-[0_1px_4px_rgb(var(--ember-700)/0.3)] transition-all duration-150
+                         hover:bg-ember-700 hover:shadow-[0_4px_14px_rgb(var(--ember-700)/0.4)]
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C0B09]"
             >
               Explore Harvin

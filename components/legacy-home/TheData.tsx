@@ -130,7 +130,7 @@ export default function TheData() {
                       className={[
                         'relative z-10 mb-4 hidden h-[23px] w-[23px] place-items-center rounded-full border-2 transition-colors duration-300 sm:grid',
                         done || isCurrent
-                          ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950'
+                          ? 'border-ember-600 bg-ember-600 text-pure'
                           : 'border-slate-300 bg-sand-100 text-transparent dark:border-white/20 dark:bg-[#040404]',
                       ].join(' ')}
                     >

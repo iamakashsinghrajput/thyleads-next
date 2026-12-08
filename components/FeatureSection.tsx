@@ -671,7 +671,7 @@ function EmailMock() {
                             <TypedText text={t.reply} />
                         </p>
                         <div className="mt-1.5 flex justify-end">
-                            <span className="rounded-[6px] bg-slate-950 dark:bg-white px-3 py-1 text-[10px] font-semibold text-pure dark:text-slate-950">Send</span>
+                            <span className="rounded-[6px] bg-ember-600 px-3 py-1 text-[10px] font-semibold text-pure">Send</span>
                         </div>
                     </div>
                 </div>
@@ -769,7 +769,7 @@ function CalendarMock() {
                                     className={[
                                         'absolute overflow-hidden rounded-[5px] border-l-2 px-1.5 py-1',
                                         isNew
-                                            ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950 shadow-[0_4px_14px_rgba(13,13,12,0.4)] opacity-0 animate-fade-up motion-reduce:opacity-100 motion-reduce:animate-none'
+                                            ? 'border-ember-600 bg-ember-600 text-pure shadow-[0_4px_14px_rgba(13,13,12,0.4)] opacity-0 animate-fade-up motion-reduce:opacity-100 motion-reduce:animate-none'
                                             : 'sdr' in m && m.sdr
                                               ? 'border-ember-500 bg-ember-50 text-slate-900'
                                               : 'border-slate-400 bg-slate-100 text-slate-900',
@@ -1119,7 +1119,7 @@ export default function FeatureSection() {
                                         // desktop rail item
                                         'lg:-ml-px lg:rounded-none lg:border-0 lg:border-l-2 lg:px-5 lg:py-4',
                                         isActive
-                                            ? 'border-slate-950 dark:border-white bg-slate-950 dark:bg-white text-pure dark:text-slate-950 lg:bg-transparent'
+                                            ? 'border-ember-600 bg-ember-600 text-pure lg:bg-transparent'
                                             : 'border-white/[0.12] text-slate-400 hover:text-white lg:border-transparent',
                                     ].join(' ')}
                                 >

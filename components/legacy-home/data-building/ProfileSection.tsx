@@ -71,7 +71,7 @@ const ease = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
 function Bubble({ side, children, style }: { side: 'harvin' | 'you'; children: React.ReactNode; style?: React.CSSProperties }) {
   return side === 'harvin' ? (
     <div className="flex items-start gap-2.5" style={style}>
-      <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-slate-900 text-[11px] font-bold text-white dark:bg-white dark:text-slate-900">H</span>
+      <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-ember-600 text-[11px] font-bold text-pure">H</span>
       <p className="rounded-2xl rounded-tl-md bg-slate-100 px-3.5 py-2 text-[13.5px] text-slate-700 dark:bg-white/[0.06] dark:text-slate-200">{children}</p>
     </div>
   ) : (
@@ -212,7 +212,7 @@ function TargetStep({ t }: { t: number }) {
                   >
                     <span
                       className={`grid h-3.5 w-3.5 flex-shrink-0 place-items-center rounded border transition-colors duration-200
-                                  ${on > 0.5 ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900' : 'border-slate-300 dark:border-white/20'}`}
+                                  ${on > 0.5 ? 'border-ember-600 bg-ember-600 text-pure' : 'border-slate-300 dark:border-white/20'}`}
                     >
                       {on > 0.5 && <Check size={9} strokeWidth={3.5} />}
                     </span>
@@ -274,7 +274,7 @@ function TargetStep({ t }: { t: number }) {
                 <span
                   key={g}
                   className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[12px] font-medium transition-colors duration-200
-                              ${on > 0.5 ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900' : 'border-dashed border-slate-300 text-slate-400 dark:border-white/[0.14] dark:text-slate-500'}`}
+                              ${on > 0.5 ? 'border-ember-600 bg-ember-600 text-pure' : 'border-dashed border-slate-300 text-slate-400 dark:border-white/[0.14] dark:text-slate-500'}`}
                   style={{ transform: `scale(${1 + 0.08 * Math.sin(Math.PI * on)})` }}
                 >
                   <span className={`h-1.5 w-1.5 rounded-full ${on > 0.5 ? 'bg-emerald-400' : 'bg-slate-300 dark:bg-white/20'}`} />
@@ -379,7 +379,7 @@ export default function ProfileSection() {
                     </span>
                     <span
                       className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg transition-colors duration-500
-                                  ${active ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.05] dark:text-slate-400'}`}
+                                  ${active ? 'bg-ember-600 text-pure' : 'bg-slate-100 text-slate-500 dark:bg-white/[0.05] dark:text-slate-400'}`}
                     >
                       <Icon size={16} strokeWidth={2} />
                     </span>

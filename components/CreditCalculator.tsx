@@ -286,7 +286,7 @@ export default function CreditCalculator() {
               );
             })}
             <span className="absolute -top-7 -translate-x-1/2 transition-[left] duration-500 ease-out" style={{ left: `${mark}%` }}>
-              <span className="block whitespace-nowrap rounded-md bg-slate-900 px-1.5 py-0.5 text-[10.5px] font-semibold text-pure dark:bg-white dark:text-slate-900">You</span>
+              <span className="block whitespace-nowrap rounded-md bg-ember-600 px-1.5 py-0.5 text-[10.5px] font-semibold text-pure">You</span>
               <span className="mx-auto block h-0 w-0 border-x-[4px] border-t-[4px] border-x-transparent border-t-slate-900 dark:border-t-white" />
             </span>
           </div>
@@ -354,6 +354,6 @@ export default function CreditCalculator() {
 }
 
 const BUTTON =
-  'group flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 dark:bg-white px-5 py-3.5 text-[14.5px] font-semibold text-pure dark:text-slate-950 transition-all duration-200 ' +
-  'shadow-[0_4px_14px_rgba(13,13,12,0.25)] hover:bg-slate-800 dark:hover:bg-slate-200 hover:shadow-[0_6px_20px_rgba(13,13,12,0.3)] ' +
+  'group flex w-full items-center justify-center gap-2 rounded-full bg-ember-600 px-5 py-3.5 text-[14.5px] font-semibold text-pure transition-all duration-200 ' +
+  'shadow-[0_4px_14px_rgb(var(--ember-700)/0.25)] hover:bg-ember-700 hover:shadow-[0_6px_20px_rgb(var(--ember-700)/0.3)] ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-300';

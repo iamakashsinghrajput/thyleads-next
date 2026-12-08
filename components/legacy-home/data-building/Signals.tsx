@@ -352,7 +352,7 @@ function WorkBars({ t }: { t: number }) {
                 <span className="flex items-center justify-between gap-3">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">{r.area}</span>
                   <span
-                    className="grid h-4 w-4 flex-shrink-0 place-items-center rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900"
+                    className="grid h-4 w-4 flex-shrink-0 place-items-center rounded-full bg-ember-600 text-pure"
                     style={{ opacity: sEase((c - 0.6) / 0.4), transform: `scale(${0.6 + 0.4 * sEase((c - 0.6) / 0.4)})` }}
                   >
                     <Check size={10} strokeWidth={3.4} />
