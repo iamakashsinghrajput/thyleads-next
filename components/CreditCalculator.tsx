@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Building2, Minus, Plus, Radar, Sparkles, UserRound } from 'lucide-react';
 
 import { BOOK_DEMO_HREF, startFreeHref } from '@/lib/site';
-import { COMPANIES_PER_SCORING_CREDIT, CREDIT_COSTS, CREDIT_PACKS, PLANS, recommendPlan, scoringCredits } from '@/lib/pricing';
+import { COMPANIES_PER_SCORING_CREDIT, CREDIT_COSTS, CREDIT_PACKS, LOOKALIKE_CREDITS_PER_1000, PLANS, lookalikeCredits, recommendPlan, scoringCredits } from '@/lib/pricing';
 
 /**
  * Pricing calculator.
@@ -19,7 +19,7 @@ import { COMPANIES_PER_SCORING_CREDIT, CREDIT_COSTS, CREDIT_PACKS, PLANS, recomm
  * Signals use makes Growth the minimum. Always estimates monthly use.
  */
 
-type FieldKey = 'companies' | 'standardFields' | 'deepFields' | 'emails' | 'phones' | 'exports' | 'accounts';
+type FieldKey = 'lookalikes' | 'companies' | 'standardFields' | 'deepFields' | 'emails' | 'phones' | 'exports' | 'accounts';
 type Field = { key: FieldKey; label: string; helper: string; initial: number; max: number; step: number };
 
 const GROUPS: { id: string; title: string; icon: typeof Building2; fields: Field[] }[] = [
@@ -28,6 +28,7 @@ const GROUPS: { id: string; title: string; icon: typeof Building2; fields: Field
     title: 'Research',
     icon: Building2,
     fields: [
+      { key: 'lookalikes', label: 'Look-alike companies found each month', helper: `${LOOKALIKE_CREDITS_PER_1000} credits per 1,000 companies, rounded up. Previews are free`, initial: 0, max: 50000, step: 500 },
       { key: 'companies', label: 'Companies to research each month', helper: `Company Fit scoring: 1 credit per ${COMPANIES_PER_SCORING_CREDIT} companies`, initial: 1000, max: 10000, step: 100 },
       { key: 'standardFields', label: 'Standard fields per company', helper: 'Category, funding, tech stack: 1 credit each', initial: 0, max: 10, step: 1 },
       { key: 'deepFields', label: 'Deep-research fields per company', helper: 'Store count, MAU and similar: 3 credits each', initial: 0, max: 5, step: 1 },
@@ -182,6 +183,7 @@ export default function CreditCalculator() {
   const set = (key: FieldKey, n: number) => setValues((v) => ({ ...v, [key]: Math.max(0, Math.floor(n || 0)) }));
 
   const parts = [
+    { label: 'Look-alike companies', group: 'research', value: lookalikeCredits(values.lookalikes), color: 'rgb(var(--ember-700))' },
     { label: 'Company Fit scoring', group: 'research', value: scoringCredits(values.companies), color: 'rgb(var(--ember-500))' },
     { label: 'Standard fields', group: 'research', value: values.companies * values.standardFields * CREDIT_COSTS.standardField, color: 'rgb(var(--ember-300))' },
     { label: 'Deep-research fields', group: 'research', value: values.companies * values.deepFields * CREDIT_COSTS.deepField, color: 'rgb(var(--ember-200))' },

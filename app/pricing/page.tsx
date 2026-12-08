@@ -64,7 +64,7 @@ const PRICING_FAQ = [
   },
   {
     q: 'What is a credit?',
-    a: 'A credit is the unit Harvin AI uses to charge for work. Company Fit scoring is optional and costs 1 credit per 22 companies, a standard research field 1 per company, a deep-research field 3, a work email 1 and a phone number 14 when found. Finding companies and decision-makers is free, up to three per company on Free and up to ten on paid plans, as are industry, employee size, annual revenue, headquarters and country.',
+    a: 'A credit is the unit Harvin AI uses to charge for work. Look-alike companies cost 5 credits per 1,000 found (previews are free). Company Fit scoring is optional and costs 1 credit per 22 companies, a standard research field 1 per company, a deep-research field 3, a work email 1 and a phone number 14 when found. Finding companies and decision-makers is free, up to three per company on Free and up to ten on paid plans, as are industry, employee size, annual revenue, headquarters and country.',
   },
   {
     q: "Do I pay if Harvin AI doesn't find a contact?",

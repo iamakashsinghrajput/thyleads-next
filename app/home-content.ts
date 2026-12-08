@@ -43,7 +43,7 @@ export const HOME_FAQ = [
   {
     // PENDING APPROVAL (C12–C14): all numbers.
     q: 'How much does Harvin cost?',
-    a: 'Harvin starts free with 250 credits. Paid plans start at $99 a month for 5,000 credits, with Growth, Agency and Enterprise plans for larger teams. Credits pay for company research, research fields, emails, phone numbers and signal monitoring, and contacts are charged only when found.',
+    a: 'Harvin starts free with 250 credits. Paid plans start at $99 a month for 5,000 credits, with Growth, Agency and Enterprise plans for larger teams. Credits pay for look-alike companies (5 credits per 1,000 found), company research, research fields, emails, phone numbers and signal monitoring, and contacts are charged only when found.',
   },
   {
     q: 'Who built Harvin?',

@@ -34,6 +34,10 @@ export const CREDIT_PACKS = [
 export const COMPANIES_PER_SCORING_CREDIT = 22;
 export const scoringCredits = (companies: number) => (companies > 0 ? Math.ceil(companies / COMPANIES_PER_SCORING_CREDIT) : 0);
 
+/** Look-alike companies: 5 credits per 1,000 found, rounded up per list. Previews are free. */
+export const LOOKALIKE_CREDITS_PER_1000 = 5;
+export const lookalikeCredits = (companies: number) => (companies > 0 ? Math.ceil(companies / 1000) * LOOKALIKE_CREDITS_PER_1000 : 0);
+
 export type PlanId = 'free' | 'starter' | 'growth' | 'agency' | 'enterprise';
 
 export type Plan = {
@@ -153,6 +157,7 @@ export const CREDIT_MENU_GROUPS: {
     blurb: 'Pay for the research that decides fit.',
     rows: [
       { action: 'Company Fit scoring', detail: 'Optional', credits: '1 per 22 companies' },
+      { action: 'Look-alike companies', detail: 'Companies like one you pick; preview is free', credits: '5 per 1,000 companies' },
       { action: 'Standard research field', detail: 'Category, business model, funding, tech stack', credits: '1 per company' },
       { action: 'Deep-research field', detail: 'Store count, monthly active users, location count', credits: '3 per company' },
     ],
@@ -192,10 +197,13 @@ export const CREDIT_COSTS = {
   phone: 14,
   signalAccount: 5,
   exportPerson: 1,
+  /** Charged per block of 1,000 look-alike companies found, rounded up per list. */
+  lookalikePer1000: LOOKALIKE_CREDITS_PER_1000,
 } as const;
 
 /** Credits derive from CREDIT_COSTS so the example can't drift from the menu. */
 export const WORKED_EXAMPLE: { work: string; credits: number }[] = [
+  { work: '2,000 look-alike companies found', credits: lookalikeCredits(2000) },
   { work: '1,000 companies scored for Company Fit', credits: scoringCredits(1000) },
   { work: '1,600 work emails found', credits: 1600 * CREDIT_COSTS.email },
   { work: '100 phone numbers found', credits: 100 * CREDIT_COSTS.phone },
@@ -210,6 +218,7 @@ export const CREDIT_RULE_GROUPS: { id: 'charge' | 'free' | 'validity' | 'team'; 
       'Emails and phone numbers are charged only when found. Invalid contacts are refunded as credits automatically.',
       'Each record is charged once. Exporting it again or syncing it to your CRM is free.',
       'A person exported without a revealed email or phone uses 1 credit, charged once.',
+      'A look-alike list uses 5 credits for every 1,000 companies it finds, rounded up. Previewing look-alikes is free.',
     ],
   },
   {

@@ -53,6 +53,8 @@ Research fields are company details Harvin finds by researching each company, in
 Harvin compares each company's researched details with your Company Profile, including how closely it resembles customers that converted and how it differs from deals you lost. Every score lists its reasons, such as business model, customer countries or technologies, so your team can check the logic. Harvin recommends; your team decides.
 ## Why should I trust an AI fit score?
 Because you don't have to take it on trust. Each Company Fit score shows the facts it used and the customers or lost deals the company resembles. If a reason is wrong or irrelevant, your team can see that immediately and overrule the score.
+## What do look-alike companies cost?
+5 credits for every 1,000 look-alike companies Harvin finds, rounded up per list. Previewing look-alikes before you build the list is free.
 ## What does a research field cost?
 Standard fields such as category, funding and tech stack cost 1 credit per company. Deep-research fields such as store count, monthly active users and countries served cost 3 credits per company, because each needs research on that company.
 ## Can I add a field to a list I already built?
@@ -222,7 +224,7 @@ Company details found by researching each company rather than read from a databa
 ## Miscategorised company
 A company that fits your offer but is filed under an industry you wouldn't search. In Harvin: What Company Discovery is built to find.
 ## Lookalike companies
-Companies that resemble example companies on industry, size and location. In Harvin: Harvin searches for the need behind your customers instead.
+Companies that resemble a company you pick. In Harvin: paste a company's website and Harvin finds similar companies, using what the business does, not just its industry, size and location. Look-alike lists cost 5 credits per 1,000 companies found, rounded up; previewing them is free.
 ## Waterfall enrichment
 Checking several data sources in sequence until one returns a usable result. In Harvin: Separate email and phone waterfalls.
 ## Waterfall people search
@@ -242,7 +244,7 @@ A work email or phone number a source returns as usable for outreach. In Harvin:
 ## GTM engineering
 Building and maintaining data and automation workflows for sales and marketing. In Harvin: Harvin removes most of this work for prospect lists.
 ## Credit
-The unit Harvin uses to charge for research, fields, contacts and monitoring. In Harvin: See [Pricing](/pricing).
+The unit Harvin uses to charge for look-alike lists, research, fields, contacts and monitoring. In Harvin: See [Pricing](/pricing).
 
 ---
 
