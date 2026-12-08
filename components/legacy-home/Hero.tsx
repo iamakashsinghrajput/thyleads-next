@@ -1080,6 +1080,17 @@ type Step = { label: string; ms: number; title: string; desc: string; render: ()
 
 const FLOWS: { key: string; label: string; steps: Step[] }[] = [
   {
+    key: 'scratch',
+    label: 'Build from scratch',
+    steps: [
+      { label: 'Target companies', ms: 7400, title: 'Describe the companies you want', desc: 'Industries or a lookalike, then size, geography and revenue.', render: () => <SceneTarget /> },
+      { label: 'Review', ms: 6600, title: 'Add a premium criterion and scoring', desc: 'Both optional: MAU, store count, funding stage or category, plus Company Fit.', render: () => <SceneReview /> },
+      { label: 'Pick companies', ms: 6000, title: 'Pick the companies you want', desc: 'Select which accounts Harvin should find leads for.', render: () => <ScenePickCompanies /> },
+      { label: 'People', ms: 6800, title: 'Prioritise roles, find up to 10 leads', desc: 'The right decision-makers, with work email and phone.', render: () => <SceneLeads forWhat="for 3 selected companies" total={9} /> },
+      { label: 'List', ms: 6000, title: 'Your new list, ready to work', desc: 'Accounts and their leads together in one place.', render: () => <SceneList listName="Consumer brands in the US" accounts={3} leads={9} rows={LIST_B} /> },
+    ],
+  },
+  {
     key: 'upload',
     label: 'Upload a list',
     steps: [
@@ -1089,17 +1100,6 @@ const FLOWS: { key: string; label: string; steps: Step[] }[] = [
       { label: 'Pick accounts', ms: 5600, title: 'Pick a fit tier in your list', desc: 'Choose Strong, Mid or Low-fit accounts to find leads for.', render: () => <ScenePickAccounts /> },
       { label: 'Find leads', ms: 6800, title: 'Prioritise roles, find up to 10 leads', desc: 'Set the order Harvin searches roles in and how many leads per account.', render: () => <SceneLeads forWhat="for 186 Strong-fit accounts" total={412} /> },
       { label: 'List', ms: 6000, title: 'Accounts and leads in one list', desc: 'Every account with its leads, ready to export or sync.', render: () => <SceneList listName="accounts_q4" accounts={186} leads={412} rows={LIST_A} /> },
-    ],
-  },
-  {
-    key: 'scratch',
-    label: 'Build from scratch',
-    steps: [
-      { label: 'Target companies', ms: 7400, title: 'Describe the companies you want', desc: 'Industries or a lookalike, then size, geography and revenue.', render: () => <SceneTarget /> },
-      { label: 'Review', ms: 6600, title: 'Add a premium criterion and scoring', desc: 'Both optional: MAU, store count, funding stage or category, plus Company Fit.', render: () => <SceneReview /> },
-      { label: 'Pick companies', ms: 6000, title: 'Pick the companies you want', desc: 'Select which accounts Harvin should find leads for.', render: () => <ScenePickCompanies /> },
-      { label: 'People', ms: 6800, title: 'Prioritise roles, find up to 10 leads', desc: 'The right decision-makers, with work email and phone.', render: () => <SceneLeads forWhat="for 3 selected companies" total={9} /> },
-      { label: 'List', ms: 6000, title: 'Your new list, ready to work', desc: 'Accounts and their leads together in one place.', render: () => <SceneList listName="Consumer brands in the US" accounts={3} leads={9} rows={LIST_B} /> },
     ],
   },
 ];
@@ -1298,8 +1298,8 @@ function WorkflowConsole({ flowReq, onFlow }: { flowReq: { f: number; n: number 
 /* ── Hero ──────────────────────────────────────────────────────────────── */
 
 const WAYS = [
-  { title: 'Upload a list', desc: 'Harvin fills the gaps, ranks every account and finds the leads.', Icon: Upload },
   { title: 'Build from scratch', desc: 'Describe the companies you want. Harvin finds and scores them.', Icon: Search },
+  { title: 'Upload a list', desc: 'Harvin fills the gaps, ranks every account and finds the leads.', Icon: Upload },
 ];
 
 export default function Hero() {
